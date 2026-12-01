@@ -278,7 +278,7 @@ export default function RegisterInternForm({ onSubmit, initialData, isEmployeePa
     <>
       {loading && (
         <div className="fixed inset-0 flex flex-col items-center justify-center bg-black bg-opacity-50 z-50">
-          <Loader />
+          <Loader overlay />
           <div className="mt-4 text-white text-xl font-semibold">
             Registering Intern...
           </div>

@@ -5,6 +5,10 @@ import { SidebarProvider } from "../context/SidebarContext";
 import { UserInfoProvider } from "../context/UserInfoContext";
 import { AuthProvider } from "../context/AuthContext";
 import ProtectedRoute from "../components/ProtectedRoute";
+import { installApiCache } from "../utils/apiCache";
+
+// Remember read-only API answers briefly so revisited pages open instantly.
+if (typeof window !== "undefined") installApiCache();
 
 // Thin bar at the top while the next page loads. The current page stays on
 // screen (instead of a full-screen loader that unmounts it), and the bar
