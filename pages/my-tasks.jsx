@@ -5,9 +5,6 @@ import { useSidebar } from "../context/SidebarContext";
 import { useUserInfo } from "../context/UserInfoContext";
 import { useRouter } from "next/router";
 import Loader from "../loader/Loader";
-import { collection, query, orderBy } from "firebase/firestore";
-import { onSnapshot } from "../utils/snapshotCache";
-import { db } from "../firebase";
 import { decryptToken } from "../utils/session";
 
 
@@ -34,7 +31,6 @@ export default function MyTasksPage() {
     message: "",
     color: "green",
   });
-  const [unsubscribeFunctions, setUnsubscribeFunctions] = useState([]);
 
      const STATUS_OPTIONS = [
      {
@@ -73,89 +69,34 @@ export default function MyTasksPage() {
     }
   }, [router.isReady, ci, aid]);
 
-  const setupRealTimeListeners = () => {
-    // Use ci (companyId) from token and user.id (employeeId)
-    if (!ci || !user?.id) {
-      setFetching(false);
-      return;
-    }
-
-    // Clear any existing listeners
-    unsubscribeFunctions.forEach(unsubscribe => unsubscribe());
-    setUnsubscribeFunctions([]);
-
-    const unsubscribers = [];
-
+  // Tasks come from the server, which reads them where the admin panel saves
+  // them (so a task always shows, even if copying it to this panel's own
+  // database failed). Refreshed on open, when the tab is shown again, every
+  // 30 seconds and after a submission.
+  const [loadError, setLoadError] = useState("");
+  const loadTasks = useRef(null);
+  loadTasks.current = async () => {
+    if (!ci || !user?.id) { setFetching(false); return; }
     try {
-      // Set up real-time listener for pending tasks
-      const pendingTasksQuery = query(
-        collection(db, "users", ci, "employees", user.id, "tasks", "task-data", "pending_tasks"),
-        orderBy("assignedAt", "desc")
-      );
-
-      const pendingUnsubscribe = onSnapshot(pendingTasksQuery, (snapshot) => {
-        const pendingTasks = snapshot.docs.map((d) => ({
-          id: d.id,
-          ...d.data(),
-          status: d.data().status || 'pending'
-        }));
-
-        
-        setTasks(currentTasks => {
-          const completedTasks = currentTasks.filter(task => task.status === 'completed');
-          return [...pendingTasks, ...completedTasks];
-        });
-      }, (error) => {
-        // Error listening to pending tasks
-      });
-
-      unsubscribers.push(pendingUnsubscribe);
-
-      // Set up real-time listener for completed tasks
-      const completedTasksQuery = query(
-        collection(db, "users", ci, "employees", user.id, "tasks", "task-data", "completed_tasks"),
-        orderBy("assignedAt", "desc")
-      );
-
-      const completedUnsubscribe = onSnapshot(completedTasksQuery, (snapshot) => {
-        const completedTasks = snapshot.docs.map((d) => ({
-          id: d.id,
-          ...d.data(),
-          status: d.data().status || 'completed'
-        }));
-
-        // Update tasks with real-time data
-        setTasks(currentTasks => {
-          const pendingTasks = currentTasks.filter(task => task.status === 'pending');
-          return [...pendingTasks, ...completedTasks];
-        });
-      }, (error) => {
-        // Error listening to completed tasks
-      });
-
-      unsubscribers.push(completedUnsubscribe);
-
-      setUnsubscribeFunctions(unsubscribers);
-      setFetching(false);
-
-    } catch (error) {
-      // Error setting up real-time listeners
-      setTasks([]);
+      const r = await fetch('/api/my-tasks', { headers: { 'x-crm-request': '1' }, cache: 'no-store' });
+      const json = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(json.error || `HTTP ${r.status}`);
+      setTasks(json.tasks || []);
+      setLoadError("");
+    } catch (err) {
+      setLoadError(err.message || 'Could not load tasks');
+    } finally {
       setFetching(false);
     }
   };
 
-  /* Set up real-time listeners for tasks */
   useEffect(() => {
-    setupRealTimeListeners();
+    loadTasks.current();
+    const timer = setInterval(() => { if (document.visibilityState === 'visible') loadTasks.current(); }, 30000);
+    const onShow = () => { if (document.visibilityState === 'visible') loadTasks.current(); };
+    document.addEventListener('visibilitychange', onShow);
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', onShow); };
   }, [ci, user?.id]);
-
-  /* Cleanup listeners on unmount */
-  useEffect(() => {
-    return () => {
-      unsubscribeFunctions.forEach(unsubscribe => unsubscribe());
-    };
-  }, [unsubscribeFunctions]);
 
   // Update header height on resize
   useEffect(() => {
@@ -282,7 +223,7 @@ export default function MyTasksPage() {
       setShowConfirmation(false);
       closeTaskModal();
 
-      // Tasks will automatically update via real-time listeners
+      loadTasks.current();
 
     } catch (error) {
       // Error submitting task
@@ -399,7 +340,13 @@ export default function MyTasksPage() {
                      <h1 className="text-3xl font-extrabold text-[#28BD78] font-manrope">My Tasks</h1>
                      
                    </div>
-                   <p className="text-gray-500 text-lg font-manrope">Track all your tasks, update statuses, and submit your work here. Data updates in real-time.</p>
+                   <p className="text-gray-500 text-lg font-manrope">Track all your tasks, update statuses, and submit your work here. New tasks appear within 30 seconds.</p>
+                 {loadError && (
+                   <div role="alert" className="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+                     Could not load your tasks: {loadError}
+                     <button type="button" className="underline" onClick={() => loadTasks.current()}>Try again</button>
+                   </div>
+                 )}
                  {tasks.length === 0 ? (
                        <div className="text-center py-8">
               <p className="text-gray-500 text-lg font-manrope">No tasks found.</p>

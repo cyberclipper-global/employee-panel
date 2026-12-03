@@ -56,13 +56,17 @@ async function handler(req, res) {
 
     // Server-side write with firebase-admin (the browser SDK has no
     // credentials on the server and Firestore rules would reject it).
-    const firestore = getEmployeeDb();
-    const tasksDoc = firestore.collection('users').doc(companyId).collection('employees').doc(employeeId).collection('tasks').doc('task-data');
-    const batch = firestore.batch();
+    // The copy in the employee project is best effort; the main (admin)
+    // database below is where the task really lives, so only it must succeed.
+    let copyError = null;
+    let firestore; let tasksDoc; let batch;
+    try {
+      firestore = getEmployeeDb();
+      tasksDoc = firestore.collection('users').doc(companyId).collection('employees').doc(employeeId).collection('tasks').doc('task-data');
+      batch = firestore.batch();
+    } catch (err) { copyError = err; }
 
     // Step 1: Add/Update task in completed_tasks collection
-    const completedTaskRef = tasksDoc.collection('completed_tasks').doc(String(taskId));
-    
     const completedTaskData = {
       ...taskData,
       submissionLinks: validSubmissionLinks,
@@ -72,14 +76,15 @@ async function handler(req, res) {
       completedAt: new Date().toISOString()
     };
 
-    batch.set(completedTaskRef, completedTaskData, { merge: true });
-
-    // Step 2: Remove from pending_tasks collection
-    const pendingTaskRef = tasksDoc.collection('pending_tasks').doc(String(taskId));
-    batch.delete(pendingTaskRef);
-
-    // Commit the batch operations
-    await batch.commit();
+    if (!copyError) {
+      try {
+        batch.set(tasksDoc.collection('completed_tasks').doc(String(taskId)), completedTaskData, { merge: true });
+        // Step 2: Remove from pending_tasks collection
+        batch.delete(tasksDoc.collection('pending_tasks').doc(String(taskId)));
+        await batch.commit();
+      } catch (err) { copyError = err; }
+    }
+    if (copyError) console.warn('[submit-task] employee project copy failed:', String(copyError.message).slice(0, 160));
 
     // Step 3: Sync to admin database
     try {
@@ -210,7 +215,7 @@ async function handler(req, res) {
       });
 
     } catch (adminError) {
-     
+      return res.status(500).json({ error: 'Failed to submit task', details: adminError.message });
     }
 
     return res.status(200).json({ 
