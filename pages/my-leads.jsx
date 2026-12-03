@@ -9,6 +9,8 @@ import {
 import { FollowupList, CallList } from '../components/crm/Sections';
 import MyLeadDrawer from '../components/crm/MyLeadDrawer';
 import LeadFormModal from '../components/crm/LeadFormModal';
+import { TaskSheet, LeadTasks } from '../components/crm/TaskSheet';
+import { useRouter } from 'next/router';
 import { crmFetch } from '../utils/crmClient';
 import { LEAD_STATUSES, LEAD_PRIORITIES } from '../lib/crm/constants';
 
@@ -145,7 +147,13 @@ function MyCalls({ onOpen, onCallingEnabled }) {
 }
 
 function Workspace() {
+  const router = useRouter();
+  // ?task=<id> opens that lead task's sheet (from My Tasks).
+  const taskId = typeof router.query.task === 'string' ? router.query.task : '';
   const [tab, setTab] = useState('leads');
+  useEffect(() => { if (taskId) setTab('tasks'); }, [taskId]);
+  const openTask = (id) => router.push({ pathname: router.pathname, query: { ...router.query, task: id } }, undefined, { shallow: true });
+  const closeTask = () => { const { task, ...rest } = router.query; router.push({ pathname: router.pathname, query: rest }, undefined, { shallow: true }); };
   const [openId, setOpenId] = useState(null);
   const [reloadKey, setReloadKey] = useState(0);
   const [meta, setMeta] = useState({ followups: null, permissions: null, total: undefined });
@@ -171,7 +179,9 @@ function Workspace() {
         { value: 'leads', label: 'My leads' },
         { value: 'followups', label: 'Follow-ups', count: meta.followups?.overdue },
         { value: 'calls', label: 'Call history' },
+        { value: 'tasks', label: 'Lead tasks' },
       ]} />
+      {tab === 'tasks' && (taskId ? <TaskSheet taskId={taskId} onBack={closeTask} /> : <LeadTasks onOpen={openTask} />)}
       {tab === 'leads' && <LeadsList onOpen={setOpenId} reloadKey={reloadKey} onMeta={onMeta} canCreate={meta.permissions?.canCreate} onAdd={() => setAdding(true)} />}
       {tab === 'followups' && <MyFollowups onOpen={setOpenId} reloadKey={reloadKey} />}
       {tab === 'calls' && <MyCalls onOpen={setOpenId} onCallingEnabled={setCallingEnabled} />}

@@ -113,6 +113,12 @@ export default function MyTasksPage() {
     return isOpen ? 270 : 64;
   };
 
+     // Lead-calling tasks (Data Center → Assign task) are worked in My Leads.
+     const isLeadTask = (task) => Array.isArray(task?.dataCenter?.ids) && task.dataCenter.ids.length > 0;
+     const openLeadTask = (task) => {
+       router.push({ pathname: '/my-leads', query: { ...(token ? { token } : {}), task: task.id } });
+     };
+
      const handleViewDetails = (task) => {
      setSelectedTask(task);
      setTaskStatus(task.status || 'pending');
@@ -372,8 +378,14 @@ export default function MyTasksPage() {
                                                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-manrope">{index + 1}</td>
                         <td className="px-6 py-4">
                           <div>
-                                                         <div className="text-sm font-medium text-gray-900 font-manrope">{task.title || task.taskName || "Untitled Task"}</div>
-                            <div className="text-sm text-gray-500 font-manrope">{task.description}</div>
+                                                         {isLeadTask(task) ? (
+                              <button type="button" onClick={() => openLeadTask(task)} className="text-left text-sm font-medium text-green-700 hover:underline font-manrope">{task.title || task.taskName || "Untitled Task"}</button>
+                            ) : (
+                              <div className="text-sm font-medium text-gray-900 font-manrope">{task.title || task.taskName || "Untitled Task"}</div>
+                            )}
+                            {isLeadTask(task) && (
+                              <div className="text-xs text-green-700 font-manrope">{task.dataCenter.ids.length} businesses to call{task.dataCenter.category ? ` · ${task.dataCenter.category}` : ''}</div>
+                            )}
                           </div>
                         </td>
                                                  <td className="px-6 py-4 whitespace-nowrap">
@@ -408,10 +420,11 @@ export default function MyTasksPage() {
                         </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                            <button 
-                             onClick={() => handleViewDetails(task)}
+                             onClick={() => (isLeadTask(task) ? openLeadTask(task) : handleViewDetails(task))}
                              className="text-green-600 hover:text-green-900 font-manrope"
+                             data-testid={isLeadTask(task) ? 'open-lead-task' : undefined}
                            >
-                             View Details
+                             {isLeadTask(task) ? 'Open sheet' : 'View Details'}
                            </button>
                          </td>
                      </tr>

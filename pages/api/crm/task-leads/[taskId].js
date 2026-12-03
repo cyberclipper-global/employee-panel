@@ -1,0 +1,20 @@
+// A lead-calling task's sheet (businesses from the Data Center).
+// GET -> task summary + rows. PUT { rows: [{ id, status, reason, email }], submit } -> saves;
+// businesses with a status other than New are added to / updated in All Leads.
+import { crmHandler, queryString, rateLimit } from '@/lib/crm/http';
+import { requireEmployee } from '@/lib/crm/employeeAuth';
+import { getTaskSheet, saveTaskSheet } from '@/lib/crm/taskLeads';
+
+export const config = { maxDuration: 60, api: { bodyParser: { sizeLimit: '512kb' } } };
+
+export default crmHandler({
+  GET: async (req, res) => {
+    const { companyId, employeeId } = await requireEmployee(req);
+    return res.status(200).json(await getTaskSheet(companyId, employeeId, queryString(req.query.taskId, 128)));
+  },
+  PUT: async (req, res) => {
+    const { companyId, employeeId, employee, actor } = await requireEmployee(req);
+    rateLimit(`task-sheet:${companyId}:${employeeId}`, 120, 60 * 60 * 1000);
+    return res.status(200).json(await saveTaskSheet(companyId, employeeId, queryString(req.query.taskId, 128), req.body || {}, { actor, employee }));
+  },
+});
