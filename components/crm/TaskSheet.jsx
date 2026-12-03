@@ -90,6 +90,36 @@ export function TaskSheet({ taskId, onBack }) {
     } catch (err) { setError(err); setConfirm(false); } finally { setBusy(''); }
   };
 
+  // Checks business websites for an email, a few at a time, and fills them in
+  // without touching unsaved edits.
+  const [finding, setFinding] = useState(null); // { done, total }
+  const findEmails = async () => {
+    const total = data.findable;
+    let done = 0;
+    let found = 0;
+    setFinding({ done, total });
+    try {
+      for (let i = 0; i < 50; i += 1) {
+        const r = await crmFetch(`/api/crm/task-leads/${encodeURIComponent(taskId)}`, { method: 'POST', body: { action: 'find-emails' } });
+        done += r.checked;
+        found += r.found;
+        const byId = Object.fromEntries(r.results.map((x) => [x.id, x]));
+        setData((d) => ({
+          ...d,
+          findable: r.remaining,
+          rows: d.rows.map((row) => (byId[row.id] ? { ...row, emailChecked: true, ...(byId[row.id].email && !row.email ? { email: byId[row.id].email, emailFromWebsite: true } : {}) } : row)),
+        }));
+        setFinding({ done, total });
+        if (!r.remaining || !r.checked) break;
+      }
+      toast(found ? `Found ${found} email${found === 1 ? '' : 's'} on ${done} website${done === 1 ? '' : 's'}` : `No emails found on ${done} website${done === 1 ? '' : 's'}`);
+    } catch (err) {
+      toast(err.message, 'error');
+    } finally {
+      setFinding(null);
+    }
+  };
+
   if (error && !data) return <ErrorBanner error={error} onRetry={load} />;
   if (!data) return <LoadingBlock label="Loading the task…" />;
   const t = data.task;
@@ -121,6 +151,11 @@ export function TaskSheet({ taskId, onBack }) {
               <button key={s.value} type="button" onClick={() => setFilter(filter === s.value ? '' : s.value)} className={cx('rounded-full border px-2 py-0.5', STATUS_STYLE[s.value], filter === s.value && 'ring-2 ring-[#28BD78]')}>{s.label}: {counts[s.value]}</button>
             ))}
           </div>
+          {!t.completed && (data.findable > 0 || finding) && (
+            <Button size="sm" variant="secondary" onClick={findEmails} loading={!!finding} disabled={!!finding || Boolean(busy)} data-testid="find-emails" title="Looks for a public email on each business's website (respects robots.txt)">
+              {finding ? `Checking websites… ${finding.done}/${finding.total}` : `Find emails from websites (${data.findable})`}
+            </Button>
+          )}
           {dirty > 0 && <span className="ml-auto text-xs font-medium text-amber-700">{dirty} unsaved change{dirty === 1 ? '' : 's'}</span>}
         </div>
         <div className="px-3 pt-3"><ErrorBanner error={error} /></div>
@@ -130,7 +165,7 @@ export function TaskSheet({ taskId, onBack }) {
               <thead className="sticky top-0 z-10 text-xs uppercase text-white" style={{ background: 'linear-gradient(90deg, #16a34a 0%, #45CA8A 100%)' }}>
                 <tr>
                   <th className="w-10 px-2 py-2">#</th><th className="px-2 py-2">Business name</th><th className="px-2 py-2">Phone</th><th className="px-2 py-2">Website</th>
-                  <th className="w-56 px-2 py-2">Email</th><th className="w-40 px-2 py-2">Status</th><th className="w-72 px-2 py-2">Remarks / Client&apos;s request</th>
+                  <th className="w-56 px-2 py-2">Email</th><th className="w-40 px-2 py-2">Status</th><th className="w-80 px-2 py-2">Remarks / Client&apos;s request</th>
                 </tr>
               </thead>
               <tbody>
@@ -140,13 +175,13 @@ export function TaskSheet({ taskId, onBack }) {
                     <td className="px-2 py-2"><div className="font-medium text-gray-900">{r.name}</div>{r.address && <div className="max-w-xs truncate text-xs text-gray-500" title={r.address}>{r.address}</div>}</td>
                     <td className="whitespace-nowrap px-2 py-2">{r.phone ? <a className="text-[#10784b] hover:underline" href={`tel:${r.phone.replace(/[^\d+]/g, '')}`}>{r.phone}</a> : <span className="text-gray-400">—</span>}</td>
                     <td className="max-w-[200px] px-2 py-2">{r.website ? <a className="block truncate text-[#10784b] hover:underline" href={r.website} target="_blank" rel="noopener noreferrer" title={r.website}>{r.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : <span className="text-gray-400">—</span>}</td>
-                    <td className="px-2 py-2"><input className={cell} type="email" value={r.email} placeholder="Add email" onChange={(e) => change(r, 'email', e.target.value)} aria-label={`Email of ${r.name}`} maxLength={254} /></td>
+                    <td className="px-2 py-2"><input className={cell} type="email" value={r.email} placeholder="Add email" onChange={(e) => change(r, 'email', e.target.value)} aria-label={`Email of ${r.name}`} maxLength={254} />{r.emailFromWebsite && r.email && <div className="mt-0.5 text-[11px] text-[#10784b]">Found on website</div>}{!r.email && r.emailChecked && r.website && <div className="mt-0.5 text-[11px] text-gray-400">None on website</div>}</td>
                     <td className="px-2 py-2">
                       <select className={cx(base, STATUS_STYLE[r.status] || STATUS_STYLE.new)} value={r.status} onChange={(e) => change(r, 'status', e.target.value)} aria-label={`Status of ${r.name}`}>
                         {data.statuses.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                       </select>
                     </td>
-                    <td className="px-2 py-2"><textarea className={cx(cell, 'min-h-[2.25rem] resize-y')} rows={r.reason && r.reason.length > 40 ? 3 : 1} value={r.reason} placeholder={REMARK_HINT[r.status] || ''} onChange={(e) => change(r, 'reason', e.target.value)} aria-label={`Remarks for ${r.name}`} maxLength={500} /></td>
+                    <td className="px-2 py-2"><textarea className={cx(cell, 'min-h-[4.75rem] resize-y leading-snug')} rows={3} value={r.reason} placeholder={REMARK_HINT[r.status] || ''} onChange={(e) => change(r, 'reason', e.target.value)} aria-label={`Remarks for ${r.name}`} maxLength={500} /></td>
                   </tr>
                 ))}
               </tbody>
