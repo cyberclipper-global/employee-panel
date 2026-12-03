@@ -7,15 +7,28 @@ import { Button, ErrorBanner, LoadingBlock, EmptyState, Modal, inputClass, useTo
 import { crmFetch } from '../../utils/crmClient';
 
 const STATUS_STYLE = {
-  new: 'border-gray-300 bg-white',
-  contacted: 'border-blue-300 bg-blue-50',
-  interested: 'border-green-300 bg-green-50',
-  follow_up: 'border-amber-300 bg-amber-50',
-  not_interested: 'border-red-300 bg-red-50',
-  converted: 'border-emerald-400 bg-emerald-50',
-  lost: 'border-gray-400 bg-gray-100',
+  new: 'border-gray-300 bg-white text-gray-900',
+  contacted: 'border-blue-300 bg-blue-50 text-blue-900',
+  interested: 'border-green-300 bg-green-50 text-green-900',
+  follow_up: 'border-amber-300 bg-amber-50 text-amber-900',
+  not_interested: 'border-red-300 bg-red-50 text-red-900',
+  converted: 'border-emerald-400 bg-emerald-50 text-emerald-900',
+  lost: 'border-gray-400 bg-gray-100 text-gray-900',
 };
-const cell = 'w-full rounded border px-2 py-1 text-sm focus:border-[#28BD78] focus:outline-none focus:ring-1 focus:ring-[#28BD78]/40';
+// Explicit colours: the panel's dark-mode text colour would otherwise make
+// the typed text invisible on these white fields.
+const base = 'w-full rounded border px-2 py-1 text-sm text-gray-900 placeholder:text-gray-400 caret-gray-900 [color-scheme:light] focus:border-[#28BD78] focus:outline-none focus:ring-1 focus:ring-[#28BD78]/40';
+const cell = `${base} border-gray-300 bg-white`;
+// What to write in "Remarks / client's request", by status.
+const REMARK_HINT = {
+  new: 'Notes before calling (optional)',
+  contacted: 'What was discussed?',
+  interested: 'What do they want from us?',
+  follow_up: 'When to call back, and why?',
+  not_interested: 'Why not interested?',
+  converted: 'What did they take / ask from us?',
+  lost: 'Why was it lost?',
+};
 
 function Info({ label, children }) {
   return (
@@ -117,7 +130,7 @@ export function TaskSheet({ taskId, onBack }) {
               <thead className="sticky top-0 z-10 text-xs uppercase text-white" style={{ background: 'linear-gradient(90deg, #16a34a 0%, #45CA8A 100%)' }}>
                 <tr>
                   <th className="w-10 px-2 py-2">#</th><th className="px-2 py-2">Business name</th><th className="px-2 py-2">Phone</th><th className="px-2 py-2">Website</th>
-                  <th className="w-56 px-2 py-2">Email</th><th className="w-40 px-2 py-2">Status</th><th className="w-64 px-2 py-2">Reason</th>
+                  <th className="w-56 px-2 py-2">Email</th><th className="w-40 px-2 py-2">Status</th><th className="w-72 px-2 py-2">Remarks / Client&apos;s request</th>
                 </tr>
               </thead>
               <tbody>
@@ -129,11 +142,11 @@ export function TaskSheet({ taskId, onBack }) {
                     <td className="max-w-[200px] px-2 py-2">{r.website ? <a className="block truncate text-[#10784b] hover:underline" href={r.website} target="_blank" rel="noopener noreferrer" title={r.website}>{r.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : <span className="text-gray-400">—</span>}</td>
                     <td className="px-2 py-2"><input className={cell} type="email" value={r.email} placeholder="Add email" onChange={(e) => change(r, 'email', e.target.value)} aria-label={`Email of ${r.name}`} maxLength={254} /></td>
                     <td className="px-2 py-2">
-                      <select className={cx(cell, STATUS_STYLE[r.status])} value={r.status} onChange={(e) => change(r, 'status', e.target.value)} aria-label={`Status of ${r.name}`}>
+                      <select className={cx(base, STATUS_STYLE[r.status] || STATUS_STYLE.new)} value={r.status} onChange={(e) => change(r, 'status', e.target.value)} aria-label={`Status of ${r.name}`}>
                         {data.statuses.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
                       </select>
                     </td>
-                    <td className="px-2 py-2"><input className={cell} value={r.reason} placeholder={r.status === 'new' ? '' : 'Why? e.g. call back Monday'} onChange={(e) => change(r, 'reason', e.target.value)} aria-label={`Reason for ${r.name}`} maxLength={500} /></td>
+                    <td className="px-2 py-2"><textarea className={cx(cell, 'min-h-[2.25rem] resize-y')} rows={r.reason && r.reason.length > 40 ? 3 : 1} value={r.reason} placeholder={REMARK_HINT[r.status] || ''} onChange={(e) => change(r, 'reason', e.target.value)} aria-label={`Remarks for ${r.name}`} maxLength={500} /></td>
                   </tr>
                 ))}
               </tbody>
@@ -141,7 +154,7 @@ export function TaskSheet({ taskId, onBack }) {
           </div>
         )}
         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-gray-200 p-3">
-          <span className="mr-auto text-xs text-gray-500">Businesses with a status other than New are added to All Leads (assigned to you) with that status and reason.</span>
+          <span className="mr-auto text-xs text-gray-500">Businesses with a status other than New are added to All Leads (assigned to you) with that status and your remarks.</span>
           <Button variant="secondary" loading={busy === 'save'} disabled={!dirty || Boolean(busy)} onClick={() => save(false)}>Update sheet</Button>
           {!t.completed && <Button loading={busy === 'submit'} disabled={Boolean(busy)} onClick={() => setConfirm(true)}>Submit task</Button>}
         </div>
