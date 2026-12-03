@@ -181,7 +181,7 @@ function Workspace() {
         { value: 'calls', label: 'Call history' },
         { value: 'tasks', label: 'Lead tasks' },
       ]} />
-      {tab === 'tasks' && (taskId ? <TaskSheet taskId={taskId} onBack={closeTask} /> : <LeadTasks onOpen={openTask} />)}
+      {tab === 'tasks' && (taskId ? <TaskSheet taskId={taskId} onBack={closeTask} callingEnabled={callingEnabled} /> : <LeadTasks onOpen={openTask} />)}
       {tab === 'leads' && <LeadsList onOpen={setOpenId} reloadKey={reloadKey} onMeta={onMeta} canCreate={meta.permissions?.canCreate} onAdd={() => setAdding(true)} />}
       {tab === 'followups' && <MyFollowups onOpen={setOpenId} reloadKey={reloadKey} />}
       {tab === 'calls' && <MyCalls onOpen={setOpenId} onCallingEnabled={setCallingEnabled} />}
