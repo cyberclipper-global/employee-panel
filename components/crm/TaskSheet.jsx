@@ -40,6 +40,153 @@ function Info({ label, children }) {
   );
 }
 
+const ago = (iso) => {
+  if (!iso) return '';
+  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (m < 60) return `${Math.max(m, 1)}m ago`;
+  if (m < 1440) return `${Math.round(m / 60)}h ago`;
+  return formatDate(iso);
+};
+
+function IconBtn({ label, reason, onClick, busy, color, children, testId }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={Boolean(reason) || busy}
+      title={reason || label}
+      aria-label={label}
+      data-testid={testId}
+      className={cx('inline-flex h-8 w-8 items-center justify-center rounded-full border transition-colors disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-50 disabled:text-gray-300', color)}
+    >
+      {busy ? <span className="h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" /> : children}
+    </button>
+  );
+}
+
+function ContactButtons({ row, disabled, busy, callReason, waReason, mailReason, onCall, onWhatsapp, onEmail }) {
+  const off = disabled ? 'This task is submitted' : '';
+  const done = [row.lastCallAt && `Called ${ago(row.lastCallAt)}`, row.lastWhatsappAt && `WhatsApp ${ago(row.lastWhatsappAt)}`, row.lastEmailedAt && `Mailed ${ago(row.lastEmailedAt)}`].filter(Boolean);
+  return (
+    <div>
+      <div className="flex items-center gap-1.5">
+        <IconBtn label={`Call ${row.name}`} reason={off || callReason} busy={busy} onClick={onCall} color="border-green-200 bg-green-50 text-green-700 hover:bg-green-100" testId="row-call">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>
+        </IconBtn>
+        <IconBtn label={`WhatsApp ${row.name}`} reason={off || waReason} onClick={onWhatsapp} color="border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100" testId="row-whatsapp">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2a8.2 8.2 0 01-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3a.4.4 0 000-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 00-.7.3 3 3 0 00-.9 2.2 5.2 5.2 0 001.1 2.8 11.9 11.9 0 004.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 001.8-1.3 2.3 2.3 0 00.2-1.3c-.1-.1-.3-.2-.5-.3z" /></svg>
+        </IconBtn>
+        <IconBtn label={`Email ${row.name}`} reason={off || mailReason} onClick={onEmail} color="border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100" testId="row-email">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="2" /><path d="M3 7l9 6 9-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+        </IconBtn>
+      </div>
+      {done.length > 0 && <div className="mt-1 max-w-[150px] whitespace-normal text-[11px] leading-tight text-gray-500">{done.join(' · ')}</div>}
+    </div>
+  );
+}
+
+// WhatsApp (approved template or free text) or email, sent from the company.
+function MessageModal({ kind, row, taskId, options, onClose, onSent }) {
+  const toast = useToast();
+  const wa = options?.whatsapp;
+  const mail = options?.email;
+  const [tplId, setTplId] = useState(() => (kind === 'whatsapp' && wa?.templates[0]?.id) || '');
+  const [params, setParams] = useState([]);
+  const [text, setText] = useState('');
+  const [subject, setSubject] = useState('');
+  const [body, setBody] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const waTpl = kind === 'whatsapp' ? wa?.templates.find((t) => t.id === tplId) : null;
+
+  useEffect(() => {
+    if (!waTpl) return;
+    setParams(Array.from({ length: waTpl.params }, (_, i) => (i === 0 ? row.name : '')));
+  }, [waTpl, row.name]);
+  const pickMail = (id) => {
+    setTplId(id);
+    const t = mail?.templates.find((x) => x.id === id);
+    if (t) { setSubject(t.subject); setBody(t.body); }
+  };
+
+  const send = async () => {
+    setBusy(true); setError('');
+    try {
+      const payload = kind === 'whatsapp'
+        ? { action: 'whatsapp', rowId: row.id, ...(waTpl ? { template: { name: waTpl.name, language: waTpl.language, params } } : { text }) }
+        : { action: 'email', rowId: row.id, to: row.email, subject, body };
+      await crmFetch(`/api/crm/task-leads/${encodeURIComponent(taskId)}`, { method: 'POST', body: payload });
+      toast(kind === 'whatsapp' ? 'WhatsApp message sent' : `Email sent to ${row.email}`);
+      onSent();
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const preview = waTpl ? waTpl.body.replace(/\{\{\s*(\d+)\s*\}\}/g, (_, i) => params[Number(i) - 1] || `{{${i}}}`) : '';
+  const title = kind === 'whatsapp' ? `WhatsApp ${row.name}` : `Email ${row.name}`;
+  return (
+    <Modal
+      open
+      onClose={busy ? undefined : onClose}
+      title={title}
+      size="md"
+      footer={<><Button variant="secondary" onClick={onClose} disabled={busy}>Cancel</Button><Button onClick={send} loading={busy} data-testid="send-message">Send</Button></>}
+    >
+      {!options ? <LoadingBlock label="Loading…" /> : kind === 'whatsapp' ? (
+        <div className="space-y-3 text-sm">
+          <p className="text-gray-600">Sent from the company&apos;s WhatsApp Business number to {row.phoneMasked}. The number stays hidden.</p>
+          {wa.error && <p className="rounded-lg bg-red-50 px-3 py-2 text-red-700">{wa.error}</p>}
+          <label className="block">
+            <span className="mb-1 block text-xs font-medium uppercase tracking-wide text-gray-500">Message</span>
+            <select className={inputClass} value={tplId} onChange={(e) => setTplId(e.target.value)} aria-label="WhatsApp template">
+              {wa.templates.map((t) => <option key={t.id} value={t.id}>{t.name.replace(/_/g, ' ')} ({t.language})</option>)}
+              <option value="">Free text — only if they replied in the last 24 hours</option>
+            </select>
+          </label>
+          {waTpl ? (
+            <>
+              {params.map((p, i) => (
+                <label key={i} className="block">
+                  <span className="mb-1 block text-xs text-gray-500">{`Value {{${i + 1}}}`}{i === 0 ? ' (business name)' : ''}</span>
+                  <input className={inputClass} value={p} onChange={(e) => setParams((arr) => arr.map((x, j) => (j === i ? e.target.value : x)))} maxLength={500} aria-label={`Template value ${i + 1}`} />
+                </label>
+              ))}
+              <div className="whitespace-pre-line rounded-xl bg-[#e7fbe9] p-3 text-gray-800" data-testid="wa-preview">
+                {waTpl.header && <div className="mb-1 font-semibold">{waTpl.header}</div>}
+                {preview}
+                {waTpl.footer && <div className="mt-1 text-xs text-gray-500">{waTpl.footer}</div>}
+              </div>
+            </>
+          ) : (
+            <>
+              <textarea className={cx(inputClass, 'min-h-[7rem]')} value={text} onChange={(e) => setText(e.target.value)} maxLength={4000} placeholder="Your message" aria-label="WhatsApp message" />
+              <p className="text-xs text-amber-700">WhatsApp only delivers free text if this business messaged your number in the last 24 hours. For a first message, use a template.</p>
+            </>
+          )}
+          {!wa.templates.length && !wa.error && <p className="text-xs text-gray-500">No approved templates yet. Your admin can create them in WhatsApp Manager.</p>}
+        </div>
+      ) : (
+        <div className="space-y-3 text-sm">
+          <p className="text-gray-600">To <strong>{row.email}</strong>, sent from the company email. Replies show up in the admin panel&apos;s Hot leads.</p>
+          {mail.templates.length > 0 && (
+            <select className={inputClass} value={tplId} onChange={(e) => pickMail(e.target.value)} aria-label="Email template">
+              <option value="">Write my own</option>
+              {mail.templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+            </select>
+          )}
+          <input className={inputClass} value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" maxLength={200} aria-label="Subject" />
+          <textarea className={cx(inputClass, 'min-h-[10rem]')} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Message" maxLength={20000} aria-label="Email message" />
+          <p className="text-xs text-gray-500">{'{{name}}'}, {'{{first_name}}'}, {'{{company}}'} and {'{{employee}}'} are filled in when sending.</p>
+        </div>
+      )}
+      {error && <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{error}</p>}
+    </Modal>
+  );
+}
+
 export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -126,6 +273,12 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
   const [calling, setCalling] = useState('');
   const [dialLead, setDialLead] = useState(null);
   const [dialBusy, setDialBusy] = useState(false);
+  // WhatsApp / email: templates and whether each is set up.
+  const [outreach, setOutreach] = useState(null);
+  const [messaging, setMessaging] = useState(null); // { kind, row }
+  useEffect(() => {
+    crmFetch(`/api/crm/task-leads/${encodeURIComponent(taskId)}`, { method: 'POST', body: { action: 'outreach-options' } }).then(setOutreach).catch(() => {});
+  }, [taskId]);
   const startCall = async (row) => {
     if (dirty && edits[row.id]) { toast('Save the sheet first (Update sheet), then call.', 'error'); return; }
     setCalling(row.id);
@@ -186,10 +339,10 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
         <div className="px-3 pt-3"><ErrorBanner error={error} /></div>
         {!shown.length ? <EmptyState title="No businesses with this status" description="Choose another status in the filter." /> : (
           <div className="max-h-[65vh] overflow-auto">
-            <table className="w-full min-w-[980px] border-collapse text-left text-sm">
+            <table className="w-full min-w-[1120px] border-collapse text-left text-sm">
               <thead className="sticky top-0 z-10 text-xs uppercase text-white" style={{ background: 'linear-gradient(90deg, #16a34a 0%, #45CA8A 100%)' }}>
                 <tr>
-                  <th className="w-10 px-2 py-2">#</th><th className="px-2 py-2">Business name</th><th className="px-2 py-2">Phone</th><th className="px-2 py-2">Website</th>
+                  <th className="w-10 px-2 py-2">#</th><th className="px-2 py-2">Business name</th><th className="px-2 py-2">Phone</th><th className="px-2 py-2">Contact</th><th className="px-2 py-2">Website</th>
                   <th className="w-56 px-2 py-2">Email</th><th className="w-40 px-2 py-2">Status</th><th className="w-80 px-2 py-2">Remarks / Client&apos;s request</th>
                 </tr>
               </thead>
@@ -199,17 +352,21 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
                     <td className="px-2 py-2 text-gray-500">{r.no}</td>
                     <td className="px-2 py-2"><div className="font-medium text-gray-900">{r.name}</div>{r.address && <div className="max-w-xs truncate text-xs text-gray-500" title={r.address}>{r.address}</div>}</td>
                     <td className="whitespace-nowrap px-2 py-2">
-                      {r.hasPhone ? (
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-xs text-gray-600" title="The number is hidden. Use Call to ring it from the panel.">{r.phoneMasked}</span>
-                          {r.callable && callingEnabled && !t.completed && (
-                            <button type="button" onClick={() => startCall(r)} disabled={calling === r.id || Boolean(dialLead)} className="rounded-full bg-[#28BD78] px-2.5 py-0.5 text-xs font-semibold text-white hover:bg-[#21a467] disabled:opacity-60" aria-label={`Call ${r.name}`}>
-                              {calling === r.id ? '…' : 'Call'}
-                            </button>
-                          )}
-                        </div>
-                      ) : <span className="text-gray-400">—</span>}
+                      {r.hasPhone ? <span className="font-mono text-xs text-gray-600" title="The number is hidden. Use Call or WhatsApp to reach them from the panel.">{r.phoneMasked}</span> : <span className="text-gray-400">—</span>}
                       {r.hasPhone && !r.callable && <div className="text-[11px] text-gray-400">Not a mobile number</div>}
+                    </td>
+                    <td className="whitespace-nowrap px-2 py-2">
+                      <ContactButtons
+                        row={r}
+                        disabled={t.completed}
+                        busy={calling === r.id}
+                        callReason={!r.callable ? (r.hasPhone ? 'Not a mobile number' : 'No phone number') : !callingEnabled ? 'Calling is not set up yet (ask your admin to configure Plivo)' : ''}
+                        waReason={!r.callable ? (r.hasPhone ? 'Not a mobile number' : 'No phone number') : !outreach ? 'Loading…' : !outreach.whatsapp.configured ? 'WhatsApp is not set up yet (ask your admin)' : ''}
+                        mailReason={!r.email ? 'Add an email first' : !outreach ? 'Loading…' : !outreach.email.configured ? 'Email is not set up yet (ask your admin)' : ''}
+                        onCall={() => startCall(r)}
+                        onWhatsapp={() => setMessaging({ kind: 'whatsapp', row: r })}
+                        onEmail={() => { if (edits[r.id]?.email) { toast('Save the sheet first (Update sheet), then email.', 'error'); return; } setMessaging({ kind: 'email', row: r }); }}
+                      />
                     </td>
                     <td className="max-w-[200px] px-2 py-2">{r.website ? <a className="block truncate text-[#10784b] hover:underline" href={r.website} target="_blank" rel="noopener noreferrer" title={r.website}>{r.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : <span className="text-gray-400">—</span>}</td>
                     <td className="px-2 py-2"><input className={cell} type="email" value={r.email} placeholder="Add email" onChange={(e) => change(r, 'email', e.target.value)} aria-label={`Email of ${r.name}`} maxLength={254} />{r.emailFromWebsite && r.email && <div className="mt-0.5 text-[11px] text-[#10784b]">Found on website</div>}{!r.email && r.emailChecked && r.website && <div className="mt-0.5 text-[11px] text-gray-400">None on website</div>}</td>
@@ -232,6 +389,16 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
         </div>
       </div>
 
+      {messaging && (
+        <MessageModal
+          kind={messaging.kind}
+          row={messaging.row}
+          taskId={taskId}
+          options={outreach}
+          onClose={() => setMessaging(null)}
+          onSent={() => { setMessaging(null); refreshAfterCall(); }}
+        />
+      )}
       <Modal open={!!dialLead} onClose={() => { if (!dialBusy) { setDialLead(null); refreshAfterCall(); } }} title="Web call" size="sm">
         {dialLead && (
           <div className="space-y-2">
