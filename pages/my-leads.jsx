@@ -4,7 +4,7 @@ import Header from '../components/header';
 import { useSidebar } from '../context/SidebarContext';
 import {
   ToastProvider, Tabs, StatCard, Button, StatusBadge, PriorityBadge, LoadingBlock, ErrorBanner, EmptyState, Pagination,
-  inputClass, formatDateTime, useCursorPager, useDebounced, useToast, cx,
+  Modal, Field, inputClass, formatDateTime, useCursorPager, useDebounced, useToast, cx,
 } from '../components/crm/ui';
 import { FollowupList, CallList } from '../components/crm/Sections';
 import MyLeadDrawer from '../components/crm/MyLeadDrawer';
@@ -13,6 +13,95 @@ import { TaskSheet, LeadTasks } from '../components/crm/TaskSheet';
 import { useRouter } from 'next/router';
 import { crmFetch } from '../utils/crmClient';
 import { LEAD_STATUSES, LEAD_PRIORITIES } from '../lib/crm/constants';
+
+// One-click email campaign to the employee's own leads. Replies come back to
+// the company mailbox and make the lead Hot (admin: Lead Inbox → Hot leads).
+function EmailMyLeads({ open, onClose, filters, onSent }) {
+  const toast = useToast();
+  const [info, setInfo] = useState(null);
+  const [error, setError] = useState(null);
+  const [subject, setSubject] = useState('');
+  const [body, setBody] = useState('');
+  const [tplId, setTplId] = useState('');
+  const [onlyFiltered, setOnlyFiltered] = useState(true);
+  const [progress, setProgress] = useState(null);
+  const hasFilter = Boolean(filters.status || filters.priority);
+  const used = onlyFiltered && hasFilter ? { status: filters.status || '', priority: filters.priority || '' } : {};
+
+  useEffect(() => {
+    if (!open) return;
+    setInfo(null); setError(null);
+    crmFetch('/api/crm/my-leads/email', { query: used }).then(setInfo, setError);
+  }, [open, onlyFiltered, filters.status, filters.priority]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (!open) { setProgress(null); } }, [open]);
+
+  const pick = (id) => {
+    setTplId(id);
+    const t = info?.templates.find((x) => x.id === id);
+    if (t) { setSubject(t.subject); setBody(t.body); }
+  };
+  const running = progress && !progress.done;
+  const send = async () => {
+    setProgress({ sent: 0, skipped: 0, failed: 0, audience: 0, done: false });
+    try {
+      const start = await crmFetch('/api/crm/my-leads/email', { method: 'POST', body: { action: 'start', subject, body, filters: used } });
+      let r = { done: false };
+      while (!r.done) {
+        // eslint-disable-next-line no-await-in-loop
+        r = await crmFetch('/api/crm/my-leads/email', { method: 'POST', body: { action: 'send', campaignId: start.campaignId } });
+        setProgress(r);
+      }
+      toast(`Email sent to ${r.sent} lead${r.sent === 1 ? '' : 's'}${r.test ? ' (test mode: sent to the test address)' : ''}`);
+      onSent?.();
+    } catch (err) {
+      toast(err.message, 'error');
+      setProgress((p) => (p ? { ...p, done: true, error: err.message } : null));
+    }
+  };
+  const count = Math.min(info?.withEmail || 0, info?.max || 500);
+  return (
+    <Modal open={open} onClose={running ? undefined : onClose} title="Email my leads" size="md"
+      footer={progress?.done ? <Button onClick={onClose}>Close</Button> : (
+        <>
+          <Button variant="secondary" onClick={onClose} disabled={running}>Cancel</Button>
+          <Button onClick={send} loading={running} disabled={!info?.configured || !count || !subject.trim() || !body.trim()} data-testid="send-my-leads-email">Send to {count} lead{count === 1 ? '' : 's'}</Button>
+        </>
+      )}>
+      <div className="space-y-4">
+        <ErrorBanner error={error} />
+        {info && !info.configured && <div className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">Email is not set up yet. Ask your admin to set the SMTP settings.</div>}
+        {info?.testRecipient && <div className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">Test mode is on (set by your admin): up to 10 emails go to the test address instead of your leads.</div>}
+        {progress ? (
+          <div className="space-y-2 py-4 text-center" data-testid="email-progress">
+            <div className="text-3xl font-bold text-[#10784b]">{progress.sent}<span className="text-lg font-normal text-gray-400"> / {progress.audience || count}</span></div>
+            <div className="text-sm text-gray-600">{progress.done ? (progress.error ? `Stopped: ${progress.error}` : 'Done. Replies will show as Hot leads.') : 'Sending… keep this window open.'}</div>
+            <div className="mx-auto h-2 max-w-sm overflow-hidden rounded-full bg-gray-100"><div className="h-full bg-[#28BD78] transition-all" style={{ width: `${Math.min(100, Math.round(((progress.sent + progress.failed) / Math.max(1, progress.audience || count)) * 100))}%` }} /></div>
+            {(progress.failed > 0 || progress.skipped > 0) && <div className="text-xs text-gray-500">{progress.failed ? `${progress.failed} failed` : ''}{progress.failed && progress.skipped ? ' · ' : ''}{progress.skipped ? `${progress.skipped} skipped (no email or unsubscribed)` : ''}</div>}
+          </div>
+        ) : (
+          <>
+            <div className="rounded-lg bg-gray-50 px-3 py-2 text-sm text-gray-700">
+              {!info ? 'Counting your leads…' : <><strong>{count}</strong> of your {info.total} lead{info.total === 1 ? '' : 's'} {hasFilter && onlyFiltered ? 'in this filter ' : ''}have an email address.{info.withEmail > info.max ? ` Max ${info.max} per campaign.` : ''}</>}
+              {hasFilter && <label className="mt-1 flex items-center gap-2 text-xs text-gray-600"><input type="checkbox" checked={onlyFiltered} onChange={(e) => setOnlyFiltered(e.target.checked)} /> Only leads in the current filter ({[filters.status, filters.priority].filter(Boolean).join(', ')})</label>}
+            </div>
+            {info?.templates?.length > 0 && (
+              <Field label="Template">
+                <select className={inputClass} value={tplId} onChange={(e) => pick(e.target.value)} aria-label="Email template">
+                  <option value="">Write my own</option>
+                  {info.templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+                </select>
+              </Field>
+            )}
+            <Field label="Subject"><input className={inputClass} value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={200} aria-label="Subject" /></Field>
+            <Field label="Message" hint="Placeholders: {{first_name}}, {{name}}, {{company}}, {{product}}, {{employee}}. Replies come to the company inbox and the lead becomes Hot.">
+              <textarea className={cx(inputClass, 'min-h-[10rem]')} value={body} onChange={(e) => setBody(e.target.value)} maxLength={20000} aria-label="Message" />
+            </Field>
+          </>
+        )}
+      </div>
+    </Modal>
+  );
+}
 
 function LeadsList({ onOpen, reloadKey, onMeta, onAdd, canCreate }) {
   const [filters, setFilters] = useState({});
@@ -24,6 +113,7 @@ function LeadsList({ onOpen, reloadKey, onMeta, onAdd, canCreate }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const pager = useCursorPager();
+  const [emailing, setEmailing] = useState(false);
 
   useEffect(() => { pager.reset(); }, [filters, search]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -58,8 +148,12 @@ function LeadsList({ onOpen, reloadKey, onMeta, onAdd, canCreate }) {
           <option value="">All priorities</option>{LEAD_PRIORITIES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
         </select>
         {anyFilter && <Button size="sm" variant="ghost" onClick={() => { setFilters({}); setSearchInput(''); }}>Clear</Button>}
-        {canCreate && <Button className="ml-auto" onClick={onAdd}>+ Add lead</Button>}
+        <div className="ml-auto flex gap-2">
+          <Button variant="secondary" onClick={() => setEmailing(true)} data-testid="email-my-leads">✉ Email my leads</Button>
+          {canCreate && <Button onClick={onAdd}>+ Add lead</Button>}
+        </div>
       </div>
+      <EmailMyLeads open={emailing} onClose={() => setEmailing(false)} filters={filters} onSent={load} />
       <div className="p-3 pb-0"><ErrorBanner error={error} onRetry={load} /></div>
       {rows === null ? <LoadingBlock /> : rows.length === 0 ? (
         <EmptyState title={anyFilter ? 'No leads match these filters' : 'No leads assigned to you yet'} description={anyFilter ? 'Try clearing the filters.' : 'Leads your admin assigns to you will show up here.'} />
