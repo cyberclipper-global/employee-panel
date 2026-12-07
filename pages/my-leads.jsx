@@ -3,7 +3,7 @@ import SideMenu from '../components/sidemenu';
 import Header from '../components/header';
 import { useSidebar } from '../context/SidebarContext';
 import {
-  ToastProvider, Tabs, StatCard, Button, StatusBadge, PriorityBadge, LoadingBlock, ErrorBanner, EmptyState, Pagination,
+  ToastProvider, Button, StatusBadge, LoadingBlock, ErrorBanner, EmptyState, Pagination,
   Modal, Field, inputClass, formatDateTime, useCursorPager, useDebounced, useToast, cx,
 } from '../components/crm/ui';
 import { FollowupList, CallList } from '../components/crm/Sections';
@@ -13,6 +13,82 @@ import { TaskSheet, LeadTasks } from '../components/crm/TaskSheet';
 import { useRouter } from 'next/router';
 import { crmFetch } from '../utils/crmClient';
 import { LEAD_STATUSES, LEAD_PRIORITIES } from '../lib/crm/constants';
+import { Search, Mail, Plus, ChevronRight, X } from 'lucide-react';
+
+// ------------------------------------------------------------ small UI bits
+
+const PRIORITY_DOT = { hot: 'bg-red-500', warm: 'bg-amber-400', cold: 'bg-sky-400' };
+const AVATAR_COLORS = ['bg-emerald-100 text-emerald-700', 'bg-sky-100 text-sky-700', 'bg-violet-100 text-violet-700', 'bg-amber-100 text-amber-700', 'bg-rose-100 text-rose-700', 'bg-teal-100 text-teal-700'];
+const toolbarInput = 'h-9 rounded-md border border-gray-200 bg-white px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:border-[#28BD78] focus:outline-none focus:ring-2 focus:ring-[#28BD78]/20';
+
+function initials(name) {
+  const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] || '?') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase();
+}
+function avatarColor(id) {
+  let h = 0;
+  for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return AVATAR_COLORS[h % AVATAR_COLORS.length];
+}
+function Avatar({ id, name }) {
+  return <span className={cx('flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold', avatarColor(id))}>{initials(name)}</span>;
+}
+
+function Priority({ value }) {
+  const label = LEAD_PRIORITIES.find((x) => x.value === value)?.label || value || 'Warm';
+  return <span className="inline-flex items-center gap-1.5 text-sm text-gray-700"><span className={cx('h-2 w-2 rounded-full', PRIORITY_DOT[value] || PRIORITY_DOT.warm)} />{label}</span>;
+}
+
+// "Today, 3:49 pm" / "Tomorrow, 10:00 am" / "5 Dec, 3:49 pm"
+function shortWhen(iso) {
+  if (!iso) return '';
+  const d = new Date(iso);
+  const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(d) - day(new Date())) / 86400000);
+  const time = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }).toLowerCase();
+  if (diff === 0) return `Today, ${time}`;
+  if (diff === 1) return `Tomorrow, ${time}`;
+  if (diff === -1) return `Yesterday, ${time}`;
+  return `${d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) })}, ${time}`;
+}
+function ago(iso) {
+  if (!iso) return '';
+  const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m}m ago`;
+  if (m < 1440) return `${Math.round(m / 60)}h ago`;
+  if (m < 43200) return `${Math.round(m / 1440)}d ago`;
+  return formatDateTime(iso).split(',')[0];
+}
+
+// Underlined tabs, like most CRMs.
+function LineTabs({ tabs, value, onChange }) {
+  return (
+    <div className="mb-4 flex gap-6 overflow-x-auto border-b border-gray-200" role="tablist">
+      {tabs.map((t) => (
+        <button key={t.value} type="button" role="tab" aria-selected={value === t.value} onClick={() => onChange(t.value)}
+          className={cx('-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-0.5 pb-2.5 pt-1 text-sm font-medium transition-colors', value === t.value ? 'border-[#28BD78] text-gray-900' : 'border-transparent text-gray-500 hover:text-gray-800')}>
+          {t.label}
+          {t.count ? <span className="rounded-full bg-red-50 px-1.5 text-xs font-semibold text-red-600">{t.count}</span> : null}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// One slim strip instead of three big cards.
+function KpiStrip({ items }) {
+  return (
+    <div className="mb-5 grid grid-cols-3 divide-x divide-gray-100 rounded-lg border border-gray-200 bg-white">
+      {items.map((k) => (
+        <button key={k.label} type="button" onClick={k.onClick} disabled={!k.onClick} className={cx('px-4 py-3 text-left', k.onClick && 'hover:bg-gray-50')}>
+          <div className="text-[11px] font-medium uppercase tracking-wide text-gray-500">{k.label}</div>
+          <div className={cx('mt-0.5 text-xl font-semibold', k.tone || 'text-gray-900')}>{k.value}</div>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 // One-click email campaign to the employee's own leads. Replies come back to
 // the company mailbox and make the lead Hot (admin: Lead Inbox → Hot leads).
@@ -138,43 +214,77 @@ function LeadsList({ onOpen, reloadKey, onMeta, onAdd, canCreate }) {
   const anyFilter = filters.status || filters.priority || search;
 
   return (
-    <div className="rounded-xl bg-white shadow-sm">
-      <div className="flex flex-wrap items-center gap-2 border-b p-3 border-gray-200">
-        <input className={cx(inputClass, 'sm:max-w-xs')} placeholder="Search name, company, email…" value={searchInput} onChange={(e) => setSearchInput(e.target.value)} aria-label="Search my leads" />
-        <select className={cx(inputClass, 'sm:w-auto')} value={filters.status || ''} onChange={setF('status')} aria-label="Status filter">
-          <option value="">All statuses</option>{LEAD_STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+    <div className="overflow-hidden rounded-lg border border-gray-200 bg-white">
+      <div className="flex flex-wrap items-center gap-2 border-b border-gray-200 px-3 py-2.5">
+        <div className="relative w-full sm:w-72">
+          <Search className="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <input className={cx(toolbarInput, 'w-full pl-8')} placeholder="Search name, company, email…" value={searchInput} onChange={(e) => setSearchInput(e.target.value)} aria-label="Search my leads" />
+        </div>
+        <select className={toolbarInput} value={filters.status || ''} onChange={setF('status')} aria-label="Status filter">
+          <option value="">All statuses</option>{LEAD_STATUSES.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}
         </select>
-        <select className={cx(inputClass, 'sm:w-auto')} value={filters.priority || ''} onChange={setF('priority')} aria-label="Priority filter">
-          <option value="">All priorities</option>{LEAD_PRIORITIES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+        <select className={toolbarInput} value={filters.priority || ''} onChange={setF('priority')} aria-label="Priority filter">
+          <option value="">All priorities</option>{LEAD_PRIORITIES.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}
         </select>
-        {anyFilter && <Button size="sm" variant="ghost" onClick={() => { setFilters({}); setSearchInput(''); }}>Clear</Button>}
-        <div className="ml-auto flex gap-2">
-          <Button variant="secondary" onClick={() => setEmailing(true)} data-testid="email-my-leads">✉ Email my leads</Button>
-          {canCreate && <Button onClick={onAdd}>+ Add lead</Button>}
+        {anyFilter && <button type="button" className="inline-flex h-9 items-center gap-1 px-2 text-sm text-gray-500 hover:text-gray-800" onClick={() => { setFilters({}); setSearchInput(''); }}><X className="h-3.5 w-3.5" />Clear</button>}
+        <div className="ml-auto flex items-center gap-2">
+          <button type="button" className="inline-flex h-9 items-center gap-1.5 rounded-md border border-gray-200 bg-white px-3 text-sm font-medium text-gray-700 hover:bg-gray-50" onClick={() => setEmailing(true)} data-testid="email-my-leads"><Mail className="h-4 w-4" />Email my leads</button>
+          {canCreate && <button type="button" className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#28BD78] px-3 text-sm font-medium text-white hover:bg-[#22a86a]" onClick={onAdd}><Plus className="h-4 w-4" />Add lead</button>}
         </div>
       </div>
       <EmailMyLeads open={emailing} onClose={() => setEmailing(false)} filters={filters} onSent={load} />
-      <div className="p-3 pb-0"><ErrorBanner error={error} onRetry={load} /></div>
+      {error && <div className="p-3 pb-0"><ErrorBanner error={error} onRetry={load} /></div>}
       {rows === null ? <LoadingBlock /> : rows.length === 0 ? (
         <EmptyState title={anyFilter ? 'No leads match these filters' : 'No leads assigned to you yet'} description={anyFilter ? 'Try clearing the filters.' : 'Leads your admin assigns to you will show up here.'} />
       ) : (
         <div className={cx('overflow-x-auto', loading && 'opacity-60')}>
-          <table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="text-xs uppercase text-white" style={{ background: 'linear-gradient(90deg, #16a34a 0%, #45CA8A 100%)' }}>
-              <tr><th className="px-3 py-2.5">Lead</th><th className="px-3 py-2.5">Mobile</th><th className="px-3 py-2.5">Status</th><th className="px-3 py-2.5">Priority</th><th className="px-3 py-2.5">Product</th><th className="px-3 py-2.5">Next follow-up</th><th className="px-3 py-2.5 text-right">Action</th></tr>
+          <table className="w-full min-w-[880px] text-left text-sm" data-testid="my-leads-table">
+            <thead className="border-b border-gray-200 bg-gray-50/80 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+              <tr>
+                <th className="px-4 py-2.5">Lead</th>
+                <th className="px-3 py-2.5">Phone</th>
+                <th className="px-3 py-2.5">Status</th>
+                <th className="px-3 py-2.5">Priority</th>
+                <th className="px-3 py-2.5">Product / source</th>
+                <th className="px-3 py-2.5">Last contact</th>
+                <th className="px-3 py-2.5">Next follow-up</th>
+                <th className="w-10 px-3 py-2.5"><span className="sr-only">Open</span></th>
+              </tr>
             </thead>
-            <tbody>
-              {rows.map((l, i) => {
+            <tbody className="divide-y divide-gray-100">
+              {rows.map((l) => {
                 const overdue = l.nextFollowUpAt && Date.parse(l.nextFollowUpAt) < Date.now();
+                const sub = [l.companyName, l.email || l.location].filter(Boolean).join(' · ');
                 return (
-                  <tr key={l.id} className={cx('cursor-pointer border-b hover:bg-green-50 border-gray-200', i % 2 ? 'bg-gray-50' : 'bg-white')} onClick={() => onOpen(l.id)}>
-                    <td className="px-3 py-2.5"><div className="font-medium text-gray-900">{l.fullName}</div><div className="text-xs text-gray-500">{[l.companyName, l.location].filter(Boolean).join(' · ')}</div></td>
-                    <td className="px-3 py-2.5 font-mono text-xs text-gray-600">{l.phoneMasked || '—'}</td>
+                  <tr key={l.id} className="group cursor-pointer hover:bg-[#f3fbf6]" onClick={() => onOpen(l.id)}>
+                    <td className="px-4 py-2.5">
+                      <div className="flex items-center gap-3">
+                        <Avatar id={l.id} name={l.fullName} />
+                        <div className="min-w-0">
+                          <div className="truncate font-medium text-gray-900">{l.fullName}</div>
+                          {sub && <div className="max-w-[260px] truncate text-xs text-gray-500">{sub}</div>}
+                        </div>
+                      </div>
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-2.5 font-mono text-xs text-gray-600">{l.phoneMasked || '—'}</td>
                     <td className="px-3 py-2.5"><StatusBadge value={l.status} /></td>
-                    <td className="px-3 py-2.5"><PriorityBadge value={l.priority} /></td>
-                    <td className="px-3 py-2.5 text-gray-600">{l.product || '—'}</td>
-                    <td className={cx('px-3 py-2.5 whitespace-nowrap', overdue ? 'font-medium text-red-600' : 'text-gray-600')}>{l.nextFollowUpAt ? formatDateTime(l.nextFollowUpAt) : '—'}</td>
-                    <td className="px-3 py-2.5 text-right"><Button size="sm" onClick={(e) => { e.stopPropagation(); onOpen(l.id); }}>Open</Button></td>
+                    <td className="px-3 py-2.5"><Priority value={l.priority} /></td>
+                    <td className="px-3 py-2.5">
+                      <div className="max-w-[180px] truncate text-gray-700">{l.product || '—'}</div>
+                      {(l.campaignName || l.source) && <div className="max-w-[180px] truncate text-xs text-gray-400">{l.campaignName || l.source}</div>}
+                    </td>
+                    <td className="whitespace-nowrap px-3 py-2.5 text-gray-500">{(l.lastContactedAt || l.lastCallAt) ? ago(l.lastContactedAt || l.lastCallAt) : <span className="text-gray-300">Never</span>}{l.callCount ? <div className="text-xs text-gray-400">{l.callCount} call{l.callCount === 1 ? '' : 's'}</div> : null}</td>
+                    <td className="whitespace-nowrap px-3 py-2.5">
+                      {l.nextFollowUpAt ? (
+                        <span className={overdue ? 'font-medium text-red-600' : 'text-gray-700'}>
+                          {overdue && <span className="mr-1.5 rounded bg-red-50 px-1.5 py-0.5 text-[11px] font-semibold uppercase text-red-600">Overdue</span>}
+                          {shortWhen(l.nextFollowUpAt)}
+                        </span>
+                      ) : <span className="text-gray-300">—</span>}
+                    </td>
+                    <td className="px-3 py-2.5 text-right">
+                      <button type="button" aria-label={`Open ${l.fullName}`} className="rounded p-1 text-gray-400 group-hover:text-[#28BD78]" onClick={(e) => { e.stopPropagation(); onOpen(l.id); }}><ChevronRight className="h-4 w-4" /></button>
+                    </td>
                   </tr>
                 );
               })}
@@ -264,12 +374,12 @@ function Workspace() {
 
   return (
     <>
-      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-        <StatCard label="My leads" value={meta.total ?? '—'} />
-        <StatCard label="Pending follow-ups" value={meta.followups?.pending ?? '—'} accent="#7c3aed" />
-        <StatCard label="Overdue follow-ups" value={meta.followups?.overdue ?? '—'} accent="#dc2626" />
-      </div>
-      <Tabs value={tab} onChange={setTab} tabs={[
+      <KpiStrip items={[
+        { label: 'My leads', value: meta.total ?? '—', onClick: () => setTab('leads') },
+        { label: 'Pending follow-ups', value: meta.followups?.pending ?? '—', tone: 'text-violet-600', onClick: () => setTab('followups') },
+        { label: 'Overdue', value: meta.followups?.overdue ?? '—', tone: meta.followups?.overdue ? 'text-red-600' : 'text-gray-900', onClick: () => setTab('followups') },
+      ]} />
+      <LineTabs value={tab} onChange={setTab} tabs={[
         { value: 'leads', label: 'My leads' },
         { value: 'followups', label: 'Follow-ups', count: meta.followups?.overdue },
         { value: 'calls', label: 'Call history' },
@@ -309,7 +419,7 @@ export default function MyLeadsPage() {
   const marginLeft = !isHydrated ? 270 : isMobile ? 0 : isOpen ? 270 : 64;
 
   return (
-    <div className="bg-[#fbf9f4] min-h-screen flex relative">
+    <div className="bg-[#f7f8fa] min-h-screen flex relative">
       <div className="hidden sm:block fixed top-0 left-0 h-full z-40" style={{ width: 270 }}><SideMenu /></div>
       {mobileSidebarOpen && (
         <div className="sm:hidden fixed inset-0 z-50 bg-white">
@@ -319,10 +429,12 @@ export default function MyLeadsPage() {
       )}
       <div className="flex-1 min-w-0 flex flex-col min-h-screen transition-all duration-300" style={{ marginLeft }}>
         <Header ref={headerRef} onMobileSidebarToggle={() => setMobileSidebarOpen((v) => !v)} mobileSidebarOpen={mobileSidebarOpen} />
-        <main className="px-2 sm:px-8 pb-12" style={{ paddingTop: headerHeight + 16 }}>
-          <div className="max-w-6xl mx-auto">
-            <h1 className="text-3xl font-extrabold" style={{ color: '#45CA8A' }}>My Leads</h1>
-            <p className="mb-6 text-sm text-gray-500">Leads assigned to you. Call, take notes and schedule follow-ups.</p>
+        <main className="px-3 sm:px-6 pb-12" style={{ paddingTop: headerHeight + 20 }}>
+          <div className="max-w-7xl mx-auto">
+            <div className="mb-4">
+              <h1 className="text-xl font-semibold text-gray-900">My Leads</h1>
+              <p className="text-sm text-gray-500">Leads assigned to you. Call, take notes and schedule follow-ups.</p>
+            </div>
             <ToastProvider><Workspace /></ToastProvider>
           </div>
         </main>

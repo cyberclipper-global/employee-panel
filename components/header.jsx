@@ -103,7 +103,7 @@ const Header = forwardRef(function Header(
   return (
     <header
       ref={ref}
-      className="bg-white shadow-sm border-b border-gray-200 px-4 py-3 fixed top-0 z-30 transition-all duration-300"
+      className="bg-white border-b border-gray-200 px-4 py-2 fixed top-0 z-30 transition-all duration-300"
       style={{ left: getHeaderLeft(), width: getHeaderWidth() }}
     >
       <div className="flex items-center justify-between">
@@ -138,9 +138,9 @@ const Header = forwardRef(function Header(
               </svg>
             </button>
           )}
-          <h1 className="text-base sm:text-lg md:text-xl lg:text-2xl font-bold text-gray-900">
+          <h1 className="text-sm sm:text-base font-medium text-gray-500">
             Welcome,{" "}
-            <span className="text-green-600 font-semibold">{displayUsername}</span>
+            <span className="text-gray-900 font-semibold">{displayUsername}</span>
           </h1>
         </div>
 
@@ -148,7 +148,7 @@ const Header = forwardRef(function Header(
         <div className="flex items-center space-x-4">
           {/* Company name */}
           <div className="hidden md:block">
-            <h2 className="text-lg font-semibold text-green-500">
+            <h2 className="text-sm font-medium text-gray-600">
               {displayCompany}
             </h2>
           </div>
