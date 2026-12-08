@@ -107,13 +107,17 @@ const Header = forwardRef(function Header(
   const openMenu = () => { clearTimeout(closeTimer.current); setIsDropdownOpen(true); };
   const closeMenuSoon = () => { clearTimeout(closeTimer.current); closeTimer.current = setTimeout(() => setIsDropdownOpen(false), 150); };
 
+  // Desktop: no bar at all, only the profile icon in the top-right corner
+  // (zero height, so pages start at the top). Phones keep a slim bar for the menu button.
   return (
     <header
       ref={ref}
-      className="bg-white/95 backdrop-blur border-b border-gray-200 px-4 py-1.5 fixed top-0 z-30 transition-all duration-300"
-      style={{ left: getHeaderLeft(), width: getHeaderWidth() }}
+      className={isMobile
+        ? "bg-white/95 backdrop-blur border-b border-gray-200 px-4 py-1.5 fixed top-0 z-30"
+        : "fixed top-0 right-0 z-30 h-0"}
+      style={isMobile ? { left: getHeaderLeft(), width: getHeaderWidth() } : undefined}
     >
-      <div className="flex h-10 items-center justify-between">
+      <div className={isMobile ? "flex h-10 items-center justify-between" : "absolute right-4 top-3"}>
         <div className="flex items-center">
           {isMobile && (
             <button

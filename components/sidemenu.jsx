@@ -465,7 +465,7 @@ export default function SideMenu({ mobileOverlay = false }) {
       >
         {/* Logo and toggle */}
         <div
-          className={`flex items-center justify-between px-6 pt-5 ${(mobileOverlay || isOpen) && firstName ? "pb-1" : "pb-5 border-b border-green-100"} ${
+          className={`flex items-center justify-between px-5 pt-3 ${(mobileOverlay || isOpen) && firstName ? "pb-0" : "pb-3 border-b border-green-100"} ${
             mobileOverlay ? "" : isOpen ? "" : "px-2 justify-center"
           }`}
         >
@@ -553,7 +553,7 @@ export default function SideMenu({ mobileOverlay = false }) {
           )}
         </div>
         {(mobileOverlay || isOpen) && firstName && (
-          <div className="border-b border-green-100 px-6 pb-3 pl-[76px] text-xs text-gray-500 truncate" data-testid="sidebar-welcome">
+          <div className="border-b border-green-100 px-5 pb-2 pl-[72px] text-xs text-gray-500 truncate" data-testid="sidebar-welcome">
             Welcome, <span className="font-semibold text-gray-800">{firstName}</span>
           </div>
         )}
