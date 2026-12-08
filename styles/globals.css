@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;900&display=swap');
+/* dark: classes only apply under a .dark parent (never set), not the OS theme. */
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   --background: #ffffff;
@@ -21,17 +23,10 @@
 
 /* theme-inline block removed: keep CSS variables in :root for compatibility */
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  /* Dark-mode overrides for form visibility */
-  --input-bg: #0b1220;
-  --input-border: #1f2937;
-  --modal-card-bg: #071025;
-  --modal-backdrop: rgba(2,6,23,0.75);
-  --color-primary: #34d399; /* slightly brighter green for dark */
-  }
+/* The panels are designed for a light screen only. A dark-mode override of
+   the text colour made unstyled text near-white on white cards. */
+:root {
+  color-scheme: light;
 }
 
 body {
