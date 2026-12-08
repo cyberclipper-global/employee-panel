@@ -278,7 +278,7 @@ export function AddKeyEncryptModal({ open, onClose, onSubmit, addKeyVaultKey, se
               </div>
             </div>
             {addKeyError && <div className="text-red-600 text-sm font-semibold mt-2">{addKeyError}</div>}
-            <button type="submit" disabled={isAddingKey} className="bg-[#a259f7] hover:bg-[#28BD78] disabled:bg-gray-400 text-white font-semibold rounded-lg px-6 py-3 mt-4 transition-colors duration-200 flex items-center justify-center gap-3 text-base">{isAddingKey ? (<><div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>Adding Key...</>) : ("Encrypt & Add Key")}</button>
+            <button type="submit" disabled={isAddingKey} className="bg-[#a259f7] hover:bg-[var(--brand)] disabled:bg-gray-400 text-white font-semibold rounded-lg px-6 py-3 mt-4 transition-colors duration-200 flex items-center justify-center gap-3 text-base">{isAddingKey ? (<><div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>Adding Key...</>) : ("Encrypt & Add Key")}</button>
           </form>
         </div>
       </div>

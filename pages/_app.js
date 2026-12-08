@@ -5,6 +5,7 @@ import { SidebarProvider } from "../context/SidebarContext";
 import { UserInfoProvider } from "../context/UserInfoContext";
 import { AuthProvider } from "../context/AuthContext";
 import ProtectedRoute from "../components/ProtectedRoute";
+import { ThemeSync } from "../utils/theme";
 
 // Thin bar at the top while the next page loads. The current page stays on
 // screen (instead of a full-screen loader that unmounts it), and the bar
@@ -32,8 +33,8 @@ function RouteProgress() {
   }, [router]);
   if (!visible) return null;
   return (
-    <div aria-hidden="true" style={{ position: "fixed", top: 0, left: 0, right: 0, height: 3, zIndex: 10000, overflow: "hidden", background: "rgba(22,163,74,0.15)" }}>
-      <div style={{ height: "100%", width: "40%", background: "#16a34a", animation: "route-progress 0.9s ease-in-out infinite" }} />
+    <div aria-hidden="true" style={{ position: "fixed", top: 0, left: 0, right: 0, height: 3, zIndex: 10000, overflow: "hidden", background: "color-mix(in srgb, var(--brand-strong) 15%, transparent)" }}>
+      <div style={{ height: "100%", width: "40%", background: "var(--brand-strong)", animation: "route-progress 0.9s ease-in-out infinite" }} />
       <style>{"@keyframes route-progress{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}"}</style>
     </div>
   );
@@ -45,6 +46,7 @@ export default function App({ Component, pageProps }) {
       <SidebarProvider>
         <UserInfoProvider>
           <RouteProgress />
+          <ThemeSync />
           <ProtectedRoute>
             <Component {...pageProps} />
           </ProtectedRoute>

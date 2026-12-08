@@ -30,7 +30,7 @@ const DocumentTypeCard = ({ icon, title, description, onClick, isSelected }) => 
         <h3 className={`text-lg font-semibold ${isSelected ? 'text-green-700' : 'text-gray-900'}`}>
           {title}
         </h3>
-        <p className={`text-sm ${isSelected ? 'text-[#45CA8A]' : 'text-gray-600'}`}>
+        <p className={`text-sm ${isSelected ? 'text-[var(--brand-active)]' : 'text-gray-600'}`}>
           {description}
         </p>
       </div>
@@ -55,7 +55,7 @@ const EmployeeTypeCard = ({ type, icon, description, onClick, isSelected }) => (
         <h4 className={`font-medium ${isSelected ? 'text-green-700' : 'text-gray-900'}`}>
           {type}
         </h4>
-        <p className={`text-xs ${isSelected ? 'text-[#45CA8A]' : 'text-gray-600'}`}>
+        <p className={`text-xs ${isSelected ? 'text-[var(--brand-active)]' : 'text-gray-600'}`}>
           {description}
         </p>
       </div>
@@ -529,7 +529,7 @@ export default function GenerateLetter() {
         return (
           <div className="space-y-6">
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-[#45CA8A] mb-2">Select Document Type</h2>
+              <h2 className="text-2xl font-bold text-[var(--brand-active)] mb-2">Select Document Type</h2>
               <p className="text-gray-600">Choose the type of document you want to generate</p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -551,7 +551,7 @@ export default function GenerateLetter() {
         return (
           <div className="space-y-6">
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-[#45CA8A] mb-2">Select Employee Type</h2>
+              <h2 className="text-2xl font-bold text-[var(--brand-active)] mb-2">Select Employee Type</h2>
               <p className="text-gray-600">Choose the type of employee for {selectedDocument?.title}</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -611,7 +611,7 @@ export default function GenerateLetter() {
                 </button>
                 <button
                   type="submit"
-                  className="px-4 sm:px-6 py-2 bg-[#45CA8A] text-white rounded-md hover:bg-green-700 transition-colors text-sm sm:text-base"
+                  className="px-4 sm:px-6 py-2 bg-[var(--brand-active)] text-white rounded-md hover:bg-green-700 transition-colors text-sm sm:text-base"
                 >
                   Generate Document
                 </button>
@@ -654,7 +654,7 @@ export default function GenerateLetter() {
                   </div>
                   <div>
                     <span className="font-medium text-gray-600">Status:</span>
-                    <p className="text-[#45CA8A]">Ready</p>
+                    <p className="text-[var(--brand-active)]">Ready</p>
                   </div>
                 </div>
 
@@ -690,7 +690,7 @@ export default function GenerateLetter() {
                       w.addEventListener('load', onLoad);
                     }
                   }}
-                  className="px-4 sm:px-6 py-2 sm:py-3 bg-[#45CA8A] text-white rounded-md hover:bg-green-700 transition-colors text-sm sm:text-base"
+                  className="px-4 sm:px-6 py-2 sm:py-3 bg-[var(--brand-active)] text-white rounded-md hover:bg-green-700 transition-colors text-sm sm:text-base"
                 >
                   Preview Offer Letter
                 </button>
@@ -716,7 +716,7 @@ export default function GenerateLetter() {
                 
                 <button
                   onClick={generateShareableLink}
-                  className="px-4 sm:px-6 py-2 sm:py-3 bg-[#45CA8A] text-white rounded-md hover:bg-green-700 transition-colors flex items-center justify-center space-x-2 text-sm sm:text-base"
+                  className="px-4 sm:px-6 py-2 sm:py-3 bg-[var(--brand-active)] text-white rounded-md hover:bg-green-700 transition-colors flex items-center justify-center space-x-2 text-sm sm:text-base"
                 >
                   <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z" />
@@ -746,7 +746,7 @@ export default function GenerateLetter() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#45CA8A] mx-auto mb-4"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[var(--brand-active)] mx-auto mb-4"></div>
           <p className="text-gray-600">Loading...</p>
         </div>
       </div>
@@ -770,7 +770,7 @@ export default function GenerateLetter() {
           <main className="p-4 sm:p-6 pt-20 sm:pt-24">
             <div className="max-w-7xl mx-auto">
               <div className="mb-6 sm:mb-8">
-                <h1 className="text-2xl sm:text-3xl font-bold text-[#45CA8A] mb-2">Generate Letter</h1>
+                <h1 className="text-2xl sm:text-3xl font-bold text-[var(--brand-active)] mb-2">Generate Letter</h1>
                 <p className="text-sm sm:text-base text-gray-600">Create professional documents and letters for your organization</p>
               </div>
               

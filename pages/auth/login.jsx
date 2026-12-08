@@ -44,7 +44,7 @@ const Login = () => {
         <div className="flex-1 flex flex-col justify-start items-start py-8 px-4 sm:px-8 md:py-[5vh] md:px-[4vw] relative bg-white/5 backdrop-blur-xs w-full md:w-auto">
           {/* Branding Info */}
           <div className="max-w-full md:max-w-[500px]">
-            <h1 className="text-[32px] sm:text-[40px] md:text-[50px] mt-4 md:mt-8 font-extrabold text-[#16a34a] mb-3 md:mb-4">
+            <h1 className="text-[32px] sm:text-[40px] md:text-[50px] mt-4 md:mt-8 font-extrabold text-[var(--brand-strong)] mb-3 md:mb-4">
               Employee Portal
             </h1>
             <p className="text-[15px] sm:text-[16px] md:text-[18px] leading-relaxed text-[#fff]">
@@ -52,7 +52,7 @@ const Login = () => {
               team. Our employee portal is designed to enhance productivity and
               streamline your workflow.
             </p>
-            <ul className="mt-4 md:mt-5 pl-5 text-[#16a34a] font-semibold list-disc text-[14px] sm:text-[15px] md:text-[16px]">
+            <ul className="mt-4 md:mt-5 pl-5 text-[var(--brand-strong)] font-semibold list-disc text-[14px] sm:text-[15px] md:text-[16px]">
               <li>Task management</li>
               <li>Team collaboration</li>
               <li>Secure access</li>

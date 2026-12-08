@@ -2,7 +2,7 @@
 import React, { useEffect, createContext, useCallback, useContext, useState } from 'react';
 import { statusLabel, priorityLabel, callStatusLabel } from '../../lib/crm/constants';
 
-export const BRAND = '#28BD78';
+export const BRAND = 'var(--brand)';
 
 export function cx(...parts) {
   return parts.filter(Boolean).join(' ');
@@ -34,7 +34,7 @@ const STATUS_STYLES = {
   interested: 'bg-amber-50 text-amber-700 ring-amber-200',
   follow_up: 'bg-purple-50 text-purple-700 ring-purple-200',
   not_interested: 'bg-gray-100 text-gray-600 ring-gray-200',
-  converted: 'bg-green-50 text-green-700 ring-green-200',
+  converted: 'bg-success-50 text-success-700 ring-success-200',
   lost: 'bg-red-50 text-red-700 ring-red-200',
 };
 const PRIORITY_STYLES = {
@@ -43,7 +43,7 @@ const PRIORITY_STYLES = {
   cold: 'bg-sky-50 text-sky-700 ring-sky-200',
 };
 const CALL_STYLES = {
-  completed: 'bg-green-50 text-green-700 ring-green-200',
+  completed: 'bg-success-50 text-success-700 ring-success-200',
   in_progress: 'bg-blue-50 text-blue-700 ring-blue-200',
   ringing: 'bg-blue-50 text-blue-700 ring-blue-200',
   initiated: 'bg-gray-100 text-gray-600 ring-gray-200',
@@ -62,11 +62,11 @@ export const CallStatusBadge = ({ value }) => <Badge className={CALL_STYLES[valu
 
 export function Button({ variant = 'primary', size = 'md', className, loading, children, ...props }) {
   const variants = {
-    primary: 'bg-[#28BD78] text-white hover:bg-[#21a467] disabled:bg-[#9fdcbf]',
+    primary: 'bg-[var(--brand)] text-white hover:bg-[var(--brand-21a467)] disabled:bg-[var(--brand-9fdcbf)]',
     secondary: 'bg-white text-gray-700 border border-gray-300 hover:bg-gray-50 disabled:text-gray-400',
     danger: 'bg-red-600 text-white hover:bg-red-700 disabled:bg-red-300',
     ghost: 'text-gray-600 hover:bg-gray-100',
-    subtle: 'bg-[#e9fff2] text-[#10784b] border border-[#d7f1de] hover:bg-[#d9f8e7]',
+    subtle: 'bg-[var(--brand-e9fff2)] text-[var(--brand-ink)] border border-[var(--brand-d7f1de)] hover:bg-[var(--brand-d9f8e7)]',
   };
   const sizes = { sm: 'px-2.5 py-1 text-xs', md: 'px-3.5 py-2 text-sm', lg: 'px-5 py-2.5 text-base' };
   return (
@@ -94,7 +94,7 @@ export function Spinner({ className = 'h-6 w-6' }) {
 export function LoadingBlock({ label = 'Loading…' }) {
   return (
     <div className="flex items-center justify-center gap-3 py-12 text-gray-500" role="status">
-      <Spinner className="h-5 w-5 text-[#28BD78]" />
+      <Spinner className="h-5 w-5 text-[var(--brand)]" />
       <span className="text-sm">{label}</span>
     </div>
   );
@@ -103,7 +103,7 @@ export function LoadingBlock({ label = 'Loading…' }) {
 export function EmptyState({ title, description, action }) {
   return (
     <div className="flex flex-col items-center justify-center px-4 py-12 text-center">
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#e9fff2] text-[#28BD78]">
+      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[var(--brand-e9fff2)] text-[var(--brand)]">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
       </div>
       <div className="font-semibold text-gray-800">{title}</div>
@@ -214,9 +214,9 @@ export function Field({ label, required, hint, error, children }) {
   );
 }
 
-export const inputClass = 'w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[#28BD78] focus:outline-none focus:ring-2 focus:ring-[#28BD78]/30 disabled:bg-gray-100';
+export const inputClass = 'w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[var(--brand)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)]/30 disabled:bg-gray-100';
 
-export function StatCard({ label, value, hint, accent = '#28BD78' }) {
+export function StatCard({ label, value, hint, accent = 'var(--brand)' }) {
   return (
     <div className="rounded-xl border border-gray-100 bg-white p-4 shadow-sm">
       <div className="text-xs font-medium uppercase tracking-wide text-gray-500">{label}</div>
@@ -236,7 +236,7 @@ export function Tabs({ tabs, value, onChange }) {
           role="tab"
           aria-selected={value === t.value}
           onClick={() => onChange(t.value)}
-          className={cx('whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition-colors', value === t.value ? 'bg-[#28BD78] text-white' : 'text-gray-600 hover:bg-gray-100')}
+          className={cx('whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition-colors', value === t.value ? 'bg-[var(--brand)] text-white' : 'text-gray-600 hover:bg-gray-100')}
         >
           {t.label}
           {t.count ? <span className={cx('ml-2 rounded-full px-1.5 text-xs', value === t.value ? 'bg-white/25' : 'bg-red-100 text-red-700')}>{t.count}</span> : null}
@@ -276,7 +276,7 @@ export function Timeline({ activities }) {
     if (type.startsWith('followup')) return 'bg-purple-400';
     if (type === 'note') return 'bg-amber-400';
     if (type.includes('assign')) return 'bg-gray-400';
-    return 'bg-[#28BD78]';
+    return 'bg-[var(--brand)]';
   };
   return (
     <ol className="relative ml-2 border-l border-gray-200">

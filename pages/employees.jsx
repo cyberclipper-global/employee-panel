@@ -384,51 +384,51 @@ function EmployeesContent() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">First Name</label>
-                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.firstName || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, firstName: e.target.value })} required disabled={!editMode} />
+                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.firstName || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, firstName: e.target.value })} required disabled={!editMode} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">Last Name</label>
-                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.lastName || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, lastName: e.target.value })} required disabled={!editMode} />
+                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.lastName || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, lastName: e.target.value })} required disabled={!editMode} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">Email</label>
-                  <input type="email" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.email || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, email: e.target.value })} required disabled={!editMode} />
+                  <input type="email" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.email || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, email: e.target.value })} required disabled={!editMode} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">Phone</label>
-                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.phone || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, phone: e.target.value })} required disabled={!editMode} />
+                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.phone || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, phone: e.target.value })} required disabled={!editMode} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">Department</label>
-                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.department || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, department: e.target.value })} required disabled={!editMode} />
+                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.department || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, department: e.target.value })} required disabled={!editMode} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">Role</label>
-                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.role || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, role: e.target.value })} required disabled={!editMode} />
+                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.role || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, role: e.target.value })} required disabled={!editMode} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">Date Joined</label>
-                  <input type="date" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.dateJoined || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, dateJoined: e.target.value })} required disabled={!editMode} />
+                  <input type="date" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.dateJoined || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, dateJoined: e.target.value })} required disabled={!editMode} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">Address</label>
-                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.address || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, address: e.target.value })} required disabled={!editMode} />
+                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.address || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, address: e.target.value })} required disabled={!editMode} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">City</label>
-                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.city || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, city: e.target.value })} required disabled={!editMode} />
+                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.city || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, city: e.target.value })} required disabled={!editMode} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">State</label>
-                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.state || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, state: e.target.value })} required disabled={!editMode} />
+                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.state || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, state: e.target.value })} required disabled={!editMode} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">Country</label>
-                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.country || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, country: e.target.value })} required disabled={!editMode} />
+                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.country || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, country: e.target.value })} required disabled={!editMode} />
                 </div>
                 <div>
                   <label className="block text-sm font-semibold text-gray-700 mb-1">ZIP Code</label>
-                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-black" value={selectedEmployee.zip || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, zip: e.target.value })} required disabled={!editMode} />
+                  <input type="text" className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-black" value={selectedEmployee.zip || ''} onChange={e => setSelectedEmployee({ ...selectedEmployee, zip: e.target.value })} required disabled={!editMode} />
                 </div>
               </div>
               {/* Documents Section */}
@@ -482,7 +482,7 @@ function EmployeesContent() {
               {editMode && (
                 <div className="flex gap-2 mt-6 justify-end">
                   <button type="button" className="bg-gray-200 hover:bg-gray-300 text-gray-800 font-semibold rounded-lg px-4 py-2 transition-colors duration-200" onClick={() => { setShowEmployeeModal(false); setEditMode(false); }}>Cancel</button>
-                  <button type="submit" className="bg-[#28BD78] hover:bg-[#16a34a] text-white font-semibold rounded-lg px-4 py-2 transition-colors duration-200">Save Changes</button>
+                  <button type="submit" className="bg-[var(--brand)] hover:bg-[var(--brand-strong)] text-white font-semibold rounded-lg px-4 py-2 transition-colors duration-200">Save Changes</button>
                 </div>
               )}
             </form>
@@ -545,7 +545,7 @@ function EmployeesContent() {
           >
             <div className="max-w-6xl mx-auto">
               {/* Page Title and Subtitle */}
-              <h1 className="text-3xl text-[#16a34a] font-bold">
+              <h1 className="text-3xl text-[var(--brand-strong)] font-bold">
                 Employee Management
               </h1>
               <p className="text-gray-500 mb-6">

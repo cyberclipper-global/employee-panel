@@ -45,7 +45,7 @@ const sendWelcomeEmailToIntern = async (internData, companyId) => {
       subject: `Welcome to ${internData.company || 'the company'} 🎉`,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
-          <h2 style="color:#16a34a;">Welcome, ${internData.name}!</h2>
+          <h2 style="color:var(--brand-strong);">Welcome, ${internData.name}!</h2>
           <p>We’re excited to have you join <b>${
             internData.company || 'our team'
           }</b>.</p>
@@ -56,7 +56,7 @@ const sendWelcomeEmailToIntern = async (internData, companyId) => {
           </ul>
           <p>
             You can log in using this link:<br/>
-            <a href="${loginUrl}" style="color:#16a34a;">${loginUrl}</a>
+            <a href="${loginUrl}" style="color:var(--brand-strong);">${loginUrl}</a>
           </p>
           <p>Wishing you a great start! 🚀</p>
           <br/>
@@ -110,7 +110,7 @@ const sendInternNotificationToEmployee = async (
       subject: `New Intern Registered - ${internData.name} (${internData.internId})`,
       html: `
         <div style="font-family: Arial, sans-serif; padding: 20px; color: #333;">
-          <h2 style="color:#16a34a;">New Intern Registration</h2>
+          <h2 style="color:var(--brand-strong);">New Intern Registration</h2>
           <p>Dear <b>${employeeName}</b>,</p>
           <p>A new intern has been successfully registered. Here are the details:</p>
           <ul>
@@ -121,7 +121,7 @@ const sendInternNotificationToEmployee = async (
             <li><strong>Intern ID:</strong> ${internData.internId}</li>
           </ul>
           <p>
-            Login URL for interns: <a href="${loginUrl}" style="color:#16a34a;">${loginUrl}</a>
+            Login URL for interns: <a href="${loginUrl}" style="color:var(--brand-strong);">${loginUrl}</a>
           </p>
           <br/>
           <p><em>This is an automated notification. Please do not reply.</em></p>

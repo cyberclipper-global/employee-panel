@@ -739,7 +739,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
   return (
     <div>
       <div className="mb-6 text-left">
-        <h2 className="text-2xl font-bold text-[#28BD78]">Documents</h2>
+        <h2 className="text-2xl font-bold text-[var(--brand)]">Documents</h2>
         <p className="text-gray-500 text-base mt-1">
           Manage your documents and files.
         </p>
@@ -754,13 +754,13 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
               placeholder="Search documents, submitter, category, or tags..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full px-4 py-2 rounded-lg shadow border border-green-400 focus:border-green-600 focus:outline-none bg-gradient-to-r from-white via-[#bbf7d0] to-white focus:ring-2 focus:ring-[#28BD78] placeholder-gray-600 text-gray-900 transition"
+              className="w-full px-4 py-2 rounded-lg shadow border border-green-400 focus:border-green-600 focus:outline-none bg-gradient-to-r from-white via-[var(--brand-soft-2)] to-white focus:ring-2 focus:ring-[var(--brand)] placeholder-gray-600 text-gray-900 transition"
             />
           </div>
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-4 py-2 rounded-lg shadow border border-green-400 focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-[#28BD78] text-gray-900"
+            className="px-4 py-2 rounded-lg shadow border border-green-400 focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-gray-900"
           >
             <option value="">All Categories</option>
             {categories.map((category) => (
@@ -775,7 +775,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
       <div className="overflow-x-auto">
         <table className="min-w-full bg-white rounded-lg shadow-md">
           <thead>
-            <tr className="bg-[#f3f4f6] text-[#28BD78]">
+            <tr className="bg-[#f3f4f6] text-[var(--brand)]">
               <th className="py-3 px-4 text-left">S.No</th>
               <th className="py-3 px-4 text-left">Title</th>
               <th className="py-3 px-4 text-left">Submitter</th>
@@ -879,7 +879,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
                       <div className="flex gap-1">
                         <button
                           onClick={() => handleView(doc)}
-                          className="px-2 py-1 bg-[#ede9fe] text-[#28BD78] rounded text-xs hover:bg-[#c7d2fe] transition flex items-center gap-1"
+                          className="px-2 py-1 bg-[#ede9fe] text-[var(--brand)] rounded text-xs hover:bg-[#c7d2fe] transition flex items-center gap-1"
                           title="View"
                         >
                           <FaEye className="w-3 h-3" />
@@ -888,7 +888,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
                         {doc.files && doc.files.length > 0 && (
                           <button
                             onClick={() => handleDownload(doc)}
-                            className="px-2 py-1 bg-[#f3f4f6] text-[#28BD78] rounded text-xs hover:bg-[#e0e7ff] transition flex items-center gap-1"
+                            className="px-2 py-1 bg-[#f3f4f6] text-[var(--brand)] rounded text-xs hover:bg-[#e0e7ff] transition flex items-center gap-1"
                             title="Download"
                           >
                             <FaDownload className="w-3 h-3" />

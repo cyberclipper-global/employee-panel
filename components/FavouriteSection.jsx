@@ -43,7 +43,7 @@ export default function FavouriteSection({ images = [], videos = [], music = [],
   return (
     <div>
       <div className="mb-6 text-left">
-        <h2 className="text-2xl font-bold text-[#28BD78]">Favourites</h2>
+        <h2 className="text-2xl font-bold text-[var(--brand)]">Favourites</h2>
         <p className="text-gray-500 text-base mt-1">Your premium collection of favourite items.</p>
       </div>
       {/* Premium Search Bar */}
@@ -58,7 +58,7 @@ export default function FavouriteSection({ images = [], videos = [], music = [],
             placeholder="Search by title, date, or employee..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 rounded-lg border-2 border-green-400 focus:border-green-600 bg-gradient-to-r from-white via-[#bbf7d0] to-white shadow-lg focus:outline-none focus:ring-2 focus:ring-[#28BD78] placeholder-gray-600 text-gray-900 transition"
+            className="w-full pl-10 pr-4 py-2 rounded-lg border-2 border-green-400 focus:border-green-600 bg-gradient-to-r from-white via-[var(--brand-soft-2)] to-white shadow-lg focus:outline-none focus:ring-2 focus:ring-[var(--brand)] placeholder-gray-600 text-gray-900 transition"
             style={{ boxShadow: '0 2px 12px 0 rgba(124,58,237,0.08)' }}
           />
         </div>
@@ -71,7 +71,7 @@ export default function FavouriteSection({ images = [], videos = [], music = [],
             <div key={item.type + item.id} className="bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden flex flex-col items-stretch relative group cursor-pointer" onClick={() => setModal({ item })}>
               {/* Star icon */}
               <button
-                className="absolute top-2 right-2 z-10 p-0.5 bg-[#28BD78] rounded-full shadow-md hover:bg-[#16a34a] transition"
+                className="absolute top-2 right-2 z-10 p-0.5 bg-[var(--brand)] rounded-full shadow-md hover:bg-[var(--brand-strong)] transition"
                 onClick={(e) => {
                   e.stopPropagation();
                   onRemoveFavourite && onRemoveFavourite(item);
@@ -94,7 +94,7 @@ export default function FavouriteSection({ images = [], videos = [], music = [],
               )}
               <div className="flex justify-between items-center p-2 w-full">
                 <span className="text-gray-700 font-medium text-xs">{item.submitterName || item.employee || 'Unknown'}</span>
-                <span className="text-[#28BD78] font-semibold text-sm">{item.title || 'Untitled'}</span>
+                <span className="text-[var(--brand)] font-semibold text-sm">{item.title || 'Untitled'}</span>
               </div>
               <div className="px-2 pb-2 text-gray-500 text-xs">
                 {item.date || (item.uploadedAt ? new Date(item.uploadedAt.seconds ? item.uploadedAt.seconds * 1000 : item.uploadedAt).toLocaleDateString() : '')}
@@ -200,11 +200,11 @@ function WorkLinkSection({ url }) {
         title={copied ? 'Copied!' : 'Copy link'}
       >
         {copied ? (
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="#28BD78" className="w-5 h-5 animate-bounce">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="var(--brand)" className="w-5 h-5 animate-bounce">
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         ) : (
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="#28BD78" className="w-5 h-5">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="var(--brand)" className="w-5 h-5">
             <rect x="9" y="9" width="13" height="13" rx="2" />
             <rect x="3" y="3" width="13" height="13" rx="2" />
           </svg>

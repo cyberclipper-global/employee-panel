@@ -142,7 +142,7 @@ const AdminInfoEdit = () => {
                   value={value || ""}
                   disabled
                   placeholder={`Enter ${key}`}
-                  className="w-full py-2 px-3 rounded-lg border border-[#28BD78] bg-[#f8f9fa] text-black text-base outline-none cursor-not-allowed shadow-sm"
+                  className="w-full py-2 px-3 rounded-lg border border-[var(--brand)] bg-[#f8f9fa] text-black text-base outline-none cursor-not-allowed shadow-sm"
                   style={{ color: 'black' }}
                 />
               ) : editing[key] ? (
@@ -151,7 +151,7 @@ const AdminInfoEdit = () => {
                   value={value || ""}
                   onChange={e => handleFieldChange(key, e.target.value)}
                   placeholder={`Enter ${key}`}
-                  className="w-full py-2 px-3 rounded-lg border border-[#28BD78] bg-white text-black text-base outline-none shadow-sm"
+                  className="w-full py-2 px-3 rounded-lg border border-[var(--brand)] bg-white text-black text-base outline-none shadow-sm"
                   style={{ color: 'black' }}
                   autoFocus
                 />
@@ -161,7 +161,7 @@ const AdminInfoEdit = () => {
                   value={value || ""}
                   disabled
                   placeholder={`Enter ${key}`}
-                  className="w-full py-2 px-3 rounded-lg border border-[#28BD78] bg-[#f8f9fa] text-black text-base outline-none cursor-pointer shadow-sm"
+                  className="w-full py-2 px-3 rounded-lg border border-[var(--brand)] bg-[#f8f9fa] text-black text-base outline-none cursor-pointer shadow-sm"
                   style={{ color: 'black' }}
                   onClick={() => handleEditToggle(key)}
                 />
@@ -169,11 +169,11 @@ const AdminInfoEdit = () => {
               {!isNonEditable && (
                 <span onClick={() => handleEditToggle(key)} className="cursor-pointer ml-1">
                   {editing[key] ? (
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="#28BD78" className="w-5 h-5 inline hover:scale-125 transition-transform duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="var(--brand)" className="w-5 h-5 inline hover:scale-125 transition-transform duration-150">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                     </svg>
                   ) : (
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="#28BD78" className="w-5 h-5 inline hover:scale-125 transition-transform duration-150">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="var(--brand)" className="w-5 h-5 inline hover:scale-125 transition-transform duration-150">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 3.487a2.25 2.25 0 1 1 3.182 3.182L7.5 19.213l-4 1 1-4 13.362-13.726z" />
                     </svg>
                   )}
@@ -181,7 +181,7 @@ const AdminInfoEdit = () => {
               )}
             </div>
             {!isNonEditable && editing[key] && (
-              <div className="text-xs text-[#28BD78] mt-1 ml-1">Type the new value and click the <span className="font-bold">tick</span> to save.</div>
+              <div className="text-xs text-[var(--brand)] mt-1 ml-1">Type the new value and click the <span className="font-bold">tick</span> to save.</div>
             )}
           </div>
         );
@@ -198,9 +198,9 @@ const AdminInfoEdit = () => {
       <div className="fixed top-4 left-4 z-50">
         <button
           onClick={() => router.back()}
-          className="flex items-center gap-2 px-5 py-2 rounded-full bg-white/90 hover:bg-white/100 shadow text-[#28BD78] font-semibold text-lg transition-colors duration-150 border border-green-200"
+          className="flex items-center gap-2 px-5 py-2 rounded-full bg-white/90 hover:bg-white/100 shadow text-[var(--brand)] font-semibold text-lg transition-colors duration-150 border border-green-200"
         >
-          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="#28BD78" className="w-5 h-5">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="var(--brand)" className="w-5 h-5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
           </svg>
           Back
@@ -217,12 +217,12 @@ const AdminInfoEdit = () => {
       {cidModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/70 backdrop-blur-2xl">
           <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-sm relative animate-fadeIn text-gray-500">
-            <h3 className="text-2xl font-bold mb-6 text-[#28BD78] text-center">Enter User CID</h3>
+            <h3 className="text-2xl font-bold mb-6 text-[var(--brand)] text-center">Enter User CID</h3>
             <input
               type="text"
               value={cid}
               onChange={e => setCid(e.target.value)}
-              className="w-full py-3 px-4 rounded-lg border-2 border-[#28BD78] mb-6 focus:ring-2 focus:ring-[#28BD78] outline-none text-lg"
+              className="w-full py-3 px-4 rounded-lg border-2 border-[var(--brand)] mb-6 focus:ring-2 focus:ring-[var(--brand)] outline-none text-lg"
               autoFocus
               placeholder="Enter CID"
             />
@@ -242,7 +242,7 @@ const AdminInfoEdit = () => {
       <div className="flex flex-col items-center w-full min-h-[70vh] pt-24 pb-12 px-4 animate-fadeIn md:flex-row md:items-start md:justify-center md:gap-8">
         {/* Main Form Section */}
         <div className="w-full max-w-4xl">
-          <h2 className="text-4xl font-extrabold text-[#45CA8A] mb-10 tracking-tight w-full text-left max-w-6xl">Employee Info</h2>
+          <h2 className="text-4xl font-extrabold text-[var(--brand-active)] mb-10 tracking-tight w-full text-left max-w-6xl">Employee Info</h2>
           <form className="w-full max-w-6xl flex flex-col gap-6">
             {renderFields()}
             <button
@@ -256,21 +256,21 @@ const AdminInfoEdit = () => {
         </div>
         
         <div className="hidden md:flex md:flex-col md:justify-center md:items-center w-full max-w-sm ml-0 md:mr-12 mt-10 md:mt-10">
-          <div className="rounded-3xl shadow-xl p-10 border-4 border-[#16a34a]/50 flex flex-col items-center w-full transition-all duration-300">
-            <h3 className="text-3xl font-extrabold text-[#28BD78] mb-6 tracking-tight text-center">How to Edit</h3>
+          <div className="rounded-3xl shadow-xl p-10 border-4 border-[var(--brand-strong)]/50 flex flex-col items-center w-full transition-all duration-300">
+            <h3 className="text-3xl font-extrabold text-[var(--brand)] mb-6 tracking-tight text-center">How to Edit</h3>
             <ul className="list-disc pl-6 text-gray-700 text-lg mb-8 w-full space-y-3">
-              <li>Click the <span className="inline-block align-middle"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="#28BD78" className="w-6 h-6 inline"><path strokeLinecap="round" strokeLinejoin="round" d="M16.862 3.487a2.25 2.25 0 1 1 3.182 3.182L7.5 19.213l-4 1 1-4 13.362-13.726z" /></svg></span> edit icon next to a field to enable editing.</li>
+              <li>Click the <span className="inline-block align-middle"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="var(--brand)" className="w-6 h-6 inline"><path strokeLinecap="round" strokeLinejoin="round" d="M16.862 3.487a2.25 2.25 0 1 1 3.182 3.182L7.5 19.213l-4 1 1-4 13.362-13.726z" /></svg></span> edit icon next to a field to enable editing.</li>
               <li>Type the new value in the input box.</li>
-              <li>Click the <span className="inline-block align-middle"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="#28BD78" className="w-6 h-6 inline"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg></span> tick icon to save the change.</li>
+              <li>Click the <span className="inline-block align-middle"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="var(--brand)" className="w-6 h-6 inline"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg></span> tick icon to save the change.</li>
               <li>Click <span className="font-bold">Save Changes</span> at the bottom to save all edits.</li>
             </ul>
-            <h4 className="text-xl font-semibold text-[#28BD78] mb-4 mt-2 text-center">Non-editable Sections</h4>
+            <h4 className="text-xl font-semibold text-[var(--brand)] mb-4 mt-2 text-center">Non-editable Sections</h4>
             <ul className="list-none w-full text-gray-700 text-lg space-y-3">
-              <li className="flex items-center gap-3"><span className="inline-block"><svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2.5} stroke='#28BD78' className='w-6 h-6'><circle cx='12' cy='12' r='10' /></svg></span>ID</li>
-              <li className="flex items-center gap-3"><span className="inline-block"><svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2.5} stroke='#28BD78' className='w-6 h-6'><circle cx='12' cy='12' r='10' /></svg></span>DATE OF JOINING</li>
-              <li className="flex items-center gap-3"><span className="inline-block"><svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2.5} stroke='#28BD78' className='w-6 h-6'><circle cx='12' cy='12' r='10' /></svg></span>COMPANY ID</li>
-              <li className="flex items-center gap-3"><span className="inline-block"><svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2.5} stroke='#28BD78' className='w-6 h-6'><circle cx='12' cy='12' r='10' /></svg></span>UNIQUE ID</li>
-              <li className="flex items-center gap-3"><span className="inline-block"><svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2.5} stroke='#28BD78' className='w-6 h-6'><circle cx='12' cy='12' r='10' /></svg></span>STATUS</li>
+              <li className="flex items-center gap-3"><span className="inline-block"><svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2.5} stroke='var(--brand)' className='w-6 h-6'><circle cx='12' cy='12' r='10' /></svg></span>ID</li>
+              <li className="flex items-center gap-3"><span className="inline-block"><svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2.5} stroke='var(--brand)' className='w-6 h-6'><circle cx='12' cy='12' r='10' /></svg></span>DATE OF JOINING</li>
+              <li className="flex items-center gap-3"><span className="inline-block"><svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2.5} stroke='var(--brand)' className='w-6 h-6'><circle cx='12' cy='12' r='10' /></svg></span>COMPANY ID</li>
+              <li className="flex items-center gap-3"><span className="inline-block"><svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2.5} stroke='var(--brand)' className='w-6 h-6'><circle cx='12' cy='12' r='10' /></svg></span>UNIQUE ID</li>
+              <li className="flex items-center gap-3"><span className="inline-block"><svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2.5} stroke='var(--brand)' className='w-6 h-6'><circle cx='12' cy='12' r='10' /></svg></span>STATUS</li>
             </ul>
           </div>
         </div>

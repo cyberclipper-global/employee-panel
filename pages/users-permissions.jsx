@@ -180,7 +180,7 @@ function UsersPermissionsContent() {
           <Header ref={headerRef} onMobileSidebarToggle={handleMobileSidebarToggle} mobileSidebarOpen={mobileSidebarOpen} username={user?.name || "admin"} companyName={user?.company || "company name"} />
           <main className="transition-all duration-300 px-2 sm:px-8 py-12 md:py-6" style={{ marginLeft: 0, paddingTop: headerHeight + 16 }}>
             <div className="max-w-6xl mx-auto">
-              <h1 className="text-3xl font-extrabold text-[#28BD78] mb-1">User Management</h1>
+              <h1 className="text-3xl font-extrabold text-[var(--brand)] mb-1">User Management</h1>
               <p className="text-gray-500 text-lg mb-6">Manage customer accounts and user permissions</p>
               {/* Summary cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-6">
@@ -197,11 +197,11 @@ function UsersPermissionsContent() {
               </div>
               {/* Search and filter bar */}
               <div className="flex flex-col md:flex-row gap-3 mb-4 items-center bg-white p-3 rounded-xl shadow border border-gray-100">
-                <input type="text" placeholder="Search users by name, email, or ID..." className="w-full md:flex-1 px-3 py-2 rounded-lg border text-gray-500 border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#16a34a] text-base mb-2 md:mb-0" />
+                <input type="text" placeholder="Search users by name, email, or ID..." className="w-full md:flex-1 px-3 py-2 rounded-lg border text-gray-500 border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--brand-strong)] text-base mb-2 md:mb-0" />
                 <div className="flex flex-row w-full md:w-auto gap-2">
                   <select className="flex-1 px-3 py-2 text-gray-500 rounded-lg border border-gray-200 text-base"><option>All Roles</option></select>
                   <select className="flex-1 px-3 py-2 text-gray-500 rounded-lg border border-gray-200 text-base"><option>All Status</option></select>
-                  <button className="flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 text-base text-gray-700 hover:bg-gray-50 whitespace-nowrap"><svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="#16a34a" strokeWidth="2" strokeLinecap="round"/></svg>Filter</button>
+                  <button className="flex items-center gap-2 px-3 py-2 rounded-lg border border-gray-200 text-base text-gray-700 hover:bg-gray-50 whitespace-nowrap"><svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="var(--brand-strong)" strokeWidth="2" strokeLinecap="round"/></svg>Filter</button>
                 </div>
               </div>
               {/* User table */}

@@ -113,7 +113,7 @@ const EmployeeCard = ({ user }) => {
     <div className="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl border border-green-100 transform hover:-translate-y-1">
       {/* Notification Popup */}
       {notification.show && (
-        <div className={`fixed top-8 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 ${notification.type === 'success' ? 'bg-[#45CA8A]' : 'bg-gradient-to-r from-red-500 to-pink-500'} text-white px-7 py-3 rounded-xl shadow-xl font-semibold flex items-center gap-2 text-lg animate-slideDown`}>
+        <div className={`fixed top-8 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 ${notification.type === 'success' ? 'bg-[var(--brand-active)]' : 'bg-gradient-to-r from-red-500 to-pink-500'} text-white px-7 py-3 rounded-xl shadow-xl font-semibold flex items-center gap-2 text-lg animate-slideDown`}>
           {notification.type === 'success' ? (
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6 text-white">
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -126,7 +126,7 @@ const EmployeeCard = ({ user }) => {
           {notification.message}
         </div>
       )}
-      <div className="bg-gradient-to-r from-[#45CA8A] to-[#45CA8A] p-4 flex justify-between items-center">
+      <div className="bg-gradient-to-r from-[var(--brand-active)] to-[var(--brand-active)] p-4 flex justify-between items-center">
         <h3 className="text-white font-bold text-xl">Employee Profile</h3>
         <div className="bg-white/20 text-white text-xs px-3 py-1 rounded-full">
           {user.department || 'Department'}
@@ -197,7 +197,7 @@ const EmployeeCard = ({ user }) => {
           
           <div className="ml-6">
             <h2 className="text-2xl font-bold text-gray-800">{`${user.firstName || ''} ${user.lastName || ''}`}</h2>
-            <p className="font-medium" style={{color: '#45CA8A'}}>{user.role || 'Employee'}</p>
+            <p className="font-medium" style={{color: 'var(--brand-active)'}}>{user.role || 'Employee'}</p>
           </div>
         </div>
         
@@ -207,12 +207,12 @@ const EmployeeCard = ({ user }) => {
             <div className="flex items-center">
               <span className="text-lg font-bold text-gray-800">{user.id}</span>
               <button
-                className="copy-btn flex mx-3 items-center justify-center bg-transparent border-none shadow-none p-0 text-[#45CA8A] focus:outline-none"
+                className="copy-btn flex mx-3 items-center justify-center bg-transparent border-none shadow-none p-0 text-[var(--brand-active)] focus:outline-none"
                 onClick={handleCopy}
                 title="Copy Employee ID"
                 style={{ background: 'none', border: 'none', boxShadow: 'none' }}
               >
-                <FiCopy size={20} color="#45CA8A" />
+                <FiCopy size={20} color="var(--brand-active)" />
               </button>
             </div>
           </div>

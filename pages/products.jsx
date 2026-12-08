@@ -222,12 +222,12 @@ function ProductsContent() {
       {/* Add Product Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/60 backdrop-blur-sm">
-          <div className="bg-white rounded-xl shadow-lg p-8 w-full max-w-xs flex flex-col items-center relative border-2 border-[#28DB78]">
+          <div className="bg-white rounded-xl shadow-lg p-8 w-full max-w-xs flex flex-col items-center relative border-2 border-[var(--brand-bright)]">
             <h2 className="text-xl font-bold mb-6 text-gray-800">
               Add Product
             </h2>
             <button
-              className="w-full mb-4 py-3 rounded-lg bg-[#28DB78] text-white font-semibold text-lg hover:bg-[#16a34a] transition-colors"
+              className="w-full mb-4 py-3 rounded-lg bg-[var(--brand-bright)] text-white font-semibold text-lg hover:bg-[var(--brand-strong)] transition-colors"
               onClick={() => {
                 setShowAddModal(false);
                 setTimeout(() => setShowAutoPopup(true), 200);
@@ -236,7 +236,7 @@ function ProductsContent() {
               Auto Integration
             </button>
             <button
-              className="w-full py-3 rounded-lg bg-[#f3f4f6] text-[#28DB78] font-semibold text-lg border border-[#28DB78] hover:bg-[#ede9fe] transition-colors"
+              className="w-full py-3 rounded-lg bg-[#f3f4f6] text-[var(--brand-bright)] font-semibold text-lg border border-[var(--brand-bright)] hover:bg-[#ede9fe] transition-colors"
               onClick={() => {
                 setShowAddModal(false);
                 setTimeout(() => setShowManualPopup(true), 200);
@@ -348,7 +348,7 @@ function ProductsContent() {
             <div className="pl-4">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
                 <div>
-                  <h1 className="text-3xl text-[#16a34a] font-bold">
+                  <h1 className="text-3xl text-[var(--brand-strong)] font-bold">
                     Product Management
                   </h1>
                   <p className="text-gray-500 mb-6">
@@ -356,7 +356,7 @@ function ProductsContent() {
                   </p>
                 </div>
                 <button
-                  className="w-full sm:w-auto bg-[#16a34a] hover:bg-[#28DB78] text-white font-semibold px-5 py-2 rounded-lg shadow flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto bg-[var(--brand-strong)] hover:bg-[var(--brand-bright)] text-white font-semibold px-5 py-2 rounded-lg shadow flex items-center justify-center gap-2"
                   aria-label="Add Product"
                   onClick={() => router.push(`/product-dashboard`)}
                 >
@@ -391,7 +391,7 @@ function ProductsContent() {
                     placeholder="Search products..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value.trim())}
-                    className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#28DB78] text-gray-900 placeholder:text-gray-400"
+                    className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--brand-bright)] text-gray-900 placeholder:text-gray-400"
                   />
                 </div>
                 
@@ -399,7 +399,7 @@ function ProductsContent() {
                 <div className="relative category-dropdown-container">
                   <button
                     onClick={() => setShowCategoryDropdown(!showCategoryDropdown)}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#28DB78] text-gray-900 bg-white text-left flex items-center justify-between"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--brand-bright)] text-gray-900 bg-white text-left flex items-center justify-between"
                   >
                     <span>{selectedCategory}</span>
                     <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -438,7 +438,7 @@ function ProductsContent() {
                 <div className="relative status-dropdown-container">
                   <button
                     onClick={() => setShowStatusDropdown(!showStatusDropdown)}
-                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#28DB78] text-gray-900 bg-white text-left flex items-center justify-between"
+                    className="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--brand-bright)] text-gray-900 bg-white text-left flex items-center justify-between"
                   >
                     <span>{selectedStatus}</span>
                     <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -671,7 +671,7 @@ function ProductsContent() {
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-center flex items-center justify-center gap-3" onClick={e => e.stopPropagation()}>
                           <button
-                            className="text-[#28DB78] hover:text-[#16a34a]"
+                            className="text-[var(--brand-bright)] hover:text-[var(--brand-strong)]"
                             title="Edit"
                             onClick={e => {
                               e.stopPropagation();
@@ -744,7 +744,7 @@ function ProductsContent() {
                       </div>
                       <div className="flex gap-3 self-end">
                         <button
-                          className="text-[#28DB78] hover:text-[#16a34a]"
+                          className="text-[var(--brand-bright)] hover:text-[var(--brand-strong)]"
                           title="View Product"
                           onClick={(e) => {
                             e.stopPropagation();

@@ -18,7 +18,7 @@ const STATUS_STYLE = {
 };
 // Explicit colours: the panel's dark-mode text colour would otherwise make
 // the typed text invisible on these white fields.
-const base = 'w-full rounded border px-2 py-1 text-sm text-gray-900 placeholder:text-gray-400 caret-gray-900 [color-scheme:light] focus:border-[#28BD78] focus:outline-none focus:ring-1 focus:ring-[#28BD78]/40';
+const base = 'w-full rounded border px-2 py-1 text-sm text-gray-900 placeholder:text-gray-400 caret-gray-900 [color-scheme:light] focus:border-[var(--brand)] focus:outline-none focus:ring-1 focus:ring-[var(--brand)]/40';
 const cell = `${base} border-gray-300 bg-white`;
 // What to write in "Remarks / client's request", by status.
 const REMARK_HINT = {
@@ -154,7 +154,7 @@ function MessageModal({ kind, row, taskId, options, onClose, onSent }) {
                   <input className={inputClass} value={p} onChange={(e) => setParams((arr) => arr.map((x, j) => (j === i ? e.target.value : x)))} maxLength={500} aria-label={`Template value ${i + 1}`} />
                 </label>
               ))}
-              <div className="whitespace-pre-line rounded-xl bg-[#e7fbe9] p-3 text-gray-800" data-testid="wa-preview">
+              <div className="whitespace-pre-line rounded-xl bg-[var(--brand-e7fbe9)] p-3 text-gray-800" data-testid="wa-preview">
                 {waTpl.header && <div className="mb-1 font-semibold">{waTpl.header}</div>}
                 {preview}
                 {waTpl.footer && <div className="mt-1 text-xs text-gray-500">{waTpl.footer}</div>}
@@ -303,7 +303,7 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
   const t = data.task;
   return (
     <div className="space-y-4">
-      <button type="button" className="text-sm text-[#10784b] hover:underline" onClick={() => { if (!dirty || window.confirm('Leave without saving your changes?')) onBack(); }}>← All lead tasks</button>
+      <button type="button" className="text-sm text-[var(--brand-ink)] hover:underline" onClick={() => { if (!dirty || window.confirm('Leave without saving your changes?')) onBack(); }}>← All lead tasks</button>
       <div className="rounded-xl bg-white p-4 shadow-sm">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <h2 className="text-lg font-bold text-gray-900">{t.name}</h2>
@@ -326,7 +326,7 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
           </select>
           <div className="flex flex-wrap gap-1 text-xs">
             {data.statuses.filter((s) => counts[s.value]).map((s) => (
-              <button key={s.value} type="button" onClick={() => setFilter(filter === s.value ? '' : s.value)} className={cx('rounded-full border px-2 py-0.5', STATUS_STYLE[s.value], filter === s.value && 'ring-2 ring-[#28BD78]')}>{s.label}: {counts[s.value]}</button>
+              <button key={s.value} type="button" onClick={() => setFilter(filter === s.value ? '' : s.value)} className={cx('rounded-full border px-2 py-0.5', STATUS_STYLE[s.value], filter === s.value && 'ring-2 ring-[var(--brand)]')}>{s.label}: {counts[s.value]}</button>
             ))}
           </div>
           {!t.completed && (data.findable > 0 || finding) && (
@@ -340,7 +340,7 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
         {!shown.length ? <EmptyState title="No businesses with this status" description="Choose another status in the filter." /> : (
           <div className="max-h-[65vh] overflow-auto">
             <table className="w-full min-w-[1120px] border-collapse text-left text-sm">
-              <thead className="sticky top-0 z-10 text-xs uppercase text-white" style={{ background: 'linear-gradient(90deg, #16a34a 0%, #45CA8A 100%)' }}>
+              <thead className="sticky top-0 z-10 text-xs uppercase text-white" style={{ background: 'linear-gradient(90deg, var(--brand-strong) 0%, var(--brand-active) 100%)' }}>
                 <tr>
                   <th className="w-10 px-2 py-2">#</th><th className="px-2 py-2">Business name</th><th className="px-2 py-2">Phone</th><th className="px-2 py-2">Contact</th><th className="px-2 py-2">Website</th>
                   <th className="w-56 px-2 py-2">Email</th><th className="w-40 px-2 py-2">Status</th><th className="w-80 px-2 py-2">Remarks / Client&apos;s request</th>
@@ -368,8 +368,8 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
                         onEmail={() => { if (edits[r.id]?.email) { toast('Save the sheet first (Update sheet), then email.', 'error'); return; } setMessaging({ kind: 'email', row: r }); }}
                       />
                     </td>
-                    <td className="max-w-[200px] px-2 py-2">{r.website ? <a className="block truncate text-[#10784b] hover:underline" href={r.website} target="_blank" rel="noopener noreferrer" title={r.website}>{r.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : <span className="text-gray-400">—</span>}</td>
-                    <td className="px-2 py-2"><input className={cell} type="email" value={r.email} placeholder="Add email" onChange={(e) => change(r, 'email', e.target.value)} aria-label={`Email of ${r.name}`} maxLength={254} />{r.emailFromWebsite && r.email && <div className="mt-0.5 text-[11px] text-[#10784b]">Found on website</div>}{!r.email && r.emailChecked && r.website && <div className="mt-0.5 text-[11px] text-gray-400">None on website</div>}</td>
+                    <td className="max-w-[200px] px-2 py-2">{r.website ? <a className="block truncate text-[var(--brand-ink)] hover:underline" href={r.website} target="_blank" rel="noopener noreferrer" title={r.website}>{r.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a> : <span className="text-gray-400">—</span>}</td>
+                    <td className="px-2 py-2"><input className={cell} type="email" value={r.email} placeholder="Add email" onChange={(e) => change(r, 'email', e.target.value)} aria-label={`Email of ${r.name}`} maxLength={254} />{r.emailFromWebsite && r.email && <div className="mt-0.5 text-[11px] text-[var(--brand-ink)]">Found on website</div>}{!r.email && r.emailChecked && r.website && <div className="mt-0.5 text-[11px] text-gray-400">None on website</div>}</td>
                     <td className="px-2 py-2">
                       <select className={cx(base, STATUS_STYLE[r.status] || STATUS_STYLE.new)} value={r.status} onChange={(e) => change(r, 'status', e.target.value)} aria-label={`Status of ${r.name}`}>
                         {data.statuses.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
@@ -434,7 +434,7 @@ export function LeadTasks({ onOpen }) {
   return (
     <div className="overflow-hidden rounded-xl bg-white shadow-sm">
       <table className="w-full text-left text-sm">
-        <thead className="text-xs uppercase text-white" style={{ background: 'linear-gradient(90deg, #16a34a 0%, #45CA8A 100%)' }}>
+        <thead className="text-xs uppercase text-white" style={{ background: 'linear-gradient(90deg, var(--brand-strong) 0%, var(--brand-active) 100%)' }}>
           <tr><th className="px-3 py-2.5">Task</th><th className="px-3 py-2.5">Category</th><th className="px-3 py-2.5">Businesses</th><th className="px-3 py-2.5">Assigned by</th><th className="px-3 py-2.5">Due</th><th className="px-3 py-2.5">Status</th><th className="px-3 py-2.5" /></tr>
         </thead>
         <tbody>

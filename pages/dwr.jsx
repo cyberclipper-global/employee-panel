@@ -124,7 +124,7 @@ export default function DwrPage() {
               <div className="max-w-4xl mx-auto">
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <div>
-                    <h1 className="text-3xl text-[#16a34a] font-extrabold leading-tight">Intern Management</h1>
+                    <h1 className="text-3xl text-[var(--brand-strong)] font-extrabold leading-tight">Intern Management</h1>
                     <p className="mt-1 text-lg text-gray-700 font-semibold">Daily Work Report — {dateKey}</p>
                     <p className="mt-2 text-sm text-gray-500">Submit a brief list of things you completed today.</p>
                   </div>

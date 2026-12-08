@@ -138,7 +138,7 @@ const Header = forwardRef(function Header(
           <button
             type="button"
             onClick={() => setIsDropdownOpen((v) => !v)}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#28BD78] text-sm font-semibold text-white ring-2 ring-white hover:ring-[#28BD78]/30 focus:outline-none focus:ring-[#28BD78]/40"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--brand)] text-sm font-semibold text-white ring-2 ring-white hover:ring-[var(--brand)]/30 focus:outline-none focus:ring-[var(--brand)]/40"
             aria-label="Account menu"
             aria-haspopup="menu"
             aria-expanded={isDropdownOpen}

@@ -175,7 +175,7 @@ export default function LinksSection({ onDelete }) {
   return (
     <div>
       <div className="mb-6 text-left">
-        <h2 className="text-2xl font-bold text-[#28BD78]">Links</h2>
+        <h2 className="text-2xl font-bold text-[var(--brand)]">Links</h2>
         <p className="text-gray-500 text-base mt-1">Access and manage your saved links.</p>
       </div>
       {/* Search Bar */}
@@ -186,14 +186,14 @@ export default function LinksSection({ onDelete }) {
             placeholder="Search by link, date, or employee..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full px-4 py-2 rounded-lg shadow border border-green-400 focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-[#28BD78] bg-gradient-to-r from-white via-[#bbf7d0] to-white placeholder-gray-600 text-gray-900 transition"
+            className="w-full px-4 py-2 rounded-lg shadow border border-green-400 focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] bg-gradient-to-r from-white via-[var(--brand-soft-2)] to-white placeholder-gray-600 text-gray-900 transition"
           />
         </div>
       </div>
       <div className="overflow-x-auto">
         <table className="min-w-full bg-white rounded-lg shadow-md">
           <thead>
-            <tr className="bg-[#f3f4f6] text-[#28BD78]">
+            <tr className="bg-[#f3f4f6] text-[var(--brand)]">
               <th className="py-3 px-4 text-left">S.No</th>
               <th className="py-3 px-4 text-left">Date</th>
               <th className="py-3 px-4 text-left">Link</th>
@@ -217,7 +217,7 @@ export default function LinksSection({ onDelete }) {
                     href={link.url || link.linkData}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#28BD78] underline break-all hover:text-[#5b21b6]"
+                    className="text-[var(--brand)] underline break-all hover:text-[#5b21b6]"
                   >
                     {link.url || link.linkData}
                   </a>
@@ -225,7 +225,7 @@ export default function LinksSection({ onDelete }) {
                 <td className="py-2 px-4 flex gap-2">
                   <button
                     onClick={e => { e.stopPropagation(); handleCopy(link.url || link.linkData, link.id || idx); }}
-                    className="px-3 py-1 bg-[#ede9fe] text-[#28BD78] rounded hover:bg-[#c7d2fe] transition"
+                    className="px-3 py-1 bg-[#ede9fe] text-[var(--brand)] rounded hover:bg-[#c7d2fe] transition"
                   >
                     {copied === (link.id || idx) ? "Copied!" : "Copy"}
                   </button>
@@ -233,7 +233,7 @@ export default function LinksSection({ onDelete }) {
                     href={link.url || link.linkData}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-3 py-1 bg-[#f3f4f6] text-[#28BD78] rounded hover:bg-[#e0e7ff] transition"
+                    className="px-3 py-1 bg-[#f3f4f6] text-[var(--brand)] rounded hover:bg-[#e0e7ff] transition"
                     onClick={e => e.stopPropagation()}
                   >
                     Open
@@ -253,7 +253,7 @@ export default function LinksSection({ onDelete }) {
           </div>
           {/* Notification (top center, always visible) */}
           {notification && (
-            <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[100] bg-gradient-to-r from-[#28BD78] to-[#a78bfa] text-white px-6 py-3 rounded-xl shadow-xl font-semibold flex items-center gap-2 text-base animate-slideDown">
+            <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[100] bg-gradient-to-r from-[var(--brand)] to-[#a78bfa] text-white px-6 py-3 rounded-xl shadow-xl font-semibold flex items-center gap-2 text-base animate-slideDown">
               <svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2} stroke='currentColor' className='w-6 h-6 text-white'>
                 <path strokeLinecap='round' strokeLinejoin='round' d='M5 13l4 4L19 7' />
               </svg>
@@ -300,11 +300,11 @@ export default function LinksSection({ onDelete }) {
                 title={copied === (modal.id || modal.url || modal.linkData) ? 'Copied!' : 'Copy link'}
               >
                 {copied === (modal.id || modal.url || modal.linkData) ? (
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="#28BD78" className="w-5 h-5 animate-bounce">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="var(--brand)" className="w-5 h-5 animate-bounce">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 ) : (
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="#28BD78" className="w-5 h-5">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="var(--brand)" className="w-5 h-5">
                     <rect x="9" y="9" width="13" height="13" rx="2" />
                     <rect x="3" y="3" width="13" height="13" rx="2" />
                   </svg>

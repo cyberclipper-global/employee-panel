@@ -19,7 +19,7 @@ import { Search, Mail, Plus, ChevronRight, X } from 'lucide-react';
 
 const PRIORITY_DOT = { hot: 'bg-red-500', warm: 'bg-amber-400', cold: 'bg-sky-400' };
 const AVATAR_COLORS = ['bg-emerald-100 text-emerald-700', 'bg-sky-100 text-sky-700', 'bg-violet-100 text-violet-700', 'bg-amber-100 text-amber-700', 'bg-rose-100 text-rose-700', 'bg-teal-100 text-teal-700'];
-const toolbarInput = 'h-9 rounded-md border border-gray-200 bg-white px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:border-[#28BD78] focus:outline-none focus:ring-2 focus:ring-[#28BD78]/20';
+const toolbarInput = 'h-9 rounded-md border border-gray-200 bg-white px-3 text-sm text-gray-800 placeholder:text-gray-400 focus:border-[var(--brand)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)]/20';
 
 function initials(name) {
   const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
@@ -67,7 +67,7 @@ function LineTabs({ tabs, value, onChange }) {
     <div className="mb-4 flex gap-6 overflow-x-auto border-b border-gray-200" role="tablist">
       {tabs.map((t) => (
         <button key={t.value} type="button" role="tab" aria-selected={value === t.value} onClick={() => onChange(t.value)}
-          className={cx('-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-0.5 pb-2.5 pt-1 text-sm font-medium transition-colors', value === t.value ? 'border-[#28BD78] text-gray-900' : 'border-transparent text-gray-500 hover:text-gray-800')}>
+          className={cx('-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 px-0.5 pb-2.5 pt-1 text-sm font-medium transition-colors', value === t.value ? 'border-[var(--brand)] text-gray-900' : 'border-transparent text-gray-500 hover:text-gray-800')}>
           {t.label}
           {t.count ? <span className="rounded-full bg-red-50 px-1.5 text-xs font-semibold text-red-600">{t.count}</span> : null}
         </button>
@@ -149,9 +149,9 @@ function EmailMyLeads({ open, onClose, filters, onSent }) {
         {info?.testRecipient && <div className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">Test mode is on (set by your admin): up to 10 emails go to the test address instead of your leads.</div>}
         {progress ? (
           <div className="space-y-2 py-4 text-center" data-testid="email-progress">
-            <div className="text-3xl font-bold text-[#10784b]">{progress.sent}<span className="text-lg font-normal text-gray-400"> / {progress.audience || count}</span></div>
+            <div className="text-3xl font-bold text-[var(--brand-ink)]">{progress.sent}<span className="text-lg font-normal text-gray-400"> / {progress.audience || count}</span></div>
             <div className="text-sm text-gray-600">{progress.done ? (progress.error ? `Stopped: ${progress.error}` : 'Done. Replies will show as Hot leads.') : 'Sending… keep this window open.'}</div>
-            <div className="mx-auto h-2 max-w-sm overflow-hidden rounded-full bg-gray-100"><div className="h-full bg-[#28BD78] transition-all" style={{ width: `${Math.min(100, Math.round(((progress.sent + progress.failed) / Math.max(1, progress.audience || count)) * 100))}%` }} /></div>
+            <div className="mx-auto h-2 max-w-sm overflow-hidden rounded-full bg-gray-100"><div className="h-full bg-[var(--brand)] transition-all" style={{ width: `${Math.min(100, Math.round(((progress.sent + progress.failed) / Math.max(1, progress.audience || count)) * 100))}%` }} /></div>
             {(progress.failed > 0 || progress.skipped > 0) && <div className="text-xs text-gray-500">{progress.failed ? `${progress.failed} failed` : ''}{progress.failed && progress.skipped ? ' · ' : ''}{progress.skipped ? `${progress.skipped} skipped (no email or unsubscribed)` : ''}</div>}
           </div>
         ) : (
@@ -229,7 +229,7 @@ function LeadsList({ onOpen, reloadKey, onMeta, onAdd, canCreate }) {
         {anyFilter && <button type="button" className="inline-flex h-9 items-center gap-1 px-2 text-sm text-gray-500 hover:text-gray-800" onClick={() => { setFilters({}); setSearchInput(''); }}><X className="h-3.5 w-3.5" />Clear</button>}
         <div className="ml-auto flex items-center gap-2">
           <button type="button" className="inline-flex h-9 items-center gap-1.5 rounded-md border border-gray-200 bg-white px-3 text-sm font-medium text-gray-700 hover:bg-gray-50" onClick={() => setEmailing(true)} data-testid="email-my-leads"><Mail className="h-4 w-4" />Email my leads</button>
-          {canCreate && <button type="button" className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[#28BD78] px-3 text-sm font-medium text-white hover:bg-[#22a86a]" onClick={onAdd}><Plus className="h-4 w-4" />Add lead</button>}
+          {canCreate && <button type="button" className="inline-flex h-9 items-center gap-1.5 rounded-md bg-[var(--brand)] px-3 text-sm font-medium text-white hover:bg-[var(--brand-22a86a)]" onClick={onAdd}><Plus className="h-4 w-4" />Add lead</button>}
         </div>
       </div>
       <EmailMyLeads open={emailing} onClose={() => setEmailing(false)} filters={filters} onSent={load} />
@@ -256,7 +256,7 @@ function LeadsList({ onOpen, reloadKey, onMeta, onAdd, canCreate }) {
                 const overdue = l.nextFollowUpAt && Date.parse(l.nextFollowUpAt) < Date.now();
                 const sub = [l.companyName, l.email || l.location].filter(Boolean).join(' · ');
                 return (
-                  <tr key={l.id} className="group cursor-pointer hover:bg-[#f3fbf6]" onClick={() => onOpen(l.id)}>
+                  <tr key={l.id} className="group cursor-pointer hover:bg-[var(--brand-f3fbf6)]" onClick={() => onOpen(l.id)}>
                     <td className="px-4 py-2.5">
                       <div className="flex items-center gap-3">
                         <Avatar id={l.id} name={l.fullName} />
@@ -283,7 +283,7 @@ function LeadsList({ onOpen, reloadKey, onMeta, onAdd, canCreate }) {
                       ) : <span className="text-gray-300">—</span>}
                     </td>
                     <td className="px-3 py-2.5 text-right">
-                      <button type="button" aria-label={`Open ${l.fullName}`} className="rounded p-1 text-gray-400 group-hover:text-[#28BD78]" onClick={(e) => { e.stopPropagation(); onOpen(l.id); }}><ChevronRight className="h-4 w-4" /></button>
+                      <button type="button" aria-label={`Open ${l.fullName}`} className="rounded p-1 text-gray-400 group-hover:text-[var(--brand)]" onClick={(e) => { e.stopPropagation(); onOpen(l.id); }}><ChevronRight className="h-4 w-4" /></button>
                     </td>
                   </tr>
                 );

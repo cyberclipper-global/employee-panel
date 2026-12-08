@@ -96,7 +96,7 @@ export default function Dialer({ lead, callingEnabled, onCallFinished, onBusyCha
   const disabled = !callingEnabled || !lead.hasPhone;
 
   return (
-    <div className={cx('rounded-2xl p-5 text-white shadow-md', d.status === 'failed' ? 'bg-gradient-to-br from-red-600 to-red-500' : 'bg-gradient-to-br from-[#16a34a] to-[#28BD78]')}>
+    <div className={cx('rounded-2xl p-5 text-white shadow-md', d.status === 'failed' ? 'bg-gradient-to-br from-red-600 to-red-500' : 'bg-gradient-to-br from-[var(--brand-strong)] to-[var(--brand)]')}>
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/20" aria-hidden="true">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>
@@ -112,7 +112,7 @@ export default function Dialer({ lead, callingEnabled, onCallFinished, onBusyCha
         </div>
         <div className="flex flex-wrap gap-2">
           {!live && (
-            <button type="button" onClick={() => { setShowOutcome(false); d.call(lead.id); }} disabled={disabled} className="rounded-full bg-white px-6 py-2.5 font-semibold text-[#10784b] shadow hover:bg-green-50 disabled:cursor-not-allowed disabled:opacity-60">
+            <button type="button" onClick={() => { setShowOutcome(false); d.call(lead.id); }} disabled={disabled} className="rounded-full bg-white px-6 py-2.5 font-semibold text-[var(--brand-ink)] shadow hover:bg-green-50 disabled:cursor-not-allowed disabled:opacity-60">
               {d.status === 'ended' || d.status === 'failed' ? 'Call again' : 'Call'}
             </button>
           )}

@@ -167,7 +167,7 @@ export default function MusicSection({ onFavourite }) {
   return (
     <div>
       <div className="mb-6 text-left">
-        <h2 className="text-2xl font-bold text-[#28BD78]">Music</h2>
+        <h2 className="text-2xl font-bold text-[var(--brand)]">Music</h2>
         <p className="text-gray-500 text-base mt-1">
           Listen and manage your music tracks.
         </p>
@@ -197,7 +197,7 @@ export default function MusicSection({ onFavourite }) {
             placeholder="Search by title, date, or employee..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 rounded-lg border-2 border-green-400 focus:border-green-600 bg-gradient-to-r from-white via-[#bbf7d0] to-white shadow-lg focus:outline-none focus:ring-2 focus:ring-[#28BD78] placeholder-gray-600 text-gray-900 transition"
+            className="w-full pl-10 pr-4 py-2 rounded-lg border-2 border-green-400 focus:border-green-600 bg-gradient-to-r from-white via-[var(--brand-soft-2)] to-white shadow-lg focus:outline-none focus:ring-2 focus:ring-[var(--brand)] placeholder-gray-600 text-gray-900 transition"
             style={{ boxShadow: "0 2px 12px 0 rgba(124,58,237,0.08)" }}
           />
         </div>
@@ -216,7 +216,7 @@ export default function MusicSection({ onFavourite }) {
             >
               {/* Star icon */}
               <button
-                className="absolute top-2 right-2 z-10 p-0.5 bg-[#28BD78] rounded-full shadow-md hover:bg-[#5b21b6] transition"
+                className="absolute top-2 right-2 z-10 p-0.5 bg-[var(--brand)] rounded-full shadow-md hover:bg-[#5b21b6] transition"
                 onClick={(e) => {
                   e.stopPropagation();
                   toggleFavourite(music);
@@ -244,7 +244,7 @@ export default function MusicSection({ onFavourite }) {
                 <span className="text-gray-700 font-medium text-xs">
                   {music.submitterName}
                 </span>
-                <span className="text-[#28BD78] font-semibold text-sm">
+                <span className="text-[var(--brand)] font-semibold text-sm">
                   {music.title}
                 </span>
               </div>
@@ -270,7 +270,7 @@ export default function MusicSection({ onFavourite }) {
           </div>
           {/* Notification (top center, always visible) */}
           {notification && (
-            <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[100] bg-gradient-to-r from-[#28BD78] to-[#a78bfa] text-white px-6 py-3 rounded-xl shadow-xl font-semibold flex items-center gap-2 text-base animate-slideDown">
+            <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[100] bg-gradient-to-r from-[var(--brand)] to-[#a78bfa] text-white px-6 py-3 rounded-xl shadow-xl font-semibold flex items-center gap-2 text-base animate-slideDown">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 fill="none"
@@ -526,7 +526,7 @@ function WorkLinkSection({ url }) {
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth={2}
-            stroke="#28BD78"
+            stroke="var(--brand)"
             className="w-5 h-5 animate-bounce"
           >
             <path
@@ -541,7 +541,7 @@ function WorkLinkSection({ url }) {
             fill="none"
             viewBox="0 0 24 24"
             strokeWidth={2}
-            stroke="#28BD78"
+            stroke="var(--brand)"
             className="w-5 h-5"
           >
             <rect x="9" y="9" width="13" height="13" rx="2" />

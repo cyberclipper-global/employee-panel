@@ -36,12 +36,12 @@ async function call(action, body) {
   return data;
 }
 
-const input = "w-full py-3 px-4 text-gray-700 rounded-lg border border-[#e0dfea] text-[15px] bg-[#f8f9fa] outline-none focus:border-[#28BD78] focus:ring-2 focus:ring-[#28BD78]";
-const primary = "w-full py-[13px] rounded-lg text-[16px] font-bold tracking-wide bg-[#28BD78] text-white disabled:bg-[#9fdcbf] disabled:cursor-not-allowed";
-const link = "text-[#28BD78] font-semibold underline disabled:opacity-60";
-const iconInput = "w-full py-3 pl-11 pr-4 text-gray-700 rounded-xl border border-[#e0dfea] text-[15px] bg-[#f8f9fa] outline-none focus:border-[#28BD78] focus:ring-2 focus:ring-[#28BD78]";
+const input = "w-full py-3 px-4 text-gray-700 rounded-lg border border-[#e0dfea] text-[15px] bg-[#f8f9fa] outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]";
+const primary = "w-full py-[13px] rounded-lg text-[16px] font-bold tracking-wide bg-[var(--brand)] text-white disabled:bg-[var(--brand-9fdcbf)] disabled:cursor-not-allowed";
+const link = "text-[var(--brand)] font-semibold underline disabled:opacity-60";
+const iconInput = "w-full py-3 pl-11 pr-4 text-gray-700 rounded-xl border border-[#e0dfea] text-[15px] bg-[#f8f9fa] outline-none focus:border-[var(--brand)] focus:ring-2 focus:ring-[var(--brand)]";
 const iconWrap = "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-gray-500";
-const switchBtn = "w-full flex items-center justify-center gap-2 py-[11px] rounded-xl text-[15px] font-semibold border border-[#28BD78] text-[#1f8f5c] bg-white hover:bg-green-50 disabled:opacity-60";
+const switchBtn = "w-full flex items-center justify-center gap-2 py-[11px] rounded-xl text-[15px] font-semibold border border-[var(--brand)] text-[var(--brand-1f8f5c)] bg-white hover:bg-green-50 disabled:opacity-60";
 const primaryArrow = `${primary} rounded-xl flex items-center justify-center gap-1`;
 
 /**
@@ -136,7 +136,7 @@ export default function LoginFlow({ initialEmail = "", onSignedIn, footer }) {
   return (
     <div className="flex flex-col gap-4 sm:gap-5">
       <div className="text-center">
-        <h2 className="text-[24px] sm:text-[28px] font-extrabold text-[#28BD78]">{title}</h2>
+        <h2 className="text-[24px] sm:text-[28px] font-extrabold text-[var(--brand)]">{title}</h2>
         {subtitle && <p className="mt-1 text-[#6b7280] text-[14px] sm:text-[15px]">{subtitle}</p>}
       </div>
       {error && errorCode === "no_access" && (
@@ -194,7 +194,7 @@ export default function LoginFlow({ initialEmail = "", onSignedIn, footer }) {
       {step === "choose" && choice && (
         <div className="flex flex-col gap-3">
           {choice.accounts.map((a) => (
-            <button key={a.index} type="button" className="w-full rounded-lg border border-[#e0dfea] bg-white px-4 py-3 text-left text-sm font-semibold text-gray-800 hover:border-[#28BD78]" disabled={busy} onClick={() => pick(a.index)}>
+            <button key={a.index} type="button" className="w-full rounded-lg border border-[#e0dfea] bg-white px-4 py-3 text-left text-sm font-semibold text-gray-800 hover:border-[var(--brand)]" disabled={busy} onClick={() => pick(a.index)}>
               {a.label}
             </button>
           ))}

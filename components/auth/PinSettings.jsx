@@ -31,8 +31,8 @@ async function call(action, { method = "POST", body } = {}) {
   return data;
 }
 
-const input = "w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-center text-lg tracking-[0.3em] focus:border-[#28BD78] focus:outline-none";
-const primary = "rounded-lg bg-[#28BD78] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60";
+const input = "w-full max-w-xs rounded-lg border border-gray-300 px-3 py-2 text-center text-lg tracking-[0.3em] focus:border-[var(--brand)] focus:outline-none";
+const primary = "rounded-lg bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white disabled:opacity-60";
 const secondary = "rounded-lg border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-60";
 const digits = (v, max) => v.replace(/\D/g, "").slice(0, max);
 // PIN boxes are plain number fields with the digits shown as dots. They are

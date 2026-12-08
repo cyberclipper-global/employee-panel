@@ -46,7 +46,7 @@ export default function MyTasksPage() {
      {
        value: "completed",
        label: "Completed",
-       color: "bg-[#E6F9EC] text-[#27ae60]",
+       color: "bg-[var(--brand-e6f9ec)] text-[var(--brand-27ae60)]",
      },
    ];
 
@@ -343,7 +343,7 @@ export default function MyTasksPage() {
          style={{ marginLeft: getContentMarginLeft(), marginTop: headerHeight }}
        >
                    <div className="flex items-center gap-3 mb-1">
-                     <h1 className="text-3xl font-extrabold text-[#28BD78] font-manrope">My Tasks</h1>
+                     <h1 className="text-3xl font-extrabold text-[var(--brand)] font-manrope">My Tasks</h1>
                      
                    </div>
                    <p className="text-gray-500 text-lg font-manrope">Track all your tasks, update statuses, and submit your work here. New tasks appear within 30 seconds.</p>
@@ -442,7 +442,7 @@ export default function MyTasksPage() {
             {/* Header */}
             <div className="flex items-center justify-between px-8 py-6 border-b border-gray-100 bg-gradient-to-r from-[#e9f3ff] to-[#f7fafc]">
               <div>
-                <h2 className="text-2xl font-bold text-[#28BD78] mb-1 font-manrope">
+                <h2 className="text-2xl font-bold text-[var(--brand)] mb-1 font-manrope">
                   {selectedTask.title || selectedTask.taskName || "Untitled Task"}
                 </h2>
                 <div className="flex items-center gap-3">
@@ -466,7 +466,7 @@ export default function MyTasksPage() {
                 <div className="mb-6">
                   <div className="font-semibold text-gray-700 mb-2 text-lg flex items-center gap-2 font-manrope">
                     <svg
-                      className="w-5 h-5 text-[#28BD78]"
+                      className="w-5 h-5 text-[var(--brand)]"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
@@ -484,7 +484,7 @@ export default function MyTasksPage() {
                 <div className="mb-6">
                   <div className="font-semibold text-gray-700 mb-2 text-lg flex items-center gap-2 font-manrope">
                     <svg
-                      className="w-5 h-5 text-[#28BD78]"
+                      className="w-5 h-5 text-[var(--brand)]"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
@@ -508,7 +508,7 @@ export default function MyTasksPage() {
                   <div className="mb-6">
                     <div className="font-semibold text-gray-700 mb-2 text-lg flex items-center gap-2 font-manrope">
                       <svg
-                        className="w-5 h-5 text-[#28BD78]"
+                        className="w-5 h-5 text-[var(--brand)]"
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
@@ -545,7 +545,7 @@ export default function MyTasksPage() {
                    <div className="relative">
                      <button
                        type="button"
-                       className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 bg-gray-50 hover:bg-gray-100 transition text-base font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-[#28BD78] w-full font-manrope text-gray-900"
+                       className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 bg-gray-50 hover:bg-gray-100 transition text-base font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand)] w-full font-manrope text-gray-900"
                        tabIndex={0}
                        onClick={() => setShowStatusDropdown(!showStatusDropdown)}
                      >
@@ -623,7 +623,7 @@ export default function MyTasksPage() {
                 ))}
                 <button
                   type="button"
-                  className="font-semibold mb-2 text-[#28BD78] font-manrope"
+                  className="font-semibold mb-2 text-[var(--brand)] font-manrope"
                   onClick={addSubmissionLink}
                 >
                   + Add another link
@@ -636,7 +636,7 @@ export default function MyTasksPage() {
                      className={`flex-1 px-3 py-1.5 rounded text-sm font-medium transition flex items-center justify-center font-manrope ${
                        isSubmitting || selectedTask?.status === 'completed'
                          ? 'bg-gray-400 cursor-not-allowed' 
-                         : 'bg-[#28BD78] hover:bg-green-600 text-white'
+                         : 'bg-[var(--brand)] hover:bg-green-600 text-white'
                      }`}
                    >
                      {isSubmitting ? 'Submitting...' : selectedTask?.status === 'completed' ? 'Already Submitted' : 'Submit Assignment'}
@@ -658,7 +658,7 @@ export default function MyTasksPage() {
       {showConfirmation && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
           <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-8 relative flex flex-col items-center">
-            <h3 className="text-xl font-bold mb-3 text-[#28BD78]">
+            <h3 className="text-xl font-bold mb-3 text-[var(--brand)]">
               Submit Assignment?
             </h3>
             <p className="mb-6 text-gray-700 text-center">
@@ -671,7 +671,7 @@ export default function MyTasksPage() {
                 className={`px-5 py-2 rounded font-medium transition flex items-center justify-center ${
                   isSubmitting 
                     ? 'bg-gray-400 cursor-not-allowed' 
-                    : 'bg-[#28BD78] hover:bg-green-600'
+                    : 'bg-[var(--brand)] hover:bg-green-600'
                 } text-white`}
                 onClick={confirmSubmit}
               >

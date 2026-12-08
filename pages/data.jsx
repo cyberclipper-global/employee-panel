@@ -569,7 +569,7 @@ function DataContent() {
             <div className="max-w-6xl mx-auto">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h1 className="text-3xl font-extrabold text-[#16a34a] mb-1">
+                  <h1 className="text-3xl font-extrabold text-[var(--brand-strong)] mb-1">
                     Data Management
                   </h1>
                   <p className="text-gray-500 text-lg">
@@ -615,8 +615,8 @@ function DataContent() {
                     onClick={() => setActiveTab(tab.key)}
                     className={`px-6 py-3 text-lg font-semibold border-b-2 transition-colors duration-200 focus:outline-none ${
                       activeTab === tab.key
-                        ? "border-green-500 text-[#16a34a] bg-white"
-                        : "border-transparent text-gray-500 hover:text-[#16a34a]"
+                        ? "border-green-500 text-[var(--brand-strong)] bg-white"
+                        : "border-transparent text-gray-500 hover:text-[var(--brand-strong)]"
                     }`}
                     style={{
                       background: activeTab === tab.key ? "#fff" : "#f3f4f6",

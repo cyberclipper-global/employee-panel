@@ -3,6 +3,107 @@
 /* dark: classes only apply under a .dark parent (never set), not the OS theme. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ── Colour themes ──────────────────────────────────────────────────────────
+   Brand colours are CSS variables so a company can switch theme. Green is
+   the default; <html data-theme="blue"> switches to blue. Tailwind's green-*
+   classes follow the theme too. "success-*" keeps today's green in every
+   theme for things that mean success (Converted, Won, Completed). */
+@theme {
+  --color-success-50: oklch(98.2% 0.018 155.826);
+  --color-success-100: oklch(96.2% 0.044 156.743);
+  --color-success-200: oklch(92.5% 0.084 155.995);
+  --color-success-300: oklch(87.1% 0.15 154.449);
+  --color-success-400: oklch(79.2% 0.209 151.711);
+  --color-success-500: oklch(72.3% 0.219 149.579);
+  --color-success-600: oklch(62.7% 0.194 149.214);
+  --color-success-700: oklch(52.7% 0.154 150.069);
+  --color-success-800: oklch(44.8% 0.119 151.328);
+  --color-success-900: oklch(39.3% 0.095 152.535);
+}
+:root {
+  --brand: #28BD78;
+  --brand-strong: #16a34a;
+  --brand-bright: #28DB78;
+  --brand-ink: #10784b;
+  --brand-active: #45CA8A;
+  --brand-soft: #f0faf5;
+  --brand-soft-2: #bbf7d0;
+  --brand-accent: #A1E3BE;
+  --brand-hover: #22a568;
+  --brand-deep: #166534;
+  --brand-e9fff2: #e9fff2;
+  --brand-f3fcf7: #f3fcf7;
+  --brand-f3fbf6: #f3fbf6;
+  --brand-f0fbf5: #f0fbf5;
+  --brand-f7faf7: #f7faf7;
+  --brand-f7fdf9: #f7fdf9;
+  --brand-f3fdf7: #f3fdf7;
+  --brand-e7fbe9: #e7fbe9;
+  --brand-e6f9ec: #e6f9ec;
+  --brand-d7f1de: #d7f1de;
+  --brand-d9f8e7: #d9f8e7;
+  --brand-bfe9d1: #bfe9d1;
+  --brand-b9f8cf: #b9f8cf;
+  --brand-9fdcbf: #9fdcbf;
+  --brand-19bb6f: #19bb6f;
+  --brand-3bb579: #3bb579;
+  --brand-1abe71: #1abe71;
+  --brand-2dd385: #2dd385;
+  --brand-4fc08d: #4fc08d;
+  --brand-27ae60: #27ae60;
+  --brand-21a467: #21a467;
+  --brand-22a86a: #22a86a;
+  --brand-1f8f5c: #1f8f5c;
+  --brand-08863d: #08863d;
+}
+:root[data-theme="blue"] {
+  --brand: #2563EB;
+  --brand-strong: #1D4ED8;
+  --brand-bright: #3B82F6;
+  --brand-ink: #1E40AF;
+  --brand-active: #2563EB;
+  --brand-soft: #EFF6FF;
+  --brand-soft-2: #DBEAFE;
+  --brand-accent: #BFDBFE;
+  --brand-hover: #1D4ED8;
+  --brand-deep: #1E3A8A;
+  --brand-e9fff2: #EFF6FF;
+  --brand-f3fcf7: #F5F9FF;
+  --brand-f3fbf6: #F5F9FF;
+  --brand-f0fbf5: #EFF6FF;
+  --brand-f7faf7: #F7F9FC;
+  --brand-f7fdf9: #F7FAFF;
+  --brand-f3fdf7: #F5F9FF;
+  --brand-e7fbe9: #EFF6FF;
+  --brand-e6f9ec: #E0EDFF;
+  --brand-d7f1de: #D3E3FD;
+  --brand-d9f8e7: #DBEAFE;
+  --brand-bfe9d1: #BFDBFE;
+  --brand-b9f8cf: #BFDBFE;
+  --brand-9fdcbf: #93C5FD;
+  --brand-19bb6f: #2563EB;
+  --brand-3bb579: #3B82F6;
+  --brand-1abe71: #2563EB;
+  --brand-2dd385: #3B82F6;
+  --brand-4fc08d: #60A5FA;
+  --brand-27ae60: #2563EB;
+  --brand-21a467: #1D4ED8;
+  --brand-22a86a: #1D4ED8;
+  --brand-1f8f5c: #1E40AF;
+  --brand-08863d: #1E3A8A;
+  --color-green-50: oklch(97% 0.014 254.604);
+  --color-green-100: oklch(93.2% 0.032 255.585);
+  --color-green-200: oklch(88.2% 0.059 254.128);
+  --color-green-300: oklch(80.9% 0.105 251.813);
+  --color-green-400: oklch(70.7% 0.165 254.624);
+  --color-green-500: oklch(62.3% 0.214 259.815);
+  --color-green-600: oklch(54.6% 0.245 262.881);
+  --color-green-700: oklch(48.8% 0.243 264.376);
+  --color-green-800: oklch(42.4% 0.199 265.638);
+  --color-green-900: oklch(37.9% 0.146 265.522);
+  --color-green-950: oklch(28.2% 0.091 267.935);
+}
+
 :root {
   --background: #ffffff;
   --foreground: #171717;

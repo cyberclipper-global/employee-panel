@@ -178,7 +178,7 @@ function DashboardContent() {
                 <svg className={`w-12 h-12 text-green-500 ${user.photo ? 'hidden' : ''}`} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
               </div>
               <h2 className="text-2xl font-extrabold text-green-600 mb-1">Your Profile</h2>
-              <span className="text-[#16A34A] text-base font-medium">Employee Details</span>
+              <span className="text-[var(--brand-strong)] text-base font-medium">Employee Details</span>
             </div>
             <div className="space-y-3">
               <div><span className="text-xs text-green-400 font-bold uppercase">Name</span><br/><span className="text-lg text-gray-800 font-bold">{`${user?.firstName || ''} ${user?.lastName || ''}`|| '-'}</span></div>
@@ -230,7 +230,7 @@ function DashboardContent() {
             style={{ marginLeft: 0, paddingTop: headerHeight + 16 }}
           >
             <div className="max-w-6xl mx-auto">
-              <h1 className="text-4xl font-extrabold mt-8" style={{color: '#45CA8A'}}>Employee Dashboard</h1>
+              <h1 className="text-4xl font-extrabold mt-8" style={{color: 'var(--brand-active)'}}>Employee Dashboard</h1>
               <p className="mt-2 text-gray-500 text-lg">Welcome back! Here's what's new for you today.</p>
               
               {/* Employee Card */}
@@ -410,7 +410,7 @@ function DashboardContent() {
                 </div>
               </div>
               
-              <h1 className="text-3xl md:text-4xl font-extrabold text-[#16a34a] mt-10 mb-2">Your Work Summary</h1>
+              <h1 className="text-3xl md:text-4xl font-extrabold text-[var(--brand-strong)] mt-10 mb-2">Your Work Summary</h1>
               <p className="text-gray-500 text-xl">Recent tasks and announcements</p>
               
               {/* Recent Activity Section */}
@@ -579,7 +579,7 @@ function DashboardContent() {
               </div>
               
               {/* Quick Actions Section */}
-              <div className="w-full rounded-xl bg-gradient-to-r from-[#16a34a] to-[#28BD78] shadow-md p-8 mt-10">
+              <div className="w-full rounded-xl bg-gradient-to-r from-[var(--brand-strong)] to-[var(--brand)] shadow-md p-8 mt-10">
                 <h2 className="text-2xl font-bold text-white mb-4">Quick Actions</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                   <button 
@@ -614,13 +614,13 @@ function DashboardContent() {
               </div>
               
               {/* Learn How to Use Section */}
-              <div className="w-full rounded-xl bg-gradient-to-r from-[#28DB78] to-[#16a34a] shadow-md p-8 mt-10 flex flex-col items-center text-center">
+              <div className="w-full rounded-xl bg-gradient-to-r from-[var(--brand-bright)] to-[var(--brand-strong)] shadow-md p-8 mt-10 flex flex-col items-center text-center">
                 <h2 className="text-2xl font-bold text-white mb-2">Learn How to Use the Employee Panel</h2>
                 <p className="text-white/90 mb-5 max-w-2xl">
                   Explore the features and capabilities of your employee panel in a safe, interactive environment. Try out different options, see how things work!
                 </p>
                 <button
-                  className="px-6 py-2 rounded-full font-semibold text-[#28DB78] bg-white hover:bg-gray-100 shadow transition-colors text-lg"
+                  className="px-6 py-2 rounded-full font-semibold text-[var(--brand-bright)] bg-white hover:bg-gray-100 shadow transition-colors text-lg"
                   onClick={() => router.push(`/playground`)}
                 >
                   Learn More
@@ -628,19 +628,19 @@ function DashboardContent() {
               </div>
               {/* Terms & Privacy Section */}
               <div className="w-full rounded-xl bg-white border border-gray-100 shadow-md p-8 mt-8 flex flex-col items-center text-center">
-                <h2 className="text-2xl font-bold mb-2" style={{ color: '#16a34a' }}>Terms & Privacy</h2>
+                <h2 className="text-2xl font-bold mb-2" style={{ color: 'var(--brand-strong)' }}>Terms & Privacy</h2>
                 <p className="text-gray-700 mb-2 max-w-2xl">
                   We value your trust and are committed to protecting your data. Please take a moment to review our Terms of Service and Privacy Policy.
                 </p>
                 <div className="flex gap-4 flex-wrap justify-center mt-4">
                   <button
-                    className="px-6 py-2 rounded-full font-semibold text-white bg-gradient-to-r from-[#16a34a] to-[#28BD78] hover:from-[#28BD78] hover:to-[#16a34a] shadow transition-colors text-lg"
+                    className="px-6 py-2 rounded-full font-semibold text-white bg-gradient-to-r from-[var(--brand-strong)] to-[var(--brand)] hover:from-[var(--brand)] hover:to-[var(--brand-strong)] shadow transition-colors text-lg"
                     onClick={() => router.push(`/terms`)}
                   >
                     Read Terms
                   </button>
                   <button
-                    className="px-6 py-2 rounded-full font-semibold text-[#16a34a] bg-white border border-[#16a34a] hover:bg-[#28BD78] shadow transition-colors text-lg"
+                    className="px-6 py-2 rounded-full font-semibold text-[var(--brand-strong)] bg-white border border-[var(--brand-strong)] hover:bg-[var(--brand)] shadow transition-colors text-lg"
                     onClick={() => router.push(`/privacy`)}
                   >
                     Read Privacy Policy

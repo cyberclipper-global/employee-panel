@@ -642,7 +642,7 @@ function InternsContent() {
           >
             <div className="max-w-6xl mx-auto">
               {/* Page Title and Subtitle */}
-              <h1 className="text-3xl text-[#28BD78] font-bold">
+              <h1 className="text-3xl text-[var(--brand)] font-bold">
                 Intern Management
               </h1>
               <p className="text-gray-500 mb-6">

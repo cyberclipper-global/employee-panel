@@ -95,11 +95,11 @@ export function FollowupList({ followups, onUpdate, showLead, onOpenLead }) {
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-semibold text-gray-800">{formatDateTime(f.dueAt)}</span>
               {f.status === 'pending' && (f.overdue ? <Badge className="bg-red-50 text-red-700 ring-red-200">Overdue</Badge> : <Badge className="bg-purple-50 text-purple-700 ring-purple-200">Pending</Badge>)}
-              {f.status === 'completed' && <Badge className="bg-green-50 text-green-700 ring-green-200">Completed</Badge>}
+              {f.status === 'completed' && <Badge className="bg-success-50 text-success-700 ring-success-200">Completed</Badge>}
               {f.status === 'cancelled' && <Badge className="bg-gray-100 text-gray-600 ring-gray-200">Cancelled</Badge>}
             </div>
             {showLead && (
-              <button type="button" className="mt-0.5 text-sm font-medium text-[#10784b] hover:underline" onClick={() => onOpenLead?.(f.leadId)}>{f.leadName || 'Open lead'}</button>
+              <button type="button" className="mt-0.5 text-sm font-medium text-[var(--brand-ink)] hover:underline" onClick={() => onOpenLead?.(f.leadId)}>{f.leadName || 'Open lead'}</button>
             )}
             {f.note && <p className="mt-0.5 text-sm text-gray-600">{f.note}</p>}
             <div className="text-xs text-gray-400">
@@ -126,7 +126,7 @@ export function CallList({ calls, showEmployee, showLead, onOpenLead }) {
   return (
     <div className="overflow-x-auto rounded-xl border border-gray-100 bg-white shadow-sm">
       <table className="w-full min-w-[640px] text-left text-sm">
-        <thead className="bg-[#f7faf7] text-xs uppercase text-gray-500">
+        <thead className="bg-[var(--brand-f7faf7)] text-xs uppercase text-gray-500">
           <tr>
             <th className="px-3 py-2">Started</th>
             {showLead && <th className="px-3 py-2">Lead</th>}
@@ -142,7 +142,7 @@ export function CallList({ calls, showEmployee, showLead, onOpenLead }) {
               <td className="px-3 py-2 whitespace-nowrap text-gray-700">{formatDateTime(c.startedAt)}</td>
               {showLead && (
                 <td className="px-3 py-2">
-                  <button type="button" className="font-medium text-[#10784b] hover:underline" onClick={() => onOpenLead?.(c.leadId)}>{c.leadName || '—'}</button>
+                  <button type="button" className="font-medium text-[var(--brand-ink)] hover:underline" onClick={() => onOpenLead?.(c.leadId)}>{c.leadName || '—'}</button>
                 </td>
               )}
               {showEmployee && <td className="px-3 py-2 text-gray-700">{c.employeeName}</td>}
