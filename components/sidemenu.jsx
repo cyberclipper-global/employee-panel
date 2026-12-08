@@ -8,6 +8,7 @@ import Image from "next/image";
 import { useRouter } from "next/router";
 import { useSidebar } from "../context/SidebarContext";
 import { useUserInfo } from "../context/UserInfoContext";
+import { useAuth } from "../context/AuthContext";
 import { decryptToken, encryptToken } from "../utils/session";
 
 
@@ -405,6 +406,8 @@ export default function SideMenu({ mobileOverlay = false }) {
   const { isOpen, toggleSidebar } = useSidebar();
   const router = useRouter();
   const { user } = useUserInfo();          // ← NEW: current user info (has user.role)
+  const { user: sessionUser } = useAuth();
+  const firstName = String(user?.firstName || user?.name || sessionUser?.name || "").trim().split(/\s+/)[0] || "";
   // Load every menu page in the background so clicks open instantly.
   const menuRoutesKey = menuItems(user).map((i) => i.route).filter(Boolean).join("|");
   React.useEffect(() => {
@@ -462,7 +465,7 @@ export default function SideMenu({ mobileOverlay = false }) {
       >
         {/* Logo and toggle */}
         <div
-          className={`flex items-center justify-between px-6 py-6 border-b border-green-100 ${
+          className={`flex items-center justify-between px-6 pt-5 ${(mobileOverlay || isOpen) && firstName ? "pb-1" : "pb-5 border-b border-green-100"} ${
             mobileOverlay ? "" : isOpen ? "" : "px-2 justify-center"
           }`}
         >
@@ -549,6 +552,11 @@ export default function SideMenu({ mobileOverlay = false }) {
             </button>
           )}
         </div>
+        {(mobileOverlay || isOpen) && firstName && (
+          <div className="border-b border-green-100 px-6 pb-3 pl-[76px] text-xs text-gray-500 truncate" data-testid="sidebar-welcome">
+            Welcome, <span className="font-semibold text-gray-800">{firstName}</span>
+          </div>
+        )}
         {/* Menu items */}
         <nav
           ref={navRef}

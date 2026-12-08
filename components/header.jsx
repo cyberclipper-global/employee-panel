@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect, forwardRef } from "react";
-import { User, LogOut, ChevronDown } from "lucide-react";
+import { User, LogOut } from "lucide-react";
 import { useSidebar } from "../context/SidebarContext";
 import { useRouter } from "next/router";
 import { useAuth } from "../context/AuthContext";
@@ -100,122 +100,78 @@ const Header = forwardRef(function Header(
     setShowLogoutPopup(false);
   };
 
+  const first = String(displayUsername || "").trim().split(/\s+/)[0] || "";
+  const initial = (first[0] || "A").toUpperCase();
+  // Opens on hover (desktop) and on click (touch screens).
+  const closeTimer = useRef(null);
+  const openMenu = () => { clearTimeout(closeTimer.current); setIsDropdownOpen(true); };
+  const closeMenuSoon = () => { clearTimeout(closeTimer.current); closeTimer.current = setTimeout(() => setIsDropdownOpen(false), 150); };
+
   return (
     <header
       ref={ref}
-      className="bg-white border-b border-gray-200 px-4 py-2 fixed top-0 z-30 transition-all duration-300"
+      className="bg-white/95 backdrop-blur border-b border-gray-200 px-4 py-1.5 fixed top-0 z-30 transition-all duration-300"
       style={{ left: getHeaderLeft(), width: getHeaderWidth() }}
     >
-      <div className="flex items-center justify-between">
-        {/* Left side - Welcome message and mobile sidebar toggle */}
+      <div className="flex h-10 items-center justify-between">
         <div className="flex items-center">
-          {/* Hamburger for mobile only, JS-based */}
           {isMobile && (
             <button
               type="button"
-              className="mr-3 bg-[#16a34a] text-white rounded-full p-2 shadow-lg focus:outline-none"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
+              className="inline-flex items-center justify-center rounded-md p-1.5 text-gray-700 hover:bg-gray-100 focus:outline-none"
               onClick={onMobileSidebarToggle}
               aria-label="Open sidebar"
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="w-6 h-6"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5"
-                />
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.8} stroke="currentColor" className="w-6 h-6">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5M3.75 17.25h16.5" />
               </svg>
             </button>
           )}
-          <h1 className="text-sm sm:text-base font-medium text-gray-500">
-            Welcome,{" "}
-            <span className="text-gray-900 font-semibold">{displayUsername}</span>
-          </h1>
         </div>
 
-        {/* Right side - Company name and profile */}
-        <div className="flex items-center space-x-4">
-          {/* Company name */}
-          <div className="hidden md:block">
-            <h2 className="text-sm font-medium text-gray-600">
-              {displayCompany}
-            </h2>
-          </div>
-
-          {/* Profile dropdown */}
-          <div className="relative" ref={dropdownRef}>
-            <button
-              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-              className="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-green-500"
-            >
-              <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center overflow-hidden">
-                <User className="w-5 h-5 text-white" />
-              </div>
-              <ChevronDown
-                className={`w-4 h-4 text-gray-600 transition-transform duration-200 ${
-                  isDropdownOpen ? "rotate-180" : ""
-                }`}
-              />
-            </button>
-
-            {/* Dropdown menu */}
-            {isDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-50">
-                <button
-                  onClick={handleProfileClick}
-                  className="w-full flex items-center space-x-3 px-4 py-2 text-left text-green-500 hover:bg-gray-50 transition-colors duration-150"
-                >
-                  <User className="w-4 h-4" />
+        {/* Profile: icon only; name, company and options on hover */}
+        <div className="relative" ref={dropdownRef} onMouseEnter={openMenu} onMouseLeave={closeMenuSoon}>
+          <button
+            type="button"
+            onClick={() => setIsDropdownOpen((v) => !v)}
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#28BD78] text-sm font-semibold text-white ring-2 ring-white hover:ring-[#28BD78]/30 focus:outline-none focus:ring-[#28BD78]/40"
+            aria-label="Account menu"
+            aria-haspopup="menu"
+            aria-expanded={isDropdownOpen}
+            title={displayUsername}
+          >
+            {first ? initial : <User className="w-4 h-4" />}
+          </button>
+          {isDropdownOpen && (
+            <div className="absolute right-0 top-full z-50 pt-2" role="menu">
+              <div className="w-60 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg">
+                <div className="border-b border-gray-100 px-4 py-3">
+                  <div className="truncate text-sm font-semibold text-gray-900">{displayUsername}</div>
+                  <div className="truncate text-xs text-gray-500">{displayCompany}</div>
+                </div>
+                <button type="button" role="menuitem" onClick={handleProfileClick} className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
+                  <User className="w-4 h-4 text-gray-500" />
                   <span>Profile</span>
                 </button>
-                <button
-                  onClick={handleLogoutClick}
-                  className="w-full flex items-center space-x-3 px-4 py-2 text-left text-red-500 hover:bg-gray-50 transition-colors duration-150"
-                >
+                <button type="button" role="menuitem" onClick={handleLogoutClick} className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50">
                   <LogOut className="w-4 h-4" />
                   <span>Logout</span>
                 </button>
               </div>
-            )}
-            {/* Logout Confirmation Popup */}
-            {showLogoutPopup && (
-              <div className="fixed inset-0 flex items-center justify-center z-50">
-                <div className="bg-white rounded-lg shadow-lg p-6 w-80 border border-gray-200 flex flex-col items-center">
-                  <h3 className="text-lg font-semibold mb-4 text-gray-800">
-                    Confirm Logout
-                  </h3>
-                  <p className="mb-6 text-gray-600">
-                    Are you sure you want to logout?
-                  </p>
-                  <div className="flex space-x-12">
-                    <button
-                      onClick={handleConfirmLogout}
-                      className="px-4 py-2 rounded bg-red-600 text-white font-semibold hover:bg-red-700 transition-colors duration-150"
-                    >
-                      Confirm
-                    </button>
-                    <button
-                      onClick={handleCancelLogout}
-                      className="px-4 py-2 rounded bg-green-600 text-white font-semibold hover:bg-green-700 transition-colors duration-150"
-                    >
-                      Cancel
-                    </button>
-                  </div>
+            </div>
+          )}
+          {showLogoutPopup && (
+            <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/20">
+              <div className="bg-white rounded-lg shadow-lg p-6 w-80 border border-gray-200 flex flex-col items-center">
+                <h3 className="text-lg font-semibold mb-4 text-gray-800">Confirm Logout</h3>
+                <p className="mb-6 text-gray-600">Are you sure you want to logout?</p>
+                <div className="flex space-x-12">
+                  <button onClick={handleConfirmLogout} className="px-4 py-2 rounded bg-red-600 text-white font-semibold hover:bg-red-700 transition-colors duration-150">Confirm</button>
+                  <button onClick={handleCancelLogout} className="px-4 py-2 rounded bg-gray-100 text-gray-800 font-semibold hover:bg-gray-200 transition-colors duration-150">Cancel</button>
                 </div>
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
     </header>
