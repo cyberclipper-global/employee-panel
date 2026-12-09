@@ -3,6 +3,7 @@ import { requireEmployee } from '@/lib/crm/employeeAuth';
 import { badRequest, notFound } from '@/lib/crm/errors';
 import { refs, getCrmDb, FieldValue } from '@/lib/crm/firestore';
 import { addActivity, normalizeStatus, statusChangeActivity, serializeCall, getLeadOr404 } from '@/lib/crm/leads';
+import { dealIfInterested } from '@/lib/crm/autoDeal';
 import { scheduleFollowup } from '@/lib/crm/followups';
 import { getEmployeeCallOr404 } from '@/lib/crm/calls';
 import { CALL_OUTCOMES, outcomeLabel } from '@/lib/crm/constants';
@@ -36,6 +37,7 @@ export default crmHandler({
       }
       tx.update(leadRef, update);
     });
+    if (leadStatus === 'interested') await dealIfInterested(companyId, leadRef.id);
     if (b.followUpAt) {
       const lead = await getLeadOr404(companyId, leadRef.id);
       await scheduleFollowup(companyId, lead, { dueAt: b.followUpAt, note: b.followUpNote }, actor);

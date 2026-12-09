@@ -1,6 +1,7 @@
 import { crmHandler } from '@/lib/crm/http';
 import { requireEmployee } from '@/lib/crm/employeeAuth';
 import { forbidden, notFound } from '@/lib/crm/errors';
+import { dealIfInterested } from '@/lib/crm/autoDeal';
 import { refs, getCrmDb, FieldValue } from '@/lib/crm/firestore';
 import {
   getEmployeeLeadOr404, serializeLead, serializeActivity, serializeFollowup, serializeCall,
@@ -45,6 +46,7 @@ export default crmHandler({
       }
       tx.update(leadRef, update);
     });
+    if (status === 'interested') await dealIfInterested(companyId, leadRef.id);
     return res.status(200).json({ lead: serializeLead(await leadRef.get(), 'employee') });
   },
 
