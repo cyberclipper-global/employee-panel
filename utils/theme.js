@@ -10,6 +10,8 @@ export const THEMES = [
   { value: 'blue', label: 'Professional Blue', swatch: '#2563EB', note: 'A calm blue used by most CRM and lead platforms.' },
   { value: 'sky', label: 'Sky Blue', swatch: '#1297FD', note: 'Bright blue #1297FD with #40AAF8 and #8BCAF9, on soft greys.' },
   { value: 'lavender', label: 'Lavender', swatch: '#928DDD', note: 'Soft purple #928DDD with #B2AEF2 and #CAC8F9, on cool greys.' },
+  { value: 'teal', label: 'Teal', swatch: '#0D9488', note: 'Calm teal #0D9488 with #14B8A6 and #99F6E4. Trustworthy and fresh.' },
+  { value: 'graphite', label: 'Graphite', swatch: '#111827', note: 'Black and white, like Notion or Linear. Status colours stand out most.' },
   { value: 'dark', label: 'Dark', swatch: '#171b22', note: 'Dark screens with the green accent. Easier on the eyes at night.' },
 ];
 const VALUES = THEMES.map((t) => t.value);
@@ -30,7 +32,7 @@ export function applyTheme(theme) {
 }
 
 // Script for <Head> in _document: runs before the page paints.
-export const THEME_BOOT_SCRIPT = `try{var t=localStorage.getItem('${THEME_KEY}');if(['blue','sky','lavender','dark'].indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t)}catch(e){}`;
+export const THEME_BOOT_SCRIPT = `try{var t=localStorage.getItem('${THEME_KEY}');if(['blue','sky','lavender','teal','graphite','dark'].indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t)}catch(e){}`;
 
 let lastSync = 0;
 async function syncFromServer() {
