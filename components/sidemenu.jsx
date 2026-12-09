@@ -27,7 +27,7 @@ const menuItems = (user) => {
           height="7"
           rx="2"
           fill="none"
-          stroke={isActive ? "var(--brand-strong)" : "#222"}
+          stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
           strokeWidth="2"
         />
         <rect
@@ -37,7 +37,7 @@ const menuItems = (user) => {
           height="7"
           rx="2"
           fill="none"
-          stroke={isActive ? "var(--brand-strong)" : "#222"}
+          stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
           strokeWidth="2"
         />
         <rect
@@ -47,7 +47,7 @@ const menuItems = (user) => {
           height="7"
           rx="2"
           fill="none"
-          stroke={isActive ? "var(--brand-strong)" : "#222"}
+          stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
           strokeWidth="2"
         />
         <rect
@@ -57,7 +57,7 @@ const menuItems = (user) => {
           height="7"
           rx="2"
           fill="none"
-          stroke={isActive ? "var(--brand-strong)" : "#222"}
+          stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
           strokeWidth="2"
         />
       </svg>
@@ -75,7 +75,7 @@ const menuItems = (user) => {
   //         height="13"
   //         rx="2"
   //         fill="none"
-  //         stroke={isActive ? "var(--brand-strong)" : "#222"}
+  //         stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
   //         strokeWidth="2"
   //       />
   //       <rect
@@ -85,7 +85,7 @@ const menuItems = (user) => {
   //         height="4"
   //         rx="2"
   //         fill={isActive ? "var(--brand-strong)" : "#fff"}
-  //         stroke={isActive ? "var(--brand-strong)" : "#222"}
+  //         stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
   //         strokeWidth="2"
   //       />
   //     </svg>
@@ -98,10 +98,10 @@ const menuItems = (user) => {
 /*************  ✨ Windsurf Command 🌟  *************/
     icon: (isActive) => (
       <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
-        <rect x="3" y="7" width="18" height="10" rx="2" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" fill="none" />
-        <rect x="7" y="11" width="2" height="2" rx="1" fill={isActive ? "var(--brand-strong)" : "#222"} />
-        <rect x="11" y="11" width="2" height="2" rx="1" fill={isActive ? "var(--brand-strong)" : "#222"} />
-        <rect x="15" y="11" width="2" height="2" rx="1" fill={isActive ? "var(--brand-strong)" : "#222"} />
+        <rect x="3" y="7" width="18" height="10" rx="2" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" fill="none" />
+        <rect x="7" y="11" width="2" height="2" rx="1" fill={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} />
+        <rect x="11" y="11" width="2" height="2" rx="1" fill={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} />
+        <rect x="15" y="11" width="2" height="2" rx="1" fill={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} />
       </svg>
     ),
   },
@@ -110,11 +110,11 @@ const menuItems = (user) => {
     route: "/intern",
     icon: (isActive) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-  <rect x="2" y="3" width="20" height="18" rx="2" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" />
-  <circle cx="8" cy="9" r="2" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" />
-  <circle cx="16" cy="9" r="2" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" />
-  <path d="M6 17c0-2 4-3 4-3s4 1 4 3" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" strokeLinecap="round" />
-  <path d="M14 17c0-1.5 4-2.5 4-2.5s2 0.5 2 2.5" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" strokeLinecap="round" />
+  <rect x="2" y="3" width="20" height="18" rx="2" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" />
+  <circle cx="8" cy="9" r="2" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" />
+  <circle cx="16" cy="9" r="2" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" />
+  <path d="M6 17c0-2 4-3 4-3s4 1 4 3" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" strokeLinecap="round" />
+  <path d="M14 17c0-1.5 4-2.5 4-2.5s2 0.5 2 2.5" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" strokeLinecap="round" />
 </svg>
 
     ),
@@ -128,26 +128,26 @@ const menuItems = (user) => {
       <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
         <path
           d="M17 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"
-          stroke={isActive ? "var(--brand-strong)" : "#222"}
+          stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
           strokeWidth="2"
         />
         <circle
           cx="9"
           cy="7"
           r="4"
-          stroke={isActive ? "var(--brand-strong)" : "#222"}
+          stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
           strokeWidth="2"
         />
         <path
           d="M23 20v-2a4 4 0 0 0-3-3.87"
-          stroke={isActive ? "var(--brand-strong)" : "#222"}
+          stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
           strokeWidth="2"
         />
         <circle
           cx="17"
           cy="7"
           r="4"
-          stroke={isActive ? "var(--brand-strong)" : "#222"}
+          stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
           strokeWidth="2"
         />
       </svg>
@@ -167,7 +167,7 @@ const menuItems = (user) => {
   //       />
   //       <path
   //         d="M16 4h1a2 2 0 012 2v14M8 4H7a2 2 0 00-2 2v14m14-14H5"
-  //         stroke={isActive ? "#fff" : "#222"}
+  //         stroke={isActive ? "#fff" : "var(--icon-ink, #222)"}
   //         strokeWidth="2"
   //         strokeLinecap="round"
   //         strokeLinejoin="round"
@@ -188,12 +188,12 @@ const menuItems = (user) => {
     route: "/assign-tasks",
     icon: (isActive) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-  <rect x="4" y="3" width="16" height="18" rx="2" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2"/>
-  <path d="M9 3V5H15V3" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2"/>
-  <path d="M8 9h8" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" strokeLinecap="round"/>
-  <path d="M8 13h5" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" strokeLinecap="round"/>
-  <path d="M8 17h3" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" strokeLinecap="round"/>
-  <path d="M16 12l2 2l4 -4" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  <rect x="4" y="3" width="16" height="18" rx="2" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2"/>
+  <path d="M9 3V5H15V3" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2"/>
+  <path d="M8 9h8" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" strokeLinecap="round"/>
+  <path d="M8 13h5" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" strokeLinecap="round"/>
+  <path d="M8 17h3" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" strokeLinecap="round"/>
+  <path d="M16 12l2 2l4 -4" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
 </svg>
 
 
@@ -206,8 +206,8 @@ const menuItems = (user) => {
     route: "/my-leads",
     icon: (isActive) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M12 2a4 4 0 014 4v1a4 4 0 11-8 0V6a4 4 0 014-4z" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="1.5"/>
-        <path d="M6 20c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="1.5" strokeLinecap="round"/>
+        <path d="M12 2a4 4 0 014 4v1a4 4 0 11-8 0V6a4 4 0 014-4z" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="1.5"/>
+        <path d="M6 20c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="1.5" strokeLinecap="round"/>
       </svg>
     ),
   },
@@ -216,8 +216,8 @@ const menuItems = (user) => {
     route: "/dwr",
     icon: (isActive) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <path d="M4 6h16v12H4z" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" />
-        <path d="M8 9h8M8 13h8" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" strokeLinecap="round" />
+        <path d="M4 6h16v12H4z" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" />
+        <path d="M8 9h8M8 13h8" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -226,9 +226,9 @@ const menuItems = (user) => {
     route: "/my-tasks",
     icon: (isActive) => (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-        <rect x="3" y="3" width="18" height="18" rx="2" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" />
-        <path d="M8 8h8M8 12h8M8 16h5" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" strokeLinecap="round" />
-        <path d="M16 12l2 2l4 -4" stroke={isActive ? "var(--brand-strong)" : "#222"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="3" y="3" width="18" height="18" rx="2" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" />
+        <path d="M8 8h8M8 12h8M8 16h5" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" strokeLinecap="round" />
+        <path d="M16 12l2 2l4 -4" stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
@@ -251,7 +251,7 @@ const menuItems = (user) => {
   //       />
   //       <path
   //         d="M10,0 C13.3137085,0 16,2.6862915 16,6 C16,8.20431134 14.8113051,10.1309881 13.0399615,11.173984 C16.7275333,12.2833441 19.4976819,15.3924771 19.9947005,19.2523727 C20.0418583,19.6186047 19.7690435,19.9519836 19.3853517,19.9969955 C19.0016598,20.0420074 18.6523872,19.7816071 18.6052294,19.4153751 C18.0656064,15.2246108 14.4363723,12.0699838 10.034634,12.0699838 C5.6099956,12.0699838 1.93381693,15.231487 1.39476476,19.4154211 C1.34758036,19.7816499 0.998288773,20.0420271 0.614600177,19.9969899 C0.230911582,19.9519526 -0.0418789616,19.6185555 0.00530544566,19.2523267 C0.500630192,15.4077896 3.28612316,12.3043229 6.97954305,11.1838052 C5.19718955,10.1447285 4,8.21217353 4,6 C4,2.6862915 6.6862915,0 10,0 Z"
-  //         stroke={isActive ? "var(--brand-strong)" : "#222"}
+  //         stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
   //         strokeWidth="1.5"
   //       />
   //     </svg>
@@ -271,13 +271,13 @@ const menuItems = (user) => {
         <g>
           <path
             d="M492.168,309.579l-17.626-10.177c2.96-14.723,4.458-29.466,4.458-43.902c0-14.646-1.474-29.403-4.384-43.946l17.552-10.134c5.436-3.138,9.325-8.206,10.949-14.269s0.791-12.396-2.348-17.832l-48-83.139c-3.139-5.436-8.206-9.325-14.269-10.949c-6.064-1.624-12.396-0.791-17.833,2.348l-17.566,10.142C380.912,68.2,354.798,53.092,327,43.692V23.5C327,10.542,316.458,0,303.5,0h-96C194.542,0,184,10.542,184,23.5v20.193c-27.65,9.362-53.728,24.49-75.999,44.088L90.332,77.579c-5.437-3.139-11.77-3.973-17.833-2.348c-6.063,1.625-11.13,5.513-14.269,10.949l-48,83.139c-3.139,5.436-3.972,11.769-2.348,17.832s5.513,11.131,10.949,14.269l17.626,10.177C33.499,226.32,32,241.063,32,255.5c0,14.644,1.474,29.401,4.384,43.945l-17.552,10.134c-11.222,6.479-15.08,20.879-8.602,32.102l48,83.139c6.479,11.221,20.879,15.08,32.102,8.601l17.565-10.142c22.19,19.521,48.303,34.629,76.103,44.03V487.5c0,12.958,10.542,23.5,23.5,23.5h96c12.958,0,23.5-10.542,23.5-23.5v-20.193c27.651-9.362,53.729-24.49,76-44.087l17.668,10.201c11.221,6.479,25.623,2.62,32.102-8.601l48-83.139C507.248,330.458,503.39,316.058,492.168,309.579z"
-            stroke={isActive ? "var(--brand-strong)" : "#222"}
+            stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
             strokeWidth="16"
             fill="none"
           />
           <path
             d="M255.5,104C171.962,104,104,171.963,104,255.5S171.962,407,255.5,407S407,339.037,407,255.5S339.038,104,255.5,104z M255.5,392C180.234,392,119,330.766,119,255.5S180.234,119,255.5,119S392,180.234,392,255.5S330.766,392,255.5,392z"
-            stroke={isActive ? "var(--brand-strong)" : "#222"}
+            stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
             strokeWidth="16"
             fill="none"
           />
@@ -324,7 +324,7 @@ const menuItems = (user) => {
           width="18"
           height="10"
           rx="2"
-          stroke={isActive ? "var(--brand-strong)" : "#222"}
+          stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
           strokeWidth="2"
         />
         <path d="M7 11V7a5 5 0 0110 0v4" stroke="var(--brand-strong)" strokeWidth="2" />
@@ -339,7 +339,7 @@ const menuItems = (user) => {
       <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
         <path
           d="M3 17V7a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"
-          stroke={isActive ? "var(--brand-strong)" : "#222"}
+          stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
           strokeWidth="2"
         />
         <path d="M7 7v10" stroke="var(--brand-strong)" strokeWidth="2" />
@@ -359,7 +359,7 @@ const menuItems = (user) => {
           width="16"
           height="16"
           rx="2"
-          stroke={isActive ? "var(--brand-strong)" : "#222"}
+          stroke={isActive ? "var(--brand-strong)" : "var(--icon-ink, #222)"}
           strokeWidth="2"
         />
         <path
@@ -526,7 +526,7 @@ export default function SideMenu({ mobileOverlay = false }) {
                 >
                   <path
                     d="M15 19l-7-7 7-7"
-                    stroke="#222"
+                    stroke="var(--icon-ink, #222)"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -542,7 +542,7 @@ export default function SideMenu({ mobileOverlay = false }) {
                 >
                   <path
                     d="M9 5l7 7-7 7"
-                    stroke="#222"
+                    stroke="var(--icon-ink, #222)"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"

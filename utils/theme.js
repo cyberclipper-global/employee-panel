@@ -8,24 +8,29 @@ export const THEME_KEY = 'cc.theme';
 export const THEMES = [
   { value: 'green', label: 'CyberClipper Green', swatch: '#28BD78', note: 'The original look. Default.' },
   { value: 'blue', label: 'Professional Blue', swatch: '#2563EB', note: 'A calm blue used by most CRM and lead platforms.' },
+  { value: 'sky', label: 'Sky Blue', swatch: '#1297FD', note: 'Bright blue #1297FD with #40AAF8 and #8BCAF9, on soft greys.' },
+  { value: 'lavender', label: 'Lavender', swatch: '#928DDD', note: 'Soft purple #928DDD with #B2AEF2 and #CAC8F9, on cool greys.' },
+  { value: 'dark', label: 'Dark', swatch: '#171b22', note: 'Dark screens with the green accent. Easier on the eyes at night.' },
 ];
+const VALUES = THEMES.map((t) => t.value);
 
 export function currentTheme() {
   if (typeof document === 'undefined') return 'green';
-  return document.documentElement.getAttribute('data-theme') === 'blue' ? 'blue' : 'green';
+  const t = document.documentElement.getAttribute('data-theme');
+  return VALUES.includes(t) ? t : 'green';
 }
 
 export function applyTheme(theme) {
   if (typeof document === 'undefined') return;
-  const t = theme === 'blue' ? 'blue' : 'green';
-  if (t === 'blue') document.documentElement.setAttribute('data-theme', 'blue');
+  const t = VALUES.includes(theme) ? theme : 'green';
+  if (t !== 'green') document.documentElement.setAttribute('data-theme', t);
   else document.documentElement.removeAttribute('data-theme');
   try { localStorage.setItem(THEME_KEY, t); } catch { /* private mode */ }
   window.dispatchEvent(new CustomEvent('cc:theme', { detail: t }));
 }
 
 // Script for <Head> in _document: runs before the page paints.
-export const THEME_BOOT_SCRIPT = `try{if(localStorage.getItem('${THEME_KEY}')==='blue')document.documentElement.setAttribute('data-theme','blue')}catch(e){}`;
+export const THEME_BOOT_SCRIPT = `try{var t=localStorage.getItem('${THEME_KEY}');if(['blue','sky','lavender','dark'].indexOf(t)>-1)document.documentElement.setAttribute('data-theme',t)}catch(e){}`;
 
 let lastSync = 0;
 async function syncFromServer() {
