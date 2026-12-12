@@ -11,6 +11,7 @@ import Head from "next/head";
 import { Pen, Trash2, Plus, CheckCircle, Clock, AlertCircle, Eye, Edit } from "lucide-react";
 import useFetchAssignedTasks from "../hooks/useFetchAssignedTasks";
 
+import { PageHeader, KpiStrip, Toolbar, SearchInput, Segmented, primaryBtn } from "../components/ui/saas";
 import { decryptToken } from "../utils/session";
 
 
@@ -107,7 +108,7 @@ export default function AssignTasksPage() {
     if (typeof window !== "undefined" && window.innerWidth < 640) {
       return 0;
     }
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   // Redirect if no token/credentials
@@ -288,6 +289,11 @@ export default function AssignTasksPage() {
     );
   }
 
+  const overdueCount = filteredTasks.filter((task) => {
+    if (task.status === 'completed' || !task.dueDate) return false;
+    return new Date(task.dueDate) < new Date();
+  }).length;
+
   return (
     <>
              <Head>
@@ -345,11 +351,11 @@ export default function AssignTasksPage() {
         />
        
 
-      <div className="bg-[#fbf9f4] min-h-screen flex relative">
+      <div className="bg-[#f7f8fa] min-h-screen flex relative">
         {/* Sidebar for desktop */}
         <div
           className="hidden sm:block fixed top-0 left-0 h-full z-40"
-          style={{ width: 270 }}
+          style={{ width: 232 }}
         >
           <SideMenu
             username={
@@ -391,141 +397,56 @@ export default function AssignTasksPage() {
             companyName={user ? (user.company || user.department) : "Department"}
           />
           <main
-            className="transition-all duration-300 px-2 sm:px-8 py-12 md:py-6"
-            style={{ marginLeft: 0, paddingTop: headerHeight + 16 }}
+            className="transition-all duration-300 px-4 sm:px-8 pb-10"
+            style={{ marginLeft: 0, paddingTop: headerHeight + 20 }}
           >
             <div className="max-w-6xl mx-auto">
-              {/* Page Title and Subtitle */}
-              <h1 className="text-3xl text-[var(--brand-strong)] font-bold">
-                Task Assignment
-              </h1>
-              <p className="text-gray-500 mb-6">
-                Assign and manage tasks for employees and interns
-              </p>
-
-              {/* Summary Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8">
-                <div className="bg-white rounded-xl shadow flex items-center gap-4 px-6 py-5">
-                  <div className="bg-green-200 p-3 rounded-full">
-                    <svg
-                      className="w-7 h-7 text-green-500"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <div className="text-gray-500 text-sm">Total Tasks</div>
-                    <div className="text-2xl text-gray-600 font-bold">{sourceTasks.length}</div>
-                  </div>
-                </div>
-                <div className="bg-white rounded-xl shadow flex items-center gap-4 px-6 py-5">
-                  <div className="bg-yellow-100 p-3 rounded-full">
-                    <Clock className="w-7 h-7 text-yellow-500" />
-                  </div>
-                  <div>
-                    <div className="text-gray-500 text-sm">Pending</div>
-                    <div className="text-2xl text-gray-600 font-bold">
-                      {assignedPendingTasks.length}
-                    </div>
-                  </div>
-                </div>
-                <div className="bg-white rounded-xl shadow flex items-center gap-4 px-6 py-5">
-                  <div className="bg-green-100 p-3 rounded-full">
-                    <CheckCircle className="w-7 h-7 text-green-500" />
-                  </div>
-                  <div>
-                    <div className="text-gray-500 text-sm">Completed</div>
-                    <div className="text-2xl text-gray-600 font-bold">
-                      {assignedCompletedTasks.length}
-                    </div>
-                  </div>
-                </div>
-                <div className="bg-white rounded-xl shadow flex items-center gap-4 px-6 py-5">
-                  <div className="bg-red-100 p-3 rounded-full">
-                    <AlertCircle className="w-7 h-7 text-red-500" />
-                  </div>
-                  <div>
-                    <div className="text-gray-500 text-sm">Overdue</div>
-                    <div className="text-2xl text-gray-600 font-bold">
-                      {filteredTasks.filter(task => {
-                        if (task.status === 'completed' || !task.dueDate) return false;
-                        return new Date(task.dueDate) < new Date();
-                      }).length}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Search and Action Buttons */}
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-                {/* Search Bar */}
-                <div className="flex-1 max-w-2xl">
-                  <div className="relative">
-                                         <input
-                       type="text"
-                       placeholder="Search by name or email"
-                       className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent placeholder-gray-500 placeholder-opacity-100 text-gray-900"
-                       value={searchQuery}
-                       onChange={(e) => setSearchQuery(e.target.value)}
-                     />
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                      <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Task View Toggle Buttons and Assign Task Button */}
-                <div className="flex items-center gap-2">
+              <PageHeader
+                title="Task Assignment"
+                subtitle="Assign and manage tasks for employees and interns"
+                actions={(
                   <button
-                    className={`px-4 py-2 rounded-lg font-semibold transition-all duration-200 ${
-                      taskView === 'assigned'
-                        ? 'bg-green-600 text-white shadow-md'
-                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                    }`}
-                    onClick={() => setTaskView('assigned')}
-                  >
-                    Assigned Tasks
-                  </button>
-                  <button
-                    className={`px-4 py-2 rounded-lg font-semibold transition-all duration-200 ${
-                      taskView === 'submitted'
-                        ? 'bg-green-600 text-white shadow-md'
-                        : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                    }`}
-                    onClick={() => setTaskView('submitted')}
-                  >
-                    Submitted Tasks
-                  </button>
-                  
-                  {/* Assign Task Button */}
-                  <button
-                    className="bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-2 rounded-lg shadow flex items-center gap-2"
+                    className={primaryBtn}
                     onClick={() => {
                       setSelectedTask(null);
                       setShowAddTaskModal(true);
                     }}
                   >
-                    <Plus className="w-5 h-5" />
-                    Assign Task
+                    <Plus className="h-4 w-4" />
+                    Assign task
                   </button>
-                  
-                </div>
-              </div>
+                )}
+              />
+
+              <KpiStrip
+                items={[
+                  { label: "Total tasks", value: sourceTasks.length },
+                  { label: "Pending", value: assignedPendingTasks.length },
+                  { label: "Completed", value: assignedCompletedTasks.length, tone: "success" },
+                  { label: "Overdue", value: overdueCount, tone: overdueCount ? "danger" : undefined },
+                ]}
+              />
+
+              <Toolbar>
+                <SearchInput
+                  placeholder="Search by name or email"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+                <Segmented
+                  value={taskView}
+                  onChange={setTaskView}
+                  options={[
+                    { value: "assigned", label: "Assigned" },
+                    { value: "submitted", label: "Submitted" },
+                  ]}
+                />
+              </Toolbar>
 
               {/* Assigned Tasks Table */}
-              <div className="bg-white rounded-xl shadow overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-                  <h3 className="text-lg font-semibold text-gray-800">
+              <div className="bg-white rounded-xl overflow-hidden border border-gray-200/80">
+                <div className="px-4 py-3 border-b border-gray-100 flex justify-between items-center">
+                  <h3 className="text-[13px] font-semibold text-gray-900">
                     {taskView === 'assigned' ? 'Assigned Tasks (Pending)' : 'Submitted Tasks (Completed)'}
                   </h3>
                   {tasksLoading && (

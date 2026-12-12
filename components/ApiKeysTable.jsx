@@ -25,7 +25,7 @@ export default function ApiKeysTable({
     <>
       {/* API Keys Table (Desktop/Tablet) */}
       {!fetchingKeys && apiKeys.length === 0 ? (
-        <div className="hidden sm:block bg-white rounded-2xl shadow border border-gray-100 p-8">
+        <div className="hidden sm:block bg-white rounded-xl p-8 border border-gray-200/80">
           <div className="text-center">
             <Key className="w-12 h-12 text-gray-400 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-gray-600 mb-2">
@@ -43,7 +43,7 @@ export default function ApiKeysTable({
           </div>
         </div>
       ) : (
-        <div className="hidden sm:block bg-white rounded-2xl shadow border border-gray-100 overflow-hidden">
+        <div className="hidden sm:block bg-white rounded-xl overflow-hidden border border-gray-200/80">
           <div className="overflow-x-auto">
             <table className="min-w-full text-left">
               <thead>
@@ -143,7 +143,7 @@ export default function ApiKeysTable({
                             e.stopPropagation();
                             handleDecrypt(key.id);
                           }}
-                          className="bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg px-2 py-1 sm:px-3 text-xs sm:text-sm transition-colors duration-200"
+                          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
                         >
                           Decrypt
                         </button>
@@ -169,7 +169,7 @@ export default function ApiKeysTable({
       {/* Card-based API Keys List (Mobile) */}
       {!fetchingKeys && apiKeys.length === 0 ? (
         <div className="sm:hidden mt-8">
-          <div className="bg-white rounded-xl shadow border border-gray-100 p-6 text-center">
+          <div className="bg-white rounded-xl p-6 text-center border border-gray-200/80">
             <Key className="w-8 h-8 text-gray-400 mx-auto mb-3" />
             <h3 className="text-base font-semibold text-gray-600 mb-2">
               No API Keys Found
@@ -188,14 +188,14 @@ export default function ApiKeysTable({
       ) : (
         <div className="sm:hidden mt-8">
           {apiKeys.length === 0 ? (
-            <div className="text-center text-gray-500 text-lg">
+            <div className="text-center text-gray-500 text-sm">
               No API keys found.
             </div>
           ) : (
             apiKeys.map((key) => (
               <div
                 key={key.id}
-                className="bg-white rounded-xl shadow border border-gray-100 p-4 mb-4 flex flex-col cursor-pointer hover:bg-gray-50 transition-colors"
+                className="bg-white rounded-xl p-4 mb-4 flex flex-col cursor-pointer hover:bg-gray-50 transition-colors border border-gray-200/80"
                 onClick={() => {
                   if (
                     showDecryptModalState ||
@@ -252,7 +252,7 @@ export default function ApiKeysTable({
                         e.stopPropagation();
                         handleDecrypt(key.id);
                       }}
-                      className="bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg px-3 py-1 text-xs transition-colors duration-200"
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
                     >
                       Decrypt
                     </button>

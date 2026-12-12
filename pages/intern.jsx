@@ -13,6 +13,7 @@ import Head from "next/head";
 import useStoreInterns from "../hooks/useStoreInterns";
 import { Pen, Trash2 } from "lucide-react";
 import GenerateQRCode from "../components/genereateQrCode";
+import { PageHeader, KpiStrip, Toolbar, SearchInput, selectCls, primaryBtn, tableWrap, tableCls, theadCls, thCls, tbodyCls, tdCls, rowCls, Chip, statusTone, IconBtn, Avatar, EmptyRow } from "../components/ui/saas";
 import { decryptToken } from "../utils/session";
 function InternsContent() {
   const router = useRouter();
@@ -144,12 +145,12 @@ function InternsContent() {
   // Responsive marginLeft for content (matches header)
   const getContentMarginLeft = () => {
     if (!isHydrated) {
-      return 270; // Default to expanded sidebar during SSR
+      return 232; // Default to expanded sidebar during SSR
     }
     if (isMobile) {
       return 0;
     }
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   // Dynamically set main content top padding to header height
@@ -282,7 +283,7 @@ function InternsContent() {
       {/* Intern Detail Modal (View/Edit) */}
       {showInternModal && selectedIntern && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/10 backdrop-blur">
-          <div className="relative w-full max-w-2xl md:max-w-4xl mx-auto bg-gradient-to-br from-green-50 via-white to-blue-50 rounded-2xl shadow-2xl p-10 overflow-y-auto max-h-[90vh] border border-green-200 ring-1 ring-green-100 text-[1.15rem] md:text-xl">
+          <div className="relative w-full max-w-2xl md:max-w-4xl mx-auto bg-gradient-to-br from-green-50 via-white to-blue-50 rounded-xl shadow-2xl p-10 overflow-y-auto max-h-[90vh] border border-green-200 ring-1 ring-green-100 text-[1.15rem] md:text-xl">
             {/* Colored top border accent */}
             <div className="absolute top-0 left-0 w-full h-2 rounded-t-2xl bg-gradient-to-r from-green-500 via-green-400 to-green-400" />
             {/* Allow Intern To Edit Toggle */}
@@ -327,15 +328,15 @@ function InternsContent() {
               </div>
             </div>
             {/* Intern Details Section */}
-            <div className="mb-10 bg-white/90 rounded-2xl p-7 border border-green-100 shadow flex flex-col gap-6">
+            <div className="mb-10 bg-white/90 rounded-xl p-7 border border-green-100 shadow flex flex-col gap-6">
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2">
                   <svg className="w-7 h-7 text-green-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 11c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm0 2c-2.67 0-8 1.337-8 4v2h16v-2c0-2.663-5.33-4-8-4z" /></svg>
-                  <h2 className="text-2xl md:text-3xl font-bold text-green-400 tracking-tight">Intern Details</h2>
+                  <h2 className="text-base font-semibold text-gray-900 tracking-tight">Intern Details</h2>
                 </div>
                 <button
                   onClick={() => handleGenerateQR(selectedIntern)}
-                  className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition-colors duration-200 flex items-center gap-2"
+                  className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V6a1 1 0 00-1-1H5a1 1 0 00-1 1v1a1 1 0 001 1zm12 0h2a1 1 0 001-1V6a1 1 0 00-1-1h-2a1 1 0 00-1 1v1a1 1 0 001 1zM5 20h2a1 1 0 001-1v-1a1 1 0 00-1-1H5a1 1 0 00-1 1v1a1 1 0 001 1z" />
@@ -344,7 +345,7 @@ function InternsContent() {
                 </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
-                <div><span className="text-xs text-green-400 font-bold uppercase">Intern ID</span><br/>
+                <div><span className="text-xs text-gray-500">Intern ID</span><br/>
                   <span className="text-xl md:text-2xl text-gray-800 flex items-center gap-2 font-bold">
                     {selectedIntern.internId || selectedIntern.id || '-'}
                     {(selectedIntern.internId || selectedIntern.id) && (
@@ -372,21 +373,21 @@ function InternsContent() {
                     )}
                   </span>
                 </div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Name</span><br/><span className="text-xl md:text-2xl text-gray-800 font-semibold">{selectedIntern.firstName} {selectedIntern.lastName}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Email</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.email}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Phone</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.phone}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">DOB</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.dob}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Gender</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.gender}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Department</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.department}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Role</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.role}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Status</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.status || 'Active'}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Date Joined</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.dateJoined}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Address</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.address}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">City</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.city}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">State</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.state}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Country</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.country}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">ZIP Code</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.zip}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Company</span><br/><span className="text-lg md:text-xl text-gray-800">{selectedIntern.company}</span></div>
+                <div><span className="text-xs text-gray-500">Name</span><br/><span className="text-xl md:text-2xl text-gray-800 font-semibold">{selectedIntern.firstName} {selectedIntern.lastName}</span></div>
+                <div><span className="text-xs text-gray-500">Email</span><br/><span className="text-sm text-gray-900">{selectedIntern.email}</span></div>
+                <div><span className="text-xs text-gray-500">Phone</span><br/><span className="text-sm text-gray-900">{selectedIntern.phone}</span></div>
+                <div><span className="text-xs text-gray-500">DOB</span><br/><span className="text-sm text-gray-900">{selectedIntern.dob}</span></div>
+                <div><span className="text-xs text-gray-500">Gender</span><br/><span className="text-sm text-gray-900">{selectedIntern.gender}</span></div>
+                <div><span className="text-xs text-gray-500">Department</span><br/><span className="text-sm text-gray-900">{selectedIntern.department}</span></div>
+                <div><span className="text-xs text-gray-500">Role</span><br/><span className="text-sm text-gray-900">{selectedIntern.role}</span></div>
+                <div><span className="text-xs text-gray-500">Status</span><br/><span className="text-sm text-gray-900">{selectedIntern.status || 'Active'}</span></div>
+                <div><span className="text-xs text-gray-500">Date Joined</span><br/><span className="text-sm text-gray-900">{selectedIntern.dateJoined}</span></div>
+                <div><span className="text-xs text-gray-500">Address</span><br/><span className="text-sm text-gray-900">{selectedIntern.address}</span></div>
+                <div><span className="text-xs text-gray-500">City</span><br/><span className="text-sm text-gray-900">{selectedIntern.city}</span></div>
+                <div><span className="text-xs text-gray-500">State</span><br/><span className="text-sm text-gray-900">{selectedIntern.state}</span></div>
+                <div><span className="text-xs text-gray-500">Country</span><br/><span className="text-sm text-gray-900">{selectedIntern.country}</span></div>
+                <div><span className="text-xs text-gray-500">ZIP Code</span><br/><span className="text-sm text-gray-900">{selectedIntern.zip}</span></div>
+                <div><span className="text-xs text-gray-500">Company</span><br/><span className="text-sm text-gray-900">{selectedIntern.company}</span></div>
               </div>
             </div>
             <div className="my-8 border-t border-green-100" />
@@ -399,7 +400,7 @@ function InternsContent() {
               {(selectedIntern.customQA || []).length === 0 && <div className="text-base text-gray-400">No custom questions.</div>}
               <div className="space-y-4">
                 {(selectedIntern.customQA || []).map((qa, idx) => (
-                  <div key={idx} className="bg-white border border-blue-100 rounded-xl px-6 py-4 flex flex-col md:flex-row md:items-center gap-3 shadow">
+                  <div key={idx} className="bg-white border-blue-100 rounded-xl px-6 py-4 flex flex-col md:flex-row md:items-center gap-3 border border-gray-200/80">
                     <div className="flex-1">
                       <span className="font-bold text-black text-lg md:text-xl">Q:</span> <span className="font-semibold text-black text-lg md:text-xl">{qa.question}</span>
                     </div>
@@ -415,7 +416,7 @@ function InternsContent() {
             <div className="mb-8">
               <div className="flex items-center gap-2 mb-3">
                 <svg className="w-6 h-6 text-green-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 17v-2a2 2 0 012-2h2a2 2 0 012 2v2m-6 4h6a2 2 0 002-2V7a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                <h3 className="text-xl md:text-2xl font-bold text-green-400 tracking-tight">Documents</h3>
+                <h3 className="text-base font-semibold text-gray-900 tracking-tight">Documents</h3>
               </div>
               {(selectedIntern.documents || []).length === 0 && <div className="text-base text-gray-400">No documents uploaded.</div>}
               <ul className="list-disc pl-6">
@@ -428,7 +429,7 @@ function InternsContent() {
             </div>
             {/* Status Pills, Edit Form, etc. remain unchanged */}
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-2xl font-bold text-green-700">Intern Details</h2>
+              <h2 className="text-base font-semibold text-gray-900">Intern Details</h2>
               <div className="flex items-center gap-2">
                 <span className="text-sm font-semibold text-gray-500">Edit</span>
                 <button onClick={() => setEditMode((v) => !v)} className={`w-10 h-6 rounded-full ${editMode ? 'bg-green-500' : 'bg-gray-300'} flex items-center transition-colors duration-300`}>
@@ -602,11 +603,11 @@ function InternsContent() {
           </div>
         </div>
       )}
-      <div className="bg-[#fbf9f4] min-h-screen flex relative">
+      <div className="bg-[#f7f8fa] min-h-screen flex relative">
         {/* Sidebar for desktop */}
         <div
           className="hidden sm:block fixed top-0 left-0 h-full z-40"
-          style={{ width: 270 }}
+          style={{ width: 232 }}
         >
           <SideMenu />
         </div>
@@ -637,229 +638,115 @@ function InternsContent() {
             companyName={user?.company || "company name"}
           />
           <main
-            className="transition-all duration-300 px-2 sm:px-8 py-12 md:py-6"
-            style={{ marginLeft: 0, paddingTop: headerHeight + 16 }}
+            className="transition-all duration-300 px-4 sm:px-8 pb-10"
+            style={{ marginLeft: 0, paddingTop: headerHeight + 20 }}
           >
             <div className="max-w-6xl mx-auto">
-              {/* Page Title and Subtitle */}
-              <h1 className="text-3xl text-[var(--brand)] font-bold">
-                Intern Management
-              </h1>
-              <p className="text-gray-500 mb-6">
-                Track and manage your company interns
-              </p>
+              <PageHeader
+                title="Interns"
+                subtitle="Track and manage your company interns"
+                actions={(
+                  <button className={primaryBtn} onClick={() => router.push('/register-intern')}>
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
+                    Register intern
+                  </button>
+                )}
+              />
 
-              {/* Summary Cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-                <div className="bg-white rounded-xl shadow flex items-center gap-4 px-6 py-5">
-                  <div className="bg-blue-100 p-3 rounded-full">
-                    <svg
-                      className="w-7 h-7 text-blue-500"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <div className="text-gray-500 text-sm">Total Interns</div>
-                    <div className="text-2xl text-gray-600 font-bold">
-                      {totalInterns}
-                    </div>
-                  </div>
-                </div>
-                <div className="bg-white rounded-xl shadow flex items-center gap-4 px-6 py-5">
-                  <div className="bg-green-100 p-3 rounded-full">
-                    <svg
-                      className="w-7 h-7 text-green-500"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M5 13l4 4L19 7"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <div className="text-gray-500 text-sm">Active</div>
-                    <div className="text-2xl text-gray-600 font-bold">
-                      {activeInterns}
-                    </div>
-                  </div>
-                </div>
-                <div className="bg-white rounded-xl shadow flex items-center gap-4 px-6 py-5">
-                  <div className="bg-yellow-100 p-3 rounded-full">
-                    <svg
-                      className="w-7 h-7 text-yellow-500"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      viewBox="0 0 24 24"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M12 8v4l3 3"
-                      />
-                    </svg>
-                  </div>
-                  <div>
-                    <div className="text-gray-500 text-sm">Inactive</div>
-                    <div className="text-2xl text-gray-600 font-bold">
-                      {inactiveInterns}
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <KpiStrip
+                items={[
+                  { label: "Total interns", value: totalInterns },
+                  { label: "Active", value: activeInterns, tone: "success" },
+                  { label: "Inactive", value: inactiveInterns, tone: inactiveInterns ? "warn" : undefined },
+                ]}
+              />
 
-              {/* Search, Filter, and Generate Button */}
-              <div className="flex flex-col sm:flex-row items-center gap-3 mb-6">
-                <input
-                  type="text"
-                  placeholder="Search interns by name, email, or ID..."
-                  className="flex-1 border text-gray-600 border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200 placeholder-gray-500"
+              <Toolbar>
+                <SearchInput
+                  placeholder="Search by name, email or ID"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                 />
-                <select
-                  className="border border-gray-300 text-gray-500 rounded-lg px-3 py-2 focus:outline-none"
-                  value={statusFilter}
-                  onChange={e => setStatusFilter(e.target.value)}
-                >
-                  <option value="">All Status</option>
+                <select className={selectCls} value={statusFilter} onChange={e => setStatusFilter(e.target.value)}>
+                  <option value="">All statuses</option>
                   <option value="Active">Active</option>
                   <option value="Inactive">Inactive</option>
                   <option value="Pending">Pending</option>
                   <option value="Terminated">Terminated</option>
                   <option value="Employment Cancelled">Employment Cancelled</option>
                 </select>
-                <button
-                  className="bg-green-600 hover:bg-green-700 text-white font-semibold px-5 py-2 rounded-lg shadow flex items-center gap-2"
-                  onClick={() => router.push('/register-intern')}
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M12 4v16m8-8H4"
-                    />
-                  </svg>
-                  Register Intern
-                </button>
-              </div>
+              </Toolbar>
 
-              {/* Intern Table */}
-              <div className="bg-white rounded-xl shadow">
-                {/* Desktop Table */}
-                <table className="min-w-full divide-y divide-gray-200 hidden sm:table">
-                  <thead className="bg-gray-50">
-                    <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">S. No.</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Profile</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Intern ID</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date Joined</th>
-                      <th className="px-6 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="bg-white divide-y divide-gray-200">
-                    {filteredInterns.length === 0 ? (
+              <div className={tableWrap}>
+                <div className="hidden overflow-x-auto sm:block">
+                  <table className={tableCls}>
+                    <thead className={theadCls}>
                       <tr>
-                        <td colSpan={9} className="text-center py-6 text-gray-400">No interns found.</td>
+                        <th className={`${thCls} w-12`}>#</th>
+                        <th className={thCls}>Intern</th>
+                        <th className={thCls}>Intern ID</th>
+                        <th className={thCls}>Role</th>
+                        <th className={thCls}>Status</th>
+                        <th className={thCls}>Joined</th>
+                        <th className={`${thCls} text-right`}>Actions</th>
                       </tr>
-                    ) : (
-                      filteredInterns.map((intern, idx) => (
-                        <tr key={intern.id} className="hover:bg-gray-50 cursor-pointer" onClick={() => handleViewIntern(intern)}>
-                          <td className="px-6 py-4 whitespace-nowrap text-gray-500">{intern.sNo}</td>
-                          <td className="px-6 py-4 whitespace-nowrap">
-                            {intern.photo ? (
-                              <img src={intern.photo} alt="Profile" className="w-9 h-9 rounded-full object-cover border" />
-                            ) : (
-                              <div className="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 border">
-                                <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                    </thead>
+                    <tbody className={tbodyCls}>
+                      {filteredInterns.length === 0 ? (
+                        <EmptyRow colSpan={7}>No interns found.</EmptyRow>
+                      ) : (
+                        filteredInterns.map((intern) => (
+                          <tr key={intern.id} className={`${rowCls} cursor-pointer`} onClick={() => handleViewIntern(intern)}>
+                            <td className={`${tdCls} text-gray-400 tabular-nums`}>{intern.sNo}</td>
+                            <td className={tdCls}>
+                              <div className="flex items-center gap-3">
+                                <Avatar src={intern.photo} name={`${intern.firstName || ""} ${intern.lastName || ""}`} />
+                                <div className="min-w-0">
+                                  <div className="truncate font-medium text-gray-900">{intern.firstName} {intern.lastName}</div>
+                                  <div className="truncate text-xs text-gray-500">{intern.email}</div>
+                                </div>
                               </div>
-                            )}
-                          </td>
-                          <td className="px-6 py-4 whitespace-nowrap font-semibold text-blue-700 cursor-pointer group relative"
-                              onClick={e => { e.stopPropagation(); handleCopyInternId(intern.internId || intern.id); }}
-                              title="Click to copy Intern ID"
-                          >
-                            {intern.internId || intern.id}
-                            <span className="absolute left-1/2 -translate-x-1/2 top-full mt-1 text-xs text-green-600 bg-white px-2 py-1 rounded shadow opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">Copy</span>
-                          </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-gray-500"><div className="font-bold">{intern.firstName} {intern.lastName}</div></td>
-                          <td className="px-6 py-4 whitespace-nowrap text-gray-500">{intern.email}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-gray-500">{intern.role}</td>
-                          <td className="px-6 py-4 whitespace-nowrap">{intern.status === "Active" ? (<span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">Active</span>) : (<span className="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-semibold">{intern.status || 'Inactive'}</span>)}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-gray-500">{intern.dateJoined}</td>
-                          <td className="px-6 py-4 whitespace-nowrap text-center flex items-center justify-center gap-3" onClick={e => e.stopPropagation()}>
-                            <button className="text-green-500 hover:text-green-700" title="Edit Intern" onClick={() => handleEditIntern(intern)}>
-                              <Pen className="w-5 h-5" />
-                            </button>
-                            <button className="text-red-500 hover:text-red-700" title="Delete Intern" onClick={() => { setDeleteIntId(intern.id); setShowDeleteConfirm(true); }}>
-                              <Trash2 className="w-5 h-5" />
-                            </button>
-                          </td>
-                        </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
-                {/* Mobile Cards */}
-                <div className="sm:hidden">
+                            </td>
+                            <td className={tdCls}>
+                              <button
+                                type="button"
+                                className="rounded px-1 font-mono text-xs text-gray-700 hover:bg-gray-100"
+                                onClick={e => { e.stopPropagation(); handleCopyInternId(intern.internId || intern.id); }}
+                                title="Click to copy Intern ID"
+                              >
+                                {intern.internId || intern.id}
+                              </button>
+                            </td>
+                            <td className={tdCls}>{intern.role}</td>
+                            <td className={tdCls}><Chip tone={statusTone(intern.status || "Inactive")}>{intern.status || "Inactive"}</Chip></td>
+                            <td className={`${tdCls} text-gray-500`}>{intern.dateJoined}</td>
+                            <td className={`${tdCls} text-right`} onClick={e => e.stopPropagation()}>
+                              <IconBtn title="Edit intern" onClick={() => handleEditIntern(intern)}><Pen /></IconBtn>
+                              <IconBtn danger title="Delete intern" onClick={() => { setDeleteIntId(intern.id); setShowDeleteConfirm(true); }}><Trash2 /></IconBtn>
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+                {/* Mobile list */}
+                <div className="divide-y divide-gray-100 sm:hidden">
                   {filteredInterns.length === 0 ? (
-                    <div className="text-center text-gray-400 py-6">No interns found.</div>
+                    <div className="py-10 text-center text-sm text-gray-400">No interns found.</div>
                   ) : (
-                    filteredInterns.map((intern, idx) => (
-                      <div key={intern.id} className="border-b border-gray-200 px-4 py-4 flex flex-col gap-2 cursor-pointer hover:bg-gray-50" onClick={() => handleViewIntern(intern)}>
-                        <div className="flex justify-between items-center">
-                          <span className="font-semibold text-blue-700 flex items-center gap-2">
-                            {intern.sNo}.
-                            {intern.photo ? (
-                              <img src={intern.photo} alt="Profile" className="w-8 h-8 rounded-full object-cover border" />
-                            ) : (
-                              <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-gray-400 border">
-                                <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                              </div>
-                            )}
-                            <span
-                              className="cursor-pointer underline text-blue-700 relative group"
-                              onClick={e => { e.stopPropagation(); handleCopyInternId(intern.internId || intern.id); }}
-                              title="Click to copy Intern ID"
-                            >
-                              {intern.internId || intern.id}
-                              <span className="absolute left-1/2 -translate-x-1/2 top-full mt-1 text-xs text-green-600 bg-white px-2 py-1 rounded shadow opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">Copy</span>
-                            </span>
-                          </span>
-                          <div className="flex gap-3 self-end" onClick={e => e.stopPropagation()}>
-                            <button className="text-green-500 hover:text-green-700" title="Edit Intern" onClick={() => handleEditIntern(intern)}><Pen className="w-5 h-5" /></button>
-                            <button className="text-red-500 hover:text-red-700" title="Delete Intern" onClick={() => { setDeleteIntId(intern.id); setShowDeleteConfirm(true); }}><Trash2 className="w-5 h-5" /></button>
-                          </div>
+                    filteredInterns.map((intern) => (
+                      <div key={intern.id} className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-gray-50" onClick={() => handleViewIntern(intern)}>
+                        <Avatar src={intern.photo} name={`${intern.firstName || ""} ${intern.lastName || ""}`} />
+                        <div className="min-w-0 flex-1">
+                          <div className="truncate text-sm font-medium text-gray-900">{intern.firstName} {intern.lastName}</div>
+                          <div className="truncate text-xs text-gray-500">{intern.role} · {intern.internId || intern.id}</div>
                         </div>
-                        <div className="text-gray-500"><span className="font-semibold">Name: </span>{intern.firstName} {intern.lastName}</div>
-                        <div className="text-gray-500"><span className="font-semibold">Email: </span>{intern.email}</div>
-                        <div className="text-gray-500"><span className="font-semibold">Role: </span>{intern.role}</div>
-                        <div>{intern.status === "Active" ? (<span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-semibold">Active</span>) : (<span className="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-xs font-semibold">{intern.status || 'Inactive'}</span>)}</div>
-                        <div className="text-gray-500"><span className="font-semibold">Date Joined: </span>{intern.dateJoined}</div>
+                        <Chip tone={statusTone(intern.status || "Inactive")}>{intern.status || "Inactive"}</Chip>
+                        <div className="flex" onClick={e => e.stopPropagation()}>
+                          <IconBtn title="Edit intern" onClick={() => handleEditIntern(intern)}><Pen /></IconBtn>
+                          <IconBtn danger title="Delete intern" onClick={() => { setDeleteIntId(intern.id); setShowDeleteConfirm(true); }}><Trash2 /></IconBtn>
+                        </div>
                       </div>
                     ))
                   )}

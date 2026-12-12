@@ -13,6 +13,7 @@ import { useUserInfo } from "../context/UserInfoContext";
 import Loader from "../loader/Loader";
 import AddPasswordModal from "../components/AddPasswordModal";
 import { decryptToken } from "../utils/session";
+import { PageHeader, KpiStrip, Toolbar, SearchInput, selectCls, primaryBtn, Chip } from "../components/ui/saas";
 
 // Helper functions
 function getPasswordStrength(password) {
@@ -92,12 +93,12 @@ function SecurityContent() {
   // Responsive marginLeft for content (matches header)
   const getContentMarginLeft = () => {
     if (!isHydrated) {
-      return 270; // Default to expanded sidebar during SSR
+      return 232; // Default to expanded sidebar during SSR
     }
     if (isMobile) {
       return 0;
     }
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   // Dynamically set main content top padding to header height
@@ -283,7 +284,7 @@ function SecurityContent() {
   return (
     <>
       <Head>
-        <style>{`html,body{background-color:#fbf9f4 !important;}`}</style>
+        <style>{`html,body{background-color:#f7f8fa !important;}`}</style>
       </Head>
       {/* Notification */}
       {notification.show && (
@@ -341,9 +342,9 @@ function SecurityContent() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-green-50/80 via-white/90 to-green-100/80 backdrop-blur-[8px] animate-fadeIn font-[Manrope]">
           {/* Premium modal border shimmer */}
           <div className="absolute inset-0 pointer-events-none z-0">
-            <div className="w-full h-full rounded-3xl border-4 border-transparent animate-borderShimmer" style={{boxShadow:'0 0 40px 8px rgba(124,58,237,0.08), 0 4px 32px 0 rgba(80,0,120,0.06)'}}></div>
+            <div className="w-full h-full rounded-xl border-4 border-transparent animate-borderShimmer" style={{boxShadow:'0 0 40px 8px rgba(124,58,237,0.08), 0 4px 32px 0 rgba(80,0,120,0.06)'}}></div>
           </div>
-          <div className="relative bg-white/90 backdrop-blur-2xl rounded-3xl shadow-2xl w-full max-w-2xl sm:max-w-2xl md:max-w-2xl lg:max-w-2xl p-0 border border-green-100/60 ring-2 ring-green-100/40 animate-premiumModal overflow-hidden font-[Manrope] mx-2 sm:mx-0" style={{boxShadow:'0 8px 48px 0 rgba(124,58,237,0.10), 0 1.5px 8px 0 rgba(80,0,120,0.06)'}}>
+          <div className="relative bg-white/90 backdrop-blur-2xl rounded-xl shadow-2xl w-full max-w-2xl sm:max-w-2xl md:max-w-2xl lg:max-w-2xl p-0 border border-green-100/60 ring-2 ring-green-100/40 animate-premiumModal overflow-hidden font-[Manrope] mx-2 sm:mx-0" style={{boxShadow:'0 8px 48px 0 rgba(124,58,237,0.10), 0 1.5px 8px 0 rgba(80,0,120,0.06)'}}>
             {/* Optional noise overlay for texture */}
             <div className="absolute inset-0 pointer-events-none z-0" style={{backgroundImage:'url("https://www.transparenttextures.com/patterns/symphony.png")', opacity:0.06}}></div>
             {/* Header with back button, icon and close */}
@@ -360,7 +361,7 @@ function SecurityContent() {
               </button>
               <div className="flex items-center gap-3 mx-auto">
                 <svg className="w-8 h-8 text-green-600 drop-shadow-lg" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="8" rx="2" className="stroke-current"/><path d="M8 10V7a4 4 0 118 0v3" className="stroke-current"/><circle cx="12" cy="15" r="1" className="fill-current text-green-200"/></svg>
-                <h2 className="text-lg sm:text-2xl font-extrabold tracking-wide font-[Manrope] drop-shadow-lg text-gray-900">Password Details</h2>
+                <h2 className="text-base font-semibold text-gray-900 tracking-wide font-[Manrope] drop-shadow-lg">Password Details</h2>
               </div>
               <button
                 className="text-green-700 hover:text-green-900 bg-green-50 hover:bg-green-100 rounded-full p-1.5 transition focus:outline-none focus:ring-2 focus:ring-green-200 absolute right-2 sm:right-4 top-1/2 -translate-y-1/2"
@@ -463,7 +464,7 @@ function SecurityContent() {
               )}
               {/* Created At */}
               {selectedPassword.createdAt && (
-                <div className="flex items-center bg-green-100 gap-2 sm:gap-3  rounded-xl px-3 sm:px-4 py-2 shadow-sm border border-green-50">
+                <div className="flex items-center bg-green-100 gap-2 sm:gap-3 rounded-xl px-3 sm:px-4 py-2 shadow-sm border border-green-50">
                   <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3" stroke="var(--brand)" strokeWidth="2"/><circle cx="12" cy="12" r="10" stroke="var(--brand)" strokeWidth="2"/></svg>
                   <span className="font-semibold text-gray-900">Created At:</span>
                   <span className="ml-1 font-medium">{new Date(selectedPassword.createdAt).toLocaleString()}</span>
@@ -486,7 +487,7 @@ function SecurityContent() {
             {/* Actions */}
             <div className="flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 px-3 sm:px-12 py-5 sm:py-7 bg-gradient-to-r from-white to-green-50 rounded-b-3xl border-t border-green-100/60">
               <button
-                className="bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-white font-semibold px-4 sm:px-6 py-2 rounded-2xl flex items-center gap-2 shadow-lg transition text-base focus:outline-none focus:ring-2 focus:ring-green-200 transform hover:-translate-y-0.5 active:scale-95 font-[Manrope]"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
                 onClick={() => {
                   setEditPassword(selectedPassword);
                   setShowEditModal(true);
@@ -498,7 +499,7 @@ function SecurityContent() {
                 Edit
               </button>
               <button
-                className="bg-gradient-to-r from-green-100 to-white hover:from-green-200 hover:to-white text-green-800 font-semibold px-4 sm:px-6 py-2 rounded-2xl flex items-center gap-2 shadow-lg transition text-base border border-green-100 focus:outline-none focus:ring-2 focus:ring-green-200 transform hover:-translate-y-0.5 active:scale-95 font-[Manrope]"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
                 onClick={() => setShowPasswordDetailModal(false)}
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -556,7 +557,7 @@ function SecurityContent() {
       {/* Delete Confirmation Modal */}
       {showDeleteModal && pendingDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white rounded-2xl shadow-xl p-6 max-w-sm w-full border border-green-100 flex flex-col items-center">
+          <div className="bg-white rounded-xl shadow-xl p-6 max-w-sm w-full border border-green-100 flex flex-col items-center">
             <svg className="w-12 h-12 text-red-500 mb-2" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" fill="none" /><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
             <h3 className="text-lg font-bold text-gray-900 mb-2">Delete Password?</h3>
             <p className="text-gray-600 mb-4 text-center">Are you sure you want to delete this password? This action cannot be undone.</p>
@@ -568,11 +569,11 @@ function SecurityContent() {
           </div>
         </div>
       )}
-      <div className="bg-[#fbf9f4] min-h-screen flex relative">
+      <div className="bg-[#f7f8fa] min-h-screen flex relative">
         {/* Sidebar for desktop */}
         <div
           className="hidden sm:block fixed top-0 left-0 h-full z-40"
-          style={{ width: 270 }}
+          style={{ width: 232 }}
         >
           <SideMenu />
         </div>
@@ -591,7 +592,7 @@ function SecurityContent() {
         )}
         {/* Main content area */}
         <div
-          className="flex-1 flex flex-col min-h-screen transition-all duration-300"
+          className="flex-1 min-w-0 flex flex-col min-h-screen transition-all duration-300"
           style={{ marginLeft: getContentMarginLeft() }}
         >
           {/* Header */}
@@ -603,198 +604,57 @@ function SecurityContent() {
             companyName={user?.company || "company name"}
           />
           <main
-            className="transition-all duration-300 px-2 sm:px-8 py-12 md:py-6 text-gray-700"
-            style={{ marginLeft: 0, paddingTop: headerHeight + 16 }}
+            className="transition-all duration-300 px-4 sm:px-8 pb-10 text-gray-700"
+            style={{ marginLeft: 0, paddingTop: Math.max(headerHeight, 56) + 12 }}
           >
             <div className="max-w-6xl mx-auto">
-              <PinSettings />
-              <h1 className="text-2xl font-extrabold text-[var(--brand)] mb-1">
-                Password Manager
-              </h1>
-              <p className="text-gray-500 text-sm mb-6">
-                Securely store, manage, and analyze your passwords. Get insights
-                on password strength, duplicates, and more.
-              </p>
-              {/* Dashboard cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
-                <div className="bg-white rounded-xl shadow p-4 flex flex-col items-start w-full">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="bg-green-100 p-1.5 rounded-full">
-                      {/* Static lock icon */}
-                      <svg
-                        className="w-6 h-6 text-green-500"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        viewBox="0 0 24 24"
-                      >
-                        <rect
-                          x="6"
-                          y="10"
-                          width="12"
-                          height="8"
-                          rx="2"
-                          className="stroke-current"
-                        />
-                        <path
-                          d="M8 10V7a4 4 0 118 0v3"
-                          className="stroke-current"
-                        />
-                        <circle
-                          cx="12"
-                          cy="15"
-                          r="1"
-                          className="fill-current text-green-400"
-                        />
-                      </svg>
-                    </span>
-                    <span className="text-base font-semibold text-green-700">
-                      Total Passwords
-                    </span>
-                  </div>
-                  <span className="text-2xl font-bold">{totalPasswords}</span>
-                </div>
-                <div className="bg-white rounded-xl shadow p-4 flex flex-col items-start w-full">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="bg-yellow-100 p-1.5 rounded-full animate-wiggle">
-                      {/* Animated shield with exclamation icon */}
-                      <svg
-                        className="w-6 h-6 text-yellow-400"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M12 3l7 4v5c0 5.25-3.5 9.74-7 11-3.5-1.26-7-5.75-7-11V7l7-4z"
-                        />
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M12 10v3m0 4h.01"
-                        />
-                      </svg>
-                    </span>
-                    <span className="text-base font-semibold text-yellow-700">
-                      Weak Passwords
-                    </span>
-                  </div>
-                  <span className="text-2xl font-bold">{weakPasswords}</span>
-                </div>
-                <div className="bg-white rounded-xl shadow p-4 flex flex-col items-start w-full">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="bg-pink-100 p-1.5 rounded-full animate-pulse">
-                      {/* Animated warning icon */}
-                      <svg
-                        className="w-6 h-6 text-pink-500 animate-shake"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M12 9v4m0 4h.01"
-                        />
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M10.29 3.86l-7.09 12.42A2 2 0 005 19h14a2 2 0 001.8-2.72L13.71 3.86a2 2 0 00-3.42 0z"
-                        />
-                      </svg>
-                    </span>
-                    <span className="text-base font-semibold text-pink-700">
-                      Duplicate Passwords
-                    </span>
-                  </div>
-                  <span className="text-2xl font-bold">
-                    {duplicatePasswords}
-                  </span>
-                </div>
+              <PageHeader title="Passwords & security" subtitle="Your sign-in PIN, employee sessions and the company's saved passwords" />
+              <div className="mb-6 grid gap-4 lg:grid-cols-2">
+                <PinSettings />
               </div>
-              {/* Actions: make responsive and compact */}
-              <div className="flex flex-col sm:flex-row gap-2 mb-4 items-start sm:items-center w-full">
-                <button
-                  className="bg-green-600 hover:bg-green-700 text-white font-semibold px-4 py-1.5 rounded flex items-center gap-2 transition w-full sm:w-auto text-sm"
-                  onClick={() => setShowAddModal(true)}
-                  aria-label="Add Password"
-                >
-                  <svg
-                    className="w-4 h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M12 4v16m8-8H4"
-                    />
-                  </svg>
-                  Add Password
+
+              <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h2 className="text-base font-semibold text-gray-900">Saved passwords</h2>
+                  <p className="text-sm text-gray-500">Store and share logins safely, and spot weak or reused passwords.</p>
+                </div>
+                <button className={primaryBtn} onClick={() => setShowAddModal(true)} aria-label="Add Password">
+                  <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
+                  Add password
                 </button>
-                <div className="flex-1 flex flex-col sm:flex-row gap-2 w-full sm:w-auto mt-2 sm:mt-0">
-                  <div className="relative flex-1">
-                    <input
-                      type="text"
-                      className="w-full border rounded px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-green-400 placeholder:text-gray-500 text-sm"
-                      placeholder="Search passwords..."
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                      aria-label="Search passwords"
-                    />
-                    <span className="absolute right-2 top-2 text-gray-400">
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"
-                        />
-                      </svg>
-                    </span>
-                  </div>
-                  {/* Category filter dropdown */}
-                  <div className="relative flex-1 sm:flex-none">
-                    <select
-                      className="w-full border rounded px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-green-400 text-sm bg-white"
-                      value={categoryFilter}
-                      onChange={(e) => setCategoryFilter(e.target.value)}
-                      aria-label="Filter by category"
-                    >
-                      <option value="">All Categories</option>
-                      {staticCategories.map((cat, i) => (
-                        <option key={cat} value={cat}>{cat}</option>
-                      ))}
-                      {dynamicCategories.length > 0 && <option disabled>──────────</option>}
-                      {dynamicCategories.map((cat, i) => (
-                        <option key={cat} value={cat}>{cat}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
               </div>
+              <KpiStrip
+                items={[
+                  { label: 'Total passwords', value: totalPasswords },
+                  { label: 'Weak', value: weakPasswords, tone: weakPasswords ? 'warn' : undefined },
+                  { label: 'Reused', value: duplicatePasswords, tone: duplicatePasswords ? 'danger' : undefined },
+                ]}
+              />
+              <Toolbar>
+                <SearchInput placeholder="Search passwords" value={search} onChange={(e) => setSearch(e.target.value)} />
+                <select className={selectCls} value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} aria-label="Filter by category">
+                  <option value="">All categories</option>
+                  {staticCategories.map((cat) => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                  {dynamicCategories.length > 0 && <option disabled>──────────</option>}
+                  {dynamicCategories.map((cat) => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </Toolbar>
               {/* Passwords Table: responsive and compact */}
               {/* Mobile: show as cards */}
-              <div className="sm:hidden flex flex-col gap-3 mt-3">
+              <div className="sm:hidden overflow-hidden rounded-xl border border-gray-200 bg-white divide-y divide-gray-100">
                 {filteredPasswords.length === 0 && (
-                  <div className="text-center py-8 text-gray-400 bg-white rounded-xl shadow border border-gray-100">
+                  <div className="text-center py-8 text-sm text-gray-400">
                     {passwordsLoading ? "Fetching passwords…" : "No passwords found."}
                   </div>
                 )}
                 {filteredPasswords.map((p, idx) => (
                   <div
                     key={idx}
-                    className="bg-white rounded-xl shadow border border-gray-100 p-4 flex flex-col gap-2 cursor-pointer hover:bg-green-50 transition"
+                    className="px-4 py-3 flex flex-col gap-2 cursor-pointer text-sm hover:bg-gray-50"
                     onClick={() => {
                       setSelectedPassword(p);
                       setShowPasswordDetailModal(true);
@@ -948,35 +808,35 @@ function SecurityContent() {
                 ))}
               </div>
               {/* Tablet and up: show as table */}
-              <div className="hidden sm:block bg-white rounded-xl shadow overflow-x-auto mt-3 w-full border border-gray-100">
-                <table className="min-w-full divide-y divide-gray-200 text-xs">
-                  <thead className="bg-gray-50">
+              <div className="hidden sm:block overflow-x-auto rounded-xl border border-gray-200 bg-white">
+                <table className="min-w-full text-sm">
+                  <thead className="bg-gray-50/80 text-[11px] text-gray-500">
                     <tr>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">S.No</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Website/Service</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">URL</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Password</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap hidden xs:table-cell">Username</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap hidden md:table-cell">Employee/User</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap hidden sm:table-cell">Strength</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap hidden sm:table-cell">Duplicate</th>
-                      <th className="px-3 py-2 text-left font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Usage</th>
-                      <th className="px-3 py-2 text-center font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap">Actions</th>
+                      <th className="px-4 py-2.5 text-left font-medium uppercase tracking-wide whitespace-nowrap">#</th>
+                      <th className="px-4 py-2.5 text-left font-medium uppercase tracking-wide whitespace-nowrap">Website/Service</th>
+                      <th className="px-4 py-2.5 text-left font-medium uppercase tracking-wide whitespace-nowrap">URL</th>
+                      <th className="px-4 py-2.5 text-left font-medium uppercase tracking-wide whitespace-nowrap">Password</th>
+                      <th className="px-4 py-2.5 text-left font-medium uppercase tracking-wide whitespace-nowrap hidden xs:table-cell">Username</th>
+                      <th className="px-4 py-2.5 text-left font-medium uppercase tracking-wide whitespace-nowrap hidden md:table-cell">Employee/User</th>
+                      <th className="px-4 py-2.5 text-left font-medium uppercase tracking-wide whitespace-nowrap hidden sm:table-cell">Strength</th>
+                      <th className="px-4 py-2.5 text-left font-medium uppercase tracking-wide whitespace-nowrap hidden sm:table-cell">Duplicate</th>
+                      <th className="px-4 py-2.5 text-left font-medium uppercase tracking-wide whitespace-nowrap">Usage</th>
+                      <th className="px-4 py-2.5 text-right font-medium uppercase tracking-wide whitespace-nowrap">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="bg-white divide-y divide-gray-100">
+                  <tbody className="divide-y divide-gray-100">
                     {filteredPasswords.length === 0 && (
                       <tr>
                         <td colSpan={10} className="text-center py-8 text-gray-400">{passwordsLoading ? "Fetching passwords…" : "No passwords found."}</td>
                       </tr>
                     )}
                     {filteredPasswords.map((p, idx) => (
-                      <tr key={idx} className="hover:bg-green-50 transition cursor-pointer" onClick={() => { setSelectedPassword(p); setShowPasswordDetailModal(true); }}>
+                      <tr key={idx} className="cursor-pointer hover:bg-gray-50/70" onClick={() => { setSelectedPassword(p); setShowPasswordDetailModal(true); }}>
                         {/* S.No */}
-                        <td className="px-3 py-2 whitespace-nowrap align-top font-semibold text-gray-500">{idx + 1}</td>
+                        <td className="px-4 py-2.5 whitespace-nowrap align-top tabular-nums text-gray-400">{idx + 1}</td>
                         {/* Website/Service and category always visible */}
-                        <td className="px-3 py-2 whitespace-nowrap align-top">
-                          <div className="font-semibold text-gray-800 text-sm md:text-base">{p.website}</div>
+                        <td className="px-4 py-2.5 whitespace-nowrap align-top">
+                          <div className="font-medium text-gray-900">{p.website}</div>
                           <div className="text-xs text-gray-400">{p.category}</div>
                           {/* Show strength and duplicate on mobile stacked */}
                           <div className="sm:hidden mt-1 flex flex-wrap gap-2">
@@ -985,18 +845,18 @@ function SecurityContent() {
                           </div>
                         </td>
                         {/* URL column */}
-                        <td className="px-3 py-2 whitespace-nowrap align-top max-w-xs">
+                        <td className="px-4 py-2.5 whitespace-nowrap align-top max-w-xs">
                           <div className="relative max-w-xs overflow-hidden" style={{ maxWidth: 180 }}>
-                            <span className="truncate block" style={{ maxWidth: 160 }}>{p.url}</span>
+                            <span className="truncate block text-gray-500" style={{ maxWidth: 160 }}>{p.url}</span>
                             <span className="absolute right-0 top-0 h-full w-8 pointer-events-none" style={{ background: "linear-gradient(to right, transparent, white 80%)" }}></span>
                           </div>
                         </td>
                         {/* Password column: always visible after Website/Service */}
-                        <td className="px-3 py-2 whitespace-nowrap align-top">
+                        <td className="px-4 py-2.5 whitespace-nowrap align-top">
                           <div className="flex items-center gap-2">
                             <span className="font-mono">{tablePasswordVisible[idx] ? p.password : "•".repeat(Math.max(8, p.password.length))}</span>
-                            <button className="text-gray-400 hover:text-green-600" onClick={(e) => { e.stopPropagation(); setTablePasswordVisible((v) => ({ ...v, [idx]: !v[idx] })); }} title={tablePasswordVisible[idx] ? "Hide" : "Show"} aria-label={tablePasswordVisible[idx] ? "Hide password" : "Show password"}>{tablePasswordVisible[idx] ? (/* eye-off icon */<svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>) : (/* eye icon */<svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>)}</button>
-                            <button className="text-gray-400 hover:text-green-600" onClick={(e) => { e.stopPropagation(); handleCopy(p.password, idx); }} title="Copy Password" aria-label="Copy password">
+                            <button className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 [&>svg]:h-4 [&>svg]:w-4" onClick={(e) => { e.stopPropagation(); setTablePasswordVisible((v) => ({ ...v, [idx]: !v[idx] })); }} title={tablePasswordVisible[idx] ? "Hide" : "Show"} aria-label={tablePasswordVisible[idx] ? "Hide password" : "Show password"}>{tablePasswordVisible[idx] ? (/* eye-off icon */<svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>) : (/* eye icon */<svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.477 0 8.268 2.943 9.542 7-1.274 4.057-5.065 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>)}</button>
+                            <button className="rounded p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 [&>svg]:h-4 [&>svg]:w-4" onClick={(e) => { e.stopPropagation(); handleCopy(p.password, idx); }} title="Copy Password" aria-label="Copy password">
                               {copiedIdx === idx ? (
                                 // Tick icon
                                 <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" /></svg>
@@ -1008,31 +868,25 @@ function SecurityContent() {
                           </div>
                         </td>
                         {/* Username always visible */}
-                        <td className="px-3 py-2 whitespace-nowrap align-top text-xs md:text-sm hidden xs:table-cell">{p.username}</td>
+                        <td className="px-4 py-2.5 whitespace-nowrap align-top text-xs md:text-sm hidden xs:table-cell">{p.username}</td>
                         {/* Employee/User */}
-                        <td className="px-3 py-2 whitespace-nowrap align-top text-xs md:text-sm hidden md:table-cell">{Array.isArray(p.employee) ? p.employee.filter(Boolean).join(", ") : p.employee}</td>
+                        <td className="px-4 py-2.5 whitespace-nowrap align-top text-xs md:text-sm hidden md:table-cell">{Array.isArray(p.employee) ? p.employee.filter(Boolean).join(", ") : p.employee}</td>
                         {/* Strength: hide on mobile, show on sm+ */}
-                        <td className="px-3 py-2 whitespace-nowrap hidden sm:table-cell align-top"><span className={getPasswordStrength(p.password) === "Strong" ? "text-green-600 font-semibold" : getPasswordStrength(p.password) === "Medium" ? "text-yellow-600 font-semibold" : "text-red-600 font-semibold"}>{getPasswordStrength(p.password)}</span></td>
+                        <td className="px-4 py-2.5 whitespace-nowrap hidden sm:table-cell align-top"><Chip tone={getPasswordStrength(p.password) === "Strong" ? "success" : getPasswordStrength(p.password) === "Medium" ? "warn" : "danger"}>{getPasswordStrength(p.password)}</Chip></td>
                         {/* Duplicate: hide on mobile, show on sm+ */}
-                        <td className="px-3 py-2 whitespace-nowrap hidden sm:table-cell align-top">{getDuplicateCount(p.password) > 0 ? (<span className="text-red-600 font-bold">{getDuplicateCount(p.password)}</span>) : (<span className="text-gray-400">0</span>)}</td>
+                        <td className="px-4 py-2.5 whitespace-nowrap hidden sm:table-cell align-top">{getDuplicateCount(p.password) > 0 ? (<span className="text-red-600 font-bold">{getDuplicateCount(p.password)}</span>) : (<span className="text-gray-400">0</span>)}</td>
                         {/* Usage: hide on mobile, show on sm+ */}
-                        <td className="px-3 py-2 whitespace-nowrap hidden sm:table-cell align-top text-xs md:text-xs">
-                          <span className={`px-2 py-0.5 rounded font-semibold
-                            ${p.usageTag === 'Expired' ? 'bg-red-100 text-red-700' :
-                              p.usageTag === 'Not In Use' ? 'bg-yellow-100 text-yellow-700' :
-                              'bg-green-100 text-green-700'}`}
-                          >
-                            {p.usageTag || 'In Use'}
-                          </span>
+                        <td className="px-4 py-2.5 whitespace-nowrap hidden sm:table-cell align-top text-xs md:text-xs">
+                          <Chip tone={p.usageTag === 'Expired' ? 'danger' : p.usageTag === 'Not In Use' ? 'warn' : 'success'}>{p.usageTag || 'In Use'}</Chip>
                         </td>
                         {/* Actions: always visible */}
-                        <td className="px-3 py-2 whitespace-nowrap text-center align-middle">
-                          <div className="flex gap-2 items-center justify-center">
-                            <button className="text-green-500 hover:text-green-700 px-1" onClick={(e) => { e.stopPropagation(); setEditPassword(p); setShowEditModal(true); }} title="Edit Password" aria-label="Edit password">
+                        <td className="px-4 py-2.5 whitespace-nowrap text-right align-middle">
+                          <div className="flex gap-1 items-center justify-end">
+                            <button className="rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900 [&>svg]:h-4 [&>svg]:w-4" onClick={(e) => { e.stopPropagation(); setEditPassword(p); setShowEditModal(true); }} title="Edit Password" aria-label="Edit password">
                               {/* Modern pen icon */}
                               <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M16.862 3.487a2.25 2.25 0 113.182 3.182L7.5 19.213l-4 1 1-4 12.362-12.726z" strokeLinecap="round" strokeLinejoin="round"/></svg>
                             </button>
-                            <button className="text-red-500 hover:text-red-700 px-1" onClick={(e) => { e.stopPropagation(); setPendingDelete(p.id); setShowDeleteModal(true); }} title="Delete Password" aria-label="Delete password"><svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
+                            <button className="rounded-md p-2 text-gray-500 hover:bg-gray-100 hover:text-red-600 [&>svg]:h-4 [&>svg]:w-4" onClick={(e) => { e.stopPropagation(); setPendingDelete(p.id); setShowDeleteModal(true); }} title="Delete Password" aria-label="Delete password"><svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg></button>
                           </div>
                         </td>
                       </tr>

@@ -1,4 +1,5 @@
 import SideMenu from "../components/sidemenu";
+import { PageHeader, KpiStrip } from "../components/ui/saas";
 import Header from "../components/header";
 import { useState, useEffect, useRef } from "react";
 import { SidebarProvider } from "../context/SidebarContext";
@@ -39,12 +40,12 @@ function UsersPermissionsContent() {
   // Responsive marginLeft for content (matches header)
   const getContentMarginLeft = () => {
     if (!isHydrated) {
-      return 270; // Default to expanded sidebar during SSR
+      return 232; // Default to expanded sidebar during SSR
     }
     if (isMobile) {
       return 0;
     }
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   // Dynamically set main content top padding to header height
@@ -156,15 +157,15 @@ function UsersPermissionsContent() {
       </Head>
       {notification.show && (
         <div className="fixed top-8 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300">
-          <div className="bg-gradient-to-r from-red-500 to-pink-500 text-white px-7 py-3 rounded-xl shadow-xl font-semibold flex items-center gap-2 text-lg animate-slideDown">
+          <div className="bg-red-600 px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium text-white flex items-center gap-2 animate-slideDown">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6 text-white"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
             {notification.message}
           </div>
         </div>
       )}
-      <div className="bg-[#fbf9f4] min-h-screen flex relative">
+      <div className="bg-[#f7f8fa] min-h-screen flex relative">
         {/* Sidebar for desktop */}
-        <div className="hidden sm:block fixed top-0 left-0 h-full z-40" style={{ width: 270 }}>
+        <div className="hidden sm:block fixed top-0 left-0 h-full z-40" style={{ width: 232 }}>
           <SideMenu />
         </div>
         {/* Sidebar for mobile (full screen overlay) */}
@@ -178,25 +179,12 @@ function UsersPermissionsContent() {
         <div className="flex-1 flex flex-col min-h-screen transition-all duration-300" style={{ marginLeft: getContentMarginLeft() }}>
           {/* Header */}
           <Header ref={headerRef} onMobileSidebarToggle={handleMobileSidebarToggle} mobileSidebarOpen={mobileSidebarOpen} username={user?.name || "admin"} companyName={user?.company || "company name"} />
-          <main className="transition-all duration-300 px-2 sm:px-8 py-12 md:py-6" style={{ marginLeft: 0, paddingTop: headerHeight + 16 }}>
+          <main className="transition-all duration-300 px-4 sm:px-8 pb-10" style={{ marginLeft: 0, paddingTop: headerHeight + 20 }}>
             <div className="max-w-6xl mx-auto">
-              <h1 className="text-3xl font-extrabold text-[var(--brand)] mb-1">User Management</h1>
-              <p className="text-gray-500 text-lg mb-6">Manage customer accounts and user permissions</p>
-              {/* Summary cards */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-                {summary.map((item, idx) => (
-                  <div key={item.label} className="bg-white rounded-xl shadow border border-gray-100 p-4 flex items-center gap-3">
-                    <div className={`w-9 h-9 rounded-lg flex items-center justify-center ${item.iconBg}`}>{React.cloneElement(item.icon, { className: 'w-5 h-5 text-white' })}</div>
-                    <div>
-                      <div className="text-lg font-bold text-gray-900">{item.value}</div>
-                      <div className="text-gray-500 text-sm font-semibold">{item.label}</div>
-                      <div className="text-green-600 text-xs font-semibold">{item.change}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <PageHeader title="User management" subtitle="Manage customer accounts and user permissions" />
+              <KpiStrip items={summary.map((item) => ({ label: item.label, value: item.value, hint: item.change }))} />
               {/* Search and filter bar */}
-              <div className="flex flex-col md:flex-row gap-3 mb-4 items-center bg-white p-3 rounded-xl shadow border border-gray-100">
+              <div className="flex flex-col md:flex-row gap-3 mb-4 items-center bg-white p-3 rounded-xl border border-gray-200/80">
                 <input type="text" placeholder="Search users by name, email, or ID..." className="w-full md:flex-1 px-3 py-2 rounded-lg border text-gray-500 border-gray-200 focus:outline-none focus:ring-2 focus:ring-[var(--brand-strong)] text-base mb-2 md:mb-0" />
                 <div className="flex flex-row w-full md:w-auto gap-2">
                   <select className="flex-1 px-3 py-2 text-gray-500 rounded-lg border border-gray-200 text-base"><option>All Roles</option></select>
@@ -205,7 +193,7 @@ function UsersPermissionsContent() {
                 </div>
               </div>
               {/* User table */}
-              <div className="bg-white rounded-xl shadow border border-gray-100 overflow-x-auto">
+              <div className="bg-white rounded-xl overflow-x-auto border border-gray-200/80">
                 <table className="min-w-full text-left text-sm">
                   <thead>
                     <tr className="text-gray-500 font-semibold border-b text-xs">

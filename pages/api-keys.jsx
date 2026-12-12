@@ -372,12 +372,12 @@ function APIKeysContent() {
   // Responsive marginLeft for content (matches header)
   const getContentMarginLeft = () => {
     if (!isHydrated) {
-      return 270; // Default to expanded sidebar during SSR
+      return 232; // Default to expanded sidebar during SSR
     }
     if (isMobile) {
       return 0;
     }
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   // Dynamically set main content top padding to header height
@@ -838,11 +838,11 @@ function APIKeysContent() {
         inputKeyName={deleteInputKeyName}
         setInputKeyName={setDeleteInputKeyName}
       />
-      <div className="bg-[#fbf9f4] min-h-screen flex relative">
+      <div className="bg-[#f7f8fa] min-h-screen flex relative">
         {/* Sidebar for desktop */}
         <div
           className="hidden sm:block fixed top-0 left-0 h-full z-40"
-          style={{ width: 270 }}
+          style={{ width: 232 }}
         >
           <SideMenu />
         </div>
@@ -904,7 +904,7 @@ function APIKeysContent() {
                           }`}
                         />
                       </div>
-                      <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-1">
+                      <h1 className="text-xl font-semibold text-gray-900 mb-1">
                         {isVaultLocked ? "Vault Locked" : "Secure Vault"}
                       </h1>
                       <p className="text-gray-500 text-base sm:text-lg">
@@ -1011,7 +1011,7 @@ function APIKeysContent() {
                   )}
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-0 mb-4 sm:mb-6">
                     <div>
-                      <h1 className="text-2xl sm:text-3xl font-extrabold text-[var(--brand-strong)] mb-1">
+                      <h1 className="text-xl font-semibold text-gray-900 mb-1">
                         API Keys
                       </h1>
                       <p className="text-gray-500 text-base sm:text-lg">
@@ -1040,12 +1040,12 @@ function APIKeysContent() {
                   <div className="mb-8">
                     <div className="flex flex-col sm:flex-row gap-4">
                       {/* Total API Keys */}
-                      <div className="flex-1 bg-white rounded-xl shadow border border-gray-100 hover:bg-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 px-4 py-6 sm:px-6 flex items-stretch w-full cursor-pointer">
+                      <div className="flex-1 bg-white rounded-xl hover:bg-gray-100 transition-all duration-300 px-4 py-6 sm:px-6 flex items-stretch w-full cursor-pointer border border-gray-200/80">
                         <div className="flex flex-col justify-center w-full">
                           <span className="text-base sm:text-lg text-gray-500 font-semibold">
                             Total API Keys
                           </span>
-                          <span className="text-2xl sm:text-3xl font-bold text-blue-600">
+                          <span className="text-xl font-semibold text-gray-900">
                             {totalKeys}
                           </span>
                         </div>
@@ -1057,12 +1057,12 @@ function APIKeysContent() {
                         </div>
                       </div>
                       {/* Active API Keys */}
-                      <div className="flex-1 bg-white rounded-xl shadow border border-gray-100 hover:bg-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 px-4 py-6 sm:px-6 flex items-stretch w-full cursor-pointer">
+                      <div className="flex-1 bg-white rounded-xl hover:bg-gray-100 transition-all duration-300 px-4 py-6 sm:px-6 flex items-stretch w-full cursor-pointer border border-gray-200/80">
                         <div className="flex flex-col justify-center w-full">
                           <span className="text-base sm:text-lg text-gray-500 font-semibold">
                             Active API Keys
                           </span>
-                          <span className="text-2xl sm:text-3xl font-bold text-green-600">
+                          <span className="text-xl font-semibold text-gray-900">
                             {activeKeys}
                           </span>
                         </div>
@@ -1074,12 +1074,12 @@ function APIKeysContent() {
                         </div>
                       </div>
                       {/* Inactive API Keys */}
-                      <div className="flex-1 bg-white rounded-xl shadow border border-gray-100 hover:bg-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 px-4 py-6 sm:px-6 flex items-stretch w-full cursor-pointer">
+                      <div className="flex-1 bg-white rounded-xl hover:bg-gray-100 transition-all duration-300 px-4 py-6 sm:px-6 flex items-stretch w-full cursor-pointer border border-gray-200/80">
                         <div className="flex flex-col justify-center w-full">
                           <span className="text-base sm:text-lg text-gray-500 font-semibold">
                             Inactive API Keys
                           </span>
-                          <span className="text-2xl sm:text-3xl font-bold text-yellow-600">
+                          <span className="text-xl font-semibold text-gray-900">
                             {inactiveKeys}
                           </span>
                         </div>
@@ -1120,9 +1120,9 @@ function APIKeysContent() {
       {/* Add Key Choice Modal */}
       {showAddKeyChoiceModal && (
         <div className="fixed inset-0 z-[210] flex items-center justify-center bg-black/20">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-xs relative animate-fadeIn">
+          <div className="bg-white rounded-xl shadow-2xl p-8 w-full max-w-xs relative animate-fadeIn">
             <button
-              className="absolute top-3 right-3 text-gray-400 hover:text-black text-2xl font-bold"
+              className="text-base font-semibold text-gray-900 absolute top-3 right-3 hover:text-black"
               onClick={() => setShowAddKeyChoiceModal(false)}
               aria-label="Close"
             >
@@ -1158,9 +1158,9 @@ function APIKeysContent() {
       {/* Import Modal */}
       {showImportModal && (
         <div className="fixed inset-0 z-[220] flex items-center justify-center bg-black/20">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md relative animate-fadeIn">
+          <div className="bg-white rounded-xl shadow-2xl p-8 w-full max-w-md relative animate-fadeIn">
             <button
-              className="absolute top-3 right-3 text-gray-400 hover:text-black text-2xl font-bold"
+              className="text-base font-semibold text-gray-900 absolute top-3 right-3 hover:text-black"
               onClick={() => setShowImportModal(false)}
               aria-label="Close"
             >

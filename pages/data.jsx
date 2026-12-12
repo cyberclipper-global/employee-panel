@@ -1,4 +1,5 @@
 import SideMenu from "../components/sidemenu";
+import { PageHeader, Segmented, primaryBtn } from "../components/ui/saas";
 import Header from "../components/header";
 import { useState, useEffect, useRef } from "react";
 import { SidebarProvider } from "../context/SidebarContext";
@@ -438,9 +439,9 @@ function DataContent() {
   }, [error, employeeDataError]);
 
   const getContentMarginLeft = () => {
-    if (!isHydrated) return 270;
+    if (!isHydrated) return 232;
     if (isMobile) return 0;
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   useEffect(() => {
@@ -528,11 +529,11 @@ function DataContent() {
           </div>
         </div>
       )}
-      <div className="bg-[#fbf9f4] min-h-screen flex relative">
+      <div className="bg-[#f7f8fa] min-h-screen flex relative">
         {/* Sidebar for desktop */}
         <div
           className="hidden sm:block fixed top-0 left-0 h-full z-40"
-          style={{ width: 270 }}
+          style={{ width: 232 }}
         >
           <SideMenu />
         </div>
@@ -551,7 +552,7 @@ function DataContent() {
         )}
         {/* Main content area */}
         <div
-          className="flex-1 flex flex-col min-h-screen transition-all duration-300"
+          className="flex-1 min-w-0 flex flex-col min-h-screen transition-all duration-300"
           style={{ marginLeft: getContentMarginLeft() }}
         >
           {/* Header */}
@@ -563,71 +564,36 @@ function DataContent() {
             companyName={user?.company || "company name"}
           />
           <main
-            className="transition-all duration-300 px-2 mt-6 sm:px-8 py-12 md:py-6"
-            style={{ marginLeft: 0, paddingTop: headerHeight + 16 }}
+            className="transition-all duration-300 px-4 sm:px-8 pb-10"
+            style={{ marginLeft: 0, paddingTop: headerHeight + 20 }}
           >
             <div className="max-w-6xl mx-auto">
-              <div className="flex items-center justify-between mb-6">
-                <div>
-                  <h1 className="text-3xl font-extrabold text-[var(--brand-strong)] mb-1">
-                    Data Management
-                  </h1>
-                  <p className="text-gray-500 text-lg">
-                    Manage your data and view analytics here.
-                  </p>
-                </div>
-                {/* Add Data Button */}
-                <div className="flex gap-3">
-                  <button
-                    onClick={() => router.push('/add-documents')}
-                    className="bg-gradient-to-r from-green-500 to-green-700 hover:from-green-600 hover:to-green-800 text-white font-semibold px-6 py-3 rounded-xl shadow-lg transition-all duration-200 flex items-center gap-2"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="w-5 h-5"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M12 4v16m8-8H4"
-                      />
-                    </svg>
-                    Add Data
+              <PageHeader
+                title="Data"
+                subtitle="Images, videos, music, links and documents shared with your team"
+                actions={(
+                  <button onClick={() => router.push('/add-documents')} className={primaryBtn}>
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
+                    Add data
                   </button>
-                </div>
-              </div>
-              {/* Horizontal options bar */}
-              <div className="flex gap-4 mb-8 border-b border-gray-200">
-                {[
-                  { key: "images", label: "Images" },
-                  { key: "videos", label: "Videos" },
-                  { key: "music", label: "Music" },
-                  { key: "links", label: "Links" },
-                  { key: "documents", label: "Documents" },
-                  { key: "favourites", label: "Favourites" },
-                ].map((tab) => (
-                  <button
-                    key={tab.key}
-                    onClick={() => setActiveTab(tab.key)}
-                    className={`px-6 py-3 text-lg font-semibold border-b-2 transition-colors duration-200 focus:outline-none ${
-                      activeTab === tab.key
-                        ? "border-green-500 text-[var(--brand-strong)] bg-white"
-                        : "border-transparent text-gray-500 hover:text-[var(--brand-strong)]"
-                    }`}
-                    style={{
-                      background: activeTab === tab.key ? "#fff" : "#f3f4f6",
-                    }}
-                  >
-                    {tab.label}
-                  </button>
-                ))}
+                )}
+              />
+              <div className="mb-4 max-w-full overflow-x-auto">
+                <Segmented
+                  value={activeTab}
+                  onChange={setActiveTab}
+                  options={[
+                    { value: "images", label: "Images" },
+                    { value: "videos", label: "Videos" },
+                    { value: "music", label: "Music" },
+                    { value: "links", label: "Links" },
+                    { value: "documents", label: "Documents" },
+                    { value: "favourites", label: "Favourites" },
+                  ]}
+                />
               </div>
               {/* Tab content */}
-              <div className="bg-white rounded-2xl shadow border border-gray-100 p-8">
+              <div className="bg-white rounded-xl p-4 sm:p-5 border border-gray-200/80">
                 {activeTab === "images" && (
                   <ImagesSection
                     images={mockImages}
@@ -683,7 +649,7 @@ function DataContent() {
       {/* Delete Confirmation Modal for Documents */}
       {confirmDeleteDoc && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full border-2 border-red-200 flex flex-col items-center">
+          <div className="bg-white rounded-xl shadow-2xl p-8 max-w-sm w-full border-2 border-red-200 flex flex-col items-center">
             <h3 className="text-xl font-bold text-red-600 mb-4">
               Delete Document?
             </h3>
@@ -711,7 +677,7 @@ function DataContent() {
       {/* Delete Confirmation Modal for Media */}
       {confirmDeleteMedia.item && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full border-2 border-red-200 flex flex-col items-center">
+          <div className="bg-white rounded-xl shadow-2xl p-8 max-w-sm w-full border-2 border-red-200 flex flex-col items-center">
             <h3 className="text-xl font-bold text-red-600 mb-4">
               Delete{" "}
               {confirmDeleteMedia.type.charAt(0).toUpperCase() +

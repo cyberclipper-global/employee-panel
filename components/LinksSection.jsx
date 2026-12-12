@@ -175,8 +175,8 @@ export default function LinksSection({ onDelete }) {
   return (
     <div>
       <div className="mb-6 text-left">
-        <h2 className="text-2xl font-bold text-[var(--brand)]">Links</h2>
-        <p className="text-gray-500 text-base mt-1">Access and manage your saved links.</p>
+        <h2 className="text-base font-semibold text-gray-900">Links</h2>
+        <p className="text-sm text-gray-500 mt-0.5">Access and manage your saved links.</p>
       </div>
       {/* Search Bar */}
       <div className="flex justify-between items-center mb-4 flex-col sm:flex-row gap-2">
@@ -186,12 +186,12 @@ export default function LinksSection({ onDelete }) {
             placeholder="Search by link, date, or employee..."
             value={search}
             onChange={e => setSearch(e.target.value)}
-            className="w-full px-4 py-2 rounded-lg shadow border border-green-400 focus:border-green-600 focus:outline-none focus:ring-2 focus:ring-[var(--brand)] bg-gradient-to-r from-white via-[var(--brand-soft-2)] to-white placeholder-gray-600 text-gray-900 transition"
+            className="h-9 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[var(--brand)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)]/20"
           />
         </div>
       </div>
       <div className="overflow-x-auto">
-        <table className="min-w-full bg-white rounded-lg shadow-md">
+        <table className="min-w-full bg-white rounded-lg border border-gray-200/80">
           <thead>
             <tr className="bg-[#f3f4f6] text-[var(--brand)]">
               <th className="py-3 px-4 text-left">S.No</th>
@@ -253,14 +253,14 @@ export default function LinksSection({ onDelete }) {
           </div>
           {/* Notification (top center, always visible) */}
           {notification && (
-            <div className="fixed top-8 left-1/2 -translate-x-1/2 z-[100] bg-gradient-to-r from-[var(--brand)] to-[#a78bfa] text-white px-6 py-3 rounded-xl shadow-xl font-semibold flex items-center gap-2 text-base animate-slideDown">
+            <div className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50">
               <svg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' strokeWidth={2} stroke='currentColor' className='w-6 h-6 text-white'>
                 <path strokeLinecap='round' strokeLinejoin='round' d='M5 13l4 4L19 7' />
               </svg>
               {notification}
             </div>
           )}
-          <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto animate-scaleIn bg-white border border-green-200 rounded-2xl shadow-2xl flex flex-col items-center p-0" style={{animation: 'scaleIn 0.25s cubic-bezier(.4,2,.6,1)'}}>
+          <div className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto animate-scaleIn bg-white border border-green-200 rounded-xl shadow-2xl flex flex-col items-center p-0" style={{animation: 'scaleIn 0.25s cubic-bezier(.4,2,.6,1)'}}>
             {/* Close Button */}
             <button
               className="absolute top-4 right-4 bg-white border border-green-400 rounded-full w-10 h-10 flex items-center justify-center text-2xl text-gray-700 shadow hover:bg-green-50 hover:scale-110 transition-all duration-200 z-10"
@@ -318,7 +318,7 @@ export default function LinksSection({ onDelete }) {
                 Feedback / Message
               </label>
               <textarea
-                className="w-full bg-white border border-green-200 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-green-400 text-gray-700 placeholder-gray-400 shadow-sm transition mb-2"
+                className="w-full bg-white rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-green-400 text-gray-700 placeholder-gray-400 transition mb-2 border border-gray-200/80"
                 placeholder="Leave feedback or message..."
                 value={modal.feedback || ''}
                 onChange={e => setModal(m => ({ ...m, feedback: e.target.value }))}
@@ -329,7 +329,7 @@ export default function LinksSection({ onDelete }) {
             {/* Actions: Submit Feedback and Delete Button in the same row below feedback */}
             <div className="flex gap-3 w-full px-6 mb-8">
               <button
-                className="flex-1 flex items-center justify-center gap-2 bg-white border border-green-400 text-gray-700 rounded-full px-5 py-2 font-bold shadow hover:bg-green-50 active:scale-95 transition-all"
+                className="flex-1 flex items-center justify-center gap-2 bg-white text-gray-700 rounded-full px-5 py-2 font-bold hover:bg-green-50 active:scale-95 transition-all border border-gray-200/80"
                 onClick={handleFeedbackSubmit}
               >
                 <ChatBubbleLeftRightIcon className="w-5 h-5 text-green-400" />
@@ -337,7 +337,7 @@ export default function LinksSection({ onDelete }) {
               </button>
               <button
                 type="button"
-                className="flex-1 flex items-center justify-center gap-2 bg-white border border-green-400 text-red-600 rounded-full px-5 py-2 font-bold shadow hover:bg-red-50 active:scale-95 transition-all text-center"
+                className="flex-1 flex items-center justify-center gap-2 bg-white text-red-600 rounded-full px-5 py-2 font-bold hover:bg-red-50 active:scale-95 transition-all text-center border border-gray-200/80"
                 onClick={() => setConfirmDelete(modal)}
               >
                 <TrashIcon className="w-5 h-5 text-red-400" />
@@ -367,7 +367,7 @@ export default function LinksSection({ onDelete }) {
             {/* Delete Confirmation Modal */}
             {confirmDelete && (
               <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/40">
-                <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full border-2 border-red-200 flex flex-col items-center">
+                <div className="bg-white rounded-xl shadow-2xl p-8 max-w-sm w-full border-2 border-red-200 flex flex-col items-center">
                   <h3 className="text-xl font-bold text-red-600 mb-4">Delete Link?</h3>
                   <p className="text-gray-700 mb-6 text-center">Are you sure you want to delete this link? This action cannot be undone.</p>
                                      <div className="flex gap-4 w-full justify-end">

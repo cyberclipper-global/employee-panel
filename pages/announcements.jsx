@@ -1,4 +1,5 @@
 import SideMenu from "../components/sidemenu";
+import { PageHeader, secondaryBtn } from "../components/ui/saas";
 import Header from "../components/header";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { SidebarProvider } from "../context/SidebarContext";
@@ -146,9 +147,9 @@ function AnnouncementsContent() {
   }, [error]);
 
   const getContentMarginLeft = () => {
-    if (!isHydrated) return 270;
+    if (!isHydrated) return 232;
     if (isMobile) return 0;
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   useEffect(() => {
@@ -234,11 +235,11 @@ function AnnouncementsContent() {
           </div>
         </div>
       )}
-      <div className="bg-[#fbf9f4] min-h-screen flex relative font-manrope">
+      <div className="bg-[#f7f8fa] min-h-screen flex relative">
         {/* Sidebar for desktop */}
         <div
           className="hidden sm:block fixed top-0 left-0 h-full z-40"
-          style={{ width: 270 }}
+          style={{ width: 232 }}
         >
           <SideMenu />
         </div>
@@ -278,26 +279,21 @@ function AnnouncementsContent() {
               paddingTop: Math.max(headerHeight, 72) + 16,
             }}
           >
-            <div className="pl-4">
-              {/* Announcements List */}
+            <div className="max-w-6xl mx-auto">
               <div className="space-y-4">
-              <h1 className="text-3xl font-bold text-green-500 mb-2">
-                  All Announcements
-              </h1>
-              <p className="text-gray-500 text-lg mb-8">
-                  Stay updated with the latest news and important information for all employees.
-                </p>
-              
-              {/* Mark All as Read Button */}
-              <div className="flex justify-end mb-4">
-                <button
-                  className="bg-green-500 text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-600 transition-colors"
-                  onClick={markAllAsRead}
-                  disabled={announcements.every(a => readStatus[a.id])}
-                >
-                  Mark All as Read
-                </button>
-              </div>
+              <PageHeader
+                title="Announcements"
+                subtitle="Latest news and important information for all employees"
+                actions={(
+                  <button
+                    className={secondaryBtn}
+                    onClick={markAllAsRead}
+                    disabled={announcements.every(a => readStatus[a.id])}
+                  >
+                    Mark all as read
+                  </button>
+                )}
+              />
 
                 {loadingAnnouncements ? (
                   <div className="flex justify-center items-center py-12">
@@ -401,7 +397,7 @@ function AnnouncementsContent() {
                     </span>
                   </div>
                 </div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-2">
+                <h2 className="text-base font-semibold text-gray-900 mb-2">
                   {selectedAnnouncement.title}
                 </h2>
                 {selectedAnnouncement.subtitle && (

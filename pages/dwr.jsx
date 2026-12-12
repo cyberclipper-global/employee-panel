@@ -82,9 +82,9 @@ export default function DwrPage() {
   }, []);
 
   const getContentMarginLeft = () => {
-    if (!isHydrated) return 270;
+    if (!isHydrated) return 232;
     if (isMobile) return 0;
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   const isEditable = () => {
@@ -100,9 +100,9 @@ export default function DwrPage() {
         <title>Daily Work Report</title>
       </Head>
 
-      <div className="bg-[#fbf9f4] min-h-screen flex relative">
+      <div className="bg-[#f7f8fa] min-h-screen flex relative">
         {/* Sidebar for desktop */}
-        <div className="hidden sm:block fixed top-0 left-0 h-full z-40" style={{ width: 270 }}>
+        <div className="hidden sm:block fixed top-0 left-0 h-full z-40" style={{ width: 232 }}>
           <SideMenu />
         </div>
 
@@ -118,19 +118,18 @@ export default function DwrPage() {
         <div className="flex-1 flex flex-col min-h-screen transition-all duration-300" style={{ marginLeft: getContentMarginLeft() }}>
           <Header ref={headerRef} onMobileSidebarToggle={() => setMobileSidebarOpen(v => !v)} mobileSidebarOpen={mobileSidebarOpen} />
 
-          <main className="transition-all duration-300 px-2 sm:px-8 py-12 md:py-6" style={{ marginLeft: 0, paddingTop: headerHeight + 16 }}>
+          <main className="transition-all duration-300 px-4 sm:px-8 pb-10" style={{ marginLeft: 0, paddingTop: headerHeight + 20 }}>
             <div className="max-w-6xl mx-auto">
               {/* Page content */}
               <div className="max-w-4xl mx-auto">
                 <div className="mb-6 flex items-start justify-between gap-4">
                   <div>
-                    <h1 className="text-3xl text-[var(--brand-strong)] font-extrabold leading-tight">Intern Management</h1>
-                    <p className="mt-1 text-lg text-gray-700 font-semibold">Daily Work Report — {dateKey}</p>
-                    <p className="mt-2 text-sm text-gray-500">Submit a brief list of things you completed today.</p>
+                    <h1 className="text-xl font-semibold text-gray-900 leading-tight">Daily Work Report</h1>
+                    <p className="mt-0.5 text-sm text-gray-500">{dateKey} · Submit a brief list of things you completed today.</p>
                   </div>
                   <div className="flex items-center gap-3">
                     <button
-                      className="inline-flex items-center gap-2 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md shadow"
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
                       onClick={() => setShowModal(true)}
                     >
                       {dwrDoc ? (isEditable() ? 'Edit DWR' : 'View DWR') : 'Add DWR'}
@@ -139,9 +138,9 @@ export default function DwrPage() {
                 </div>
 
                 {loading ? (
-                  <div className="p-8 bg-white rounded-2xl shadow text-center">Loading...</div>
+                  <div className="p-8 bg-white rounded-xl text-center border border-gray-200/80">Loading...</div>
                 ) : dwrDoc ? (
-                  <div className="bg-white rounded-2xl shadow p-6">
+                  <div className="bg-white rounded-xl p-6 border border-gray-200/80">
                     <div className="flex items-center justify-between mb-4">
                       <div className="text-sm text-gray-500">Submitted: {dwrDoc.createdAt ? new Date(dwrDoc.createdAt).toLocaleString() : '-'}</div>
                       {!isEditable() && (
@@ -152,7 +151,7 @@ export default function DwrPage() {
                       {(dwrDoc.points || []).map((pt, i) => {
                         const item = (typeof pt === 'string') ? { text: pt, link: '' } : pt || { text: '', link: '' };
                         return (
-                          <li key={i} className="flex items-start gap-3 bg-white border-l-4 border-green-200 p-4 rounded-md shadow-sm">
+                          <li key={i} className="flex items-start gap-3 bg-white border-l-4 p-4 rounded-md border border-gray-200/80">
                             <div className="w-8 h-8 rounded-full bg-green-50 text-green-700 flex items-center justify-center font-semibold">{i + 1}</div>
                             <div className="flex-1">
                               <div className="text-gray-900 text-base leading-relaxed font-medium">{item.text}</div>
@@ -168,10 +167,10 @@ export default function DwrPage() {
                     </ul>
                   </div>
                 ) : (
-                  <div className="bg-white rounded-2xl shadow p-8 text-center">
+                  <div className="bg-white rounded-xl p-8 text-center border border-gray-200/80">
                     <p className="text-gray-800 mb-3 text-lg">You haven't submitted your Daily Work Report for today yet.</p>
                     <p className="text-sm text-gray-500 mb-6">Click the button above to add your DWR. Keep each item short — one-line tasks work best.</p>
-                    <button onClick={() => setShowModal(true)} className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md shadow">Add DWR</button>
+                    <button onClick={() => setShowModal(true)} className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50">Add DWR</button>
                   </div>
                 )}
               </div>

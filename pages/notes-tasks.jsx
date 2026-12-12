@@ -6,7 +6,11 @@ import { useRouter } from "next/router";
 import { useSidebar } from "../context/SidebarContext";
 import { useUserInfo } from "../context/UserInfoContext";
 import Loader from "../loader/Loader";
-import { Search, Filter, Plus, Package, Trash2 } from "lucide-react";
+import { Search, Filter, Plus, Package, Trash2, Pen } from "lucide-react";
+import { PageHeader, KpiStrip, Toolbar, SearchInput, selectCls, primaryBtn, tableWrap, tableCls, theadCls, thCls, tbodyCls, tdCls, rowCls, Chip, IconBtn, EmptyRow } from "../components/ui/saas";
+
+const PRIORITY_TONE = { High: "danger", Medium: "warn", Low: "neutral" };
+const TASK_STATUS_TONE = { Completed: "success", Ongoing: "info", Postponed: "warn", Pending: "neutral" };
 import Head from "next/head";
 import useNotesTasks from "../hooks/useNotesTasks";
 import { storage } from "../firebase";
@@ -243,12 +247,12 @@ function NotesTasksContent() {
   // Responsive marginLeft for content (matches header)
   const getContentMarginLeft = () => {
     if (!isHydrated) {
-      return 270; // Default to expanded sidebar during SSR
+      return 232; // Default to expanded sidebar during SSR
     }
     if (isMobile) {
       return 0;
     }
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   // Dynamically set main content top padding to header height
@@ -302,11 +306,11 @@ function NotesTasksContent() {
   return (
     <>
       <Head>
-        <style>{`html,body{background-color:#fbf9f4 !important;}`}</style>
+        <style>{`html,body{background-color:#f7f8fa !important;}`}</style>
       </Head>
       {notification.show && (
         <div className="fixed top-8 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300">
-          <div className="bg-gradient-to-r from-red-500 to-pink-500 text-white px-7 py-3 rounded-xl shadow-xl font-semibold flex items-center gap-2 text-lg animate-slideDown">
+          <div className="bg-red-600 px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium text-white flex items-center gap-2 animate-slideDown">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               fill="none"
@@ -330,7 +334,7 @@ function NotesTasksContent() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/10 backdrop-blur">
           <div className="relative w-full max-w-xl mx-auto bg-white rounded-xl shadow-2xl p-6 overflow-y-auto max-h-[90vh] border-2 border-green-500">
             <button
-              className="absolute top-3 right-3 text-gray-400 hover:text-black text-2xl font-bold"
+              className="text-base font-semibold text-gray-900 absolute top-3 right-3 hover:text-black"
               onClick={() => setShowAddTaskModal(false)}
               aria-label="Close"
             >
@@ -338,7 +342,7 @@ function NotesTasksContent() {
             </button>
             <div className="flex flex-col items-center mb-2">
           
-              <h2 className="text-3xl font-bold mb-4 text-green-600">Add New Task</h2>
+              <h2 className="text-xl font-semibold text-gray-900 mb-1">Add New Task</h2>
             </div>
             <form className="flex flex-col gap-4" onSubmit={handleAddTask}>
               <div>
@@ -460,7 +464,7 @@ function NotesTasksContent() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/10 backdrop-blur">
           <div className="relative w-full max-w-xl mx-auto bg-white rounded-xl shadow-2xl p-6 overflow-y-auto max-h-[90vh] border-2 border-green-500">
             <button
-              className="absolute top-3 right-3 text-gray-400 hover:text-black text-2xl font-bold"
+              className="text-base font-semibold text-gray-900 absolute top-3 right-3 hover:text-black"
               onClick={() => {
                 setShowUpdateTaskModal(false);
                 setEditTaskId(null);
@@ -573,7 +577,7 @@ function NotesTasksContent() {
               &times;
             </button>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-2xl font-bold text-green-700">Task Details</h2>
+              <h2 className="text-base font-semibold text-gray-900">Task Details</h2>
               <EditToggle value={editMode} onChange={setEditMode} />
             </div>
             <form
@@ -789,11 +793,11 @@ function NotesTasksContent() {
           </div>
         </div>
       )}
-      <div className="bg-[#fbf9f4] min-h-screen flex relative font-manrope">
+      <div className="bg-[#f7f8fa] min-h-screen flex relative">
         {/* Sidebar for desktop */}
         <div
           className="hidden sm:block fixed top-0 left-0 h-full z-40"
-          style={{ width: 270 }}
+          style={{ width: 232 }}
         >
           <SideMenu />
         </div>
@@ -812,7 +816,7 @@ function NotesTasksContent() {
         )}
         {/* Main content area */}
         <div
-          className="flex-1 flex flex-col min-h-screen transition-all duration-300"
+          className="flex-1 min-w-0 flex flex-col min-h-screen transition-all duration-300"
           style={{ marginLeft: getContentMarginLeft() }}
         >
           {/* Header */}
@@ -824,327 +828,98 @@ function NotesTasksContent() {
             companyName={user?.company || "company name"}
           />
           <main
-            className="transition-all duration-300 pl-0 pr-2 sm:pl-2 sm:pr-8 py-12 md:py-6"
+            className="transition-all duration-300 px-4 sm:px-8 pb-10"
             style={{
               marginLeft: 0,
-              paddingTop: Math.max(headerHeight, 72) + 16,
+              paddingTop: Math.max(headerHeight, 56) + 12,
             }}
           >
-            <div className="pl-4">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
-                <div>
-                  <h1 className="text-3xl text-[var(--brand-strong)] font-bold">
-                    Notes and Tasks
-                  </h1>
-                  <p className="text-gray-500 mb-6">
-                    Manage your tasks and track progress
-                  </p>
-                </div>
-                <button
-                  className="w-full sm:w-auto bg-[var(--brand-strong)] hover:bg-[var(--brand)] text-white font-semibold px-5 py-2 rounded-lg shadow flex items-center justify-center gap-2"
-                  aria-label="Add Task"
-                  onClick={() => setShowAddTaskModal(true)}
-                >
-                  <svg
-                    className="w-5 h-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M12 4v16m8-8H4"
-                    />
-                  </svg>
-                  Add Task
-                </button>
-              </div>
-              {/* Task Summary Box */}
-              <div className="mt-6 mb-8">
-                <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-4 gap-3">
-                  {/* Total Tasks */}
-                  <div className="flex-1 min-w-[140px] max-w-[180px] bg-white rounded-xl shadow border border-gray-100 hover:bg-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 px-3 py-3 flex items-stretch w-full cursor-pointer">
-                    <div className="flex flex-col justify-center w-full">
-                      <span className="text-base text-gray-500 font-semibold">
-                        Total Tasks
-                      </span>
-                      <span className="text-xl font-bold text-green-600">
-                        {tasks.length}
-                      </span>
-                    </div>
-                    <div className="p-1 bg-green-100 rounded-lg self-center ml-2">
-                      <Package size={18} className="text-green-600" />
-                    </div>
-                  </div>
-                  {/* Low Priority */}
-                  <div className="flex-1 min-w-[140px] max-w-[180px] bg-white rounded-xl shadow border border-gray-100 hover:bg-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 px-3 py-3 flex items-stretch w-full cursor-pointer">
-                    <div className="flex flex-col justify-center w-full">
-                      <span className="text-base text-gray-500 font-semibold">
-                        Low Priority
-                      </span>
-                      <span className="text-xl font-bold text-green-600">
-                        {tasks.filter((t) => t.priority === "Low").length}
-                      </span>
-                    </div>
-                    <div className="p-1 bg-green-100 rounded-lg self-center ml-2">
-                      <Package size={18} className="text-green-600" />
-                    </div>
-                  </div>
-                  {/* Medium Priority */}
-                  <div className="flex-1 min-w-[140px] max-w-[180px] bg-white rounded-xl shadow border border-gray-100 hover:bg-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 px-3 py-3 flex items-stretch w-full cursor-pointer">
-                    <div className="flex flex-col justify-center w-full">
-                      <span className="text-base text-gray-500 font-semibold">
-                        Medium Priority
-                      </span>
-                      <span className="text-xl font-bold text-orange-500">
-                        {tasks.filter((t) => t.priority === "Medium").length}
-                      </span>
-                    </div>
-                    <div className="p-1 bg-orange-100 rounded-lg self-center ml-2">
-                      <Package size={18} className="text-orange-500" />
-                    </div>
-                  </div>
-                  {/* High Priority */}
-                  <div className="flex-1 min-w-[140px] max-w-[180px] bg-white rounded-xl shadow border border-gray-100 hover:bg-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 px-3 py-3 flex items-stretch w-full cursor-pointer">
-                    <div className="flex flex-col justify-center w-full">
-                      <span className="text-base text-gray-500 font-semibold">
-                        High Priority
-                      </span>
-                      <span className="text-xl font-bold text-red-600">
-                        {tasks.filter((t) => t.priority === "High").length}
-                      </span>
-                    </div>
-                    <div className="p-1 bg-red-100 rounded-lg self-center ml-2">
-                      <Package size={18} className="text-red-600" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-              {/* Search and Filter Controls */}
-              <div className="mt-8 mb-8 bg-white rounded-xl shadow border border-gray-100 p-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                <div className="relative flex-1">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                    <Search size={20} />
-                  </span>
-                  <input
-                    type="text"
-                    placeholder="Search tasks..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value.trim())}
-                    className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-gray-900 placeholder:text-gray-400"
-                  />
-                </div>
-                <div className="relative w-full sm:w-48">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
-                    <Filter size={20} />
-                  </span>
-                  <select
-                    className="w-full pl-12 pr-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[var(--brand)] text-gray-900 bg-white appearance-none"
-                    value={priorityFilter}
-                    onChange={(e) => setPriorityFilter(e.target.value)}
-                  >
-                    <option value="All">All</option>
-                    <option value="Low">Low</option>
-                    <option value="Medium">Medium</option>
-                    <option value="High">High</option>
-                  </select>
-                </div>
-              </div>
-              {/* Tasks Table (Desktop/Tablet) */}
-              <div className="hidden sm:block mt-8 overflow-x-auto">
-                <table className="min-w-full bg-white rounded-2xl shadow border border-gray-100 text-base">
-                  <thead className="bg-gray-200">
-                    <tr>
-                      <th className="px-4 py-3 text-left text-base font-bold text-gray-700 uppercase tracking-wider">S.No</th>
-                      <th className="px-4 py-3 text-left text-base font-bold text-black uppercase tracking-wider">Task</th>
-                      <th className="px-4 py-3 text-left text-base font-bold text-gray-700 uppercase tracking-wider">Description</th>
-                      <th className="px-4 py-3 text-left text-base font-bold text-gray-700 uppercase tracking-wider">Priority</th>
-                      <th className="px-4 py-3 text-left text-base font-bold text-gray-700 uppercase tracking-wider">Status</th>
-                      <th className="px-4 py-3 text-left text-base font-bold text-gray-700 uppercase tracking-wider">Due Date</th>
-                      <th className="px-4 py-3 text-center text-base font-bold text-gray-700 uppercase tracking-wider">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody className="bg-white divide-y divide-gray-200 text-lg">
-                    {filteredTasks.map((task, idx) => (
-                      <tr
-                        key={task.id}
-                        className="border-t border-gray-100 text-gray-900 hover:bg-gray-50 transition-colors cursor-pointer h-16"
-                        onClick={() => {
-                          setSelectedTask(task);
-                          setShowTaskDetailModal(true);
-                        }}
-                      >
-                        <td className="px-4 py-3 whitespace-nowrap font-bold text-gray-500">{idx + 1}</td>
-                        <td className="px-4 py-3 whitespace-nowrap font-bold text-black">{task.task}</td>
-                        <td className="px-4 py-3 whitespace-nowrap text-gray-500">{task.description.length > 45 ? task.description.slice(0, 45) + "..." : task.description}</td>
-                        <td className="px-4 py-3 whitespace-nowrap">
-                          <span
-                            className={
-                              `px-3 py-1 rounded-full text-xs font-semibold ` +
-                              (task.priority === "High"
-                                ? "bg-red-100 text-red-700"
-                                : task.priority === "Medium"
-                                ? "bg-orange-100 text-orange-500"
-                                : task.priority === "Low"
-                                ? "bg-green-100 text-green-600"
-                                : "bg-gray-100 text-gray-900")
-                            }
-                          >
-                            {task.priority}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap">
-                          <span
-                            className={
-                              `px-3 py-1 rounded-full text-xs font-semibold ` +
-                              (task.status === "Completed"
-                                ? "bg-green-100 text-green-700"
-                                : task.status === "Ongoing"
-                                ? "bg-green-100 text-green-700"
-                                : task.status === "Postponed"
-                                ? "bg-yellow-100 text-yellow-700"
-                                : "bg-gray-100 text-gray-900")
-                            }
-                          >
-                            {task.status || "Pending"}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap text-gray-500">{task.dueDate}</td>
-                        <td
-                          className="px-4 py-3 whitespace-nowrap text-center flex items-center justify-center gap-3"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          <button
-                            className="text-green-500 hover:text-green-700"
-                            title="Update Task"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setSelectedTask(task);
-                              setShowTaskDetailModal(true);
-                              // Do not set editMode true automatically
-                            }}
-                          >
-                            <svg
-                              className="w-7 h-7"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2"
-                              viewBox="0 0 24 24"
-                            >
-                              <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M15.232 5.232l3.536 3.536M9 13l6-6 3 3-6 6H9v-3z"
-                              />
-                            </svg>
-                          </button>
-                          <button
-                            className="text-red-500 hover:text-red-700"
-                            title="Delete Task"
-                            onClick={() => {
-                              setDeleteTaskId(task.id);
-                              setShowDeleteConfirm(true);
-                            }}
-                          >
-                            <Trash2 className="w-5 h-5" />
-                          </button>
-                        </td>
+            <div className="mx-auto max-w-6xl">
+              <PageHeader
+                title="Notes and tasks"
+                subtitle="Your own to-do list: notes, links and deadlines"
+                actions={
+                  <button className={primaryBtn} aria-label="Add Task" onClick={() => setShowAddTaskModal(true)}>
+                    <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
+                    Add task
+                  </button>
+                }
+              />
+              <KpiStrip
+                items={[
+                  { label: 'Total tasks', value: tasks.length },
+                  { label: 'High priority', value: tasks.filter((t) => t.priority === 'High').length, tone: tasks.some((t) => t.priority === 'High') ? 'danger' : undefined },
+                  { label: 'Medium priority', value: tasks.filter((t) => t.priority === 'Medium').length, tone: tasks.some((t) => t.priority === 'Medium') ? 'warn' : undefined },
+                  { label: 'Low priority', value: tasks.filter((t) => t.priority === 'Low').length },
+                ]}
+              />
+              <Toolbar>
+                <SearchInput placeholder="Search tasks" value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} />
+                <select className={selectCls} value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)} aria-label="Priority">
+                  <option value="All">All priorities</option>
+                  <option value="Low">Low</option>
+                  <option value="Medium">Medium</option>
+                  <option value="High">High</option>
+                </select>
+              </Toolbar>
+
+              <div className={tableWrap}>
+                <div className="hidden overflow-x-auto sm:block">
+                  <table className={tableCls}>
+                    <thead className={theadCls}>
+                      <tr>
+                        <th className={`${thCls} w-12`}>#</th>
+                        <th className={thCls}>Task</th>
+                        <th className={thCls}>Description</th>
+                        <th className={thCls}>Priority</th>
+                        <th className={thCls}>Status</th>
+                        <th className={thCls}>Due</th>
+                        <th className={`${thCls} text-right`}>Actions</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              {/* Card-based Task List (Mobile) */}
-              <div className="sm:hidden mt-8">
-                {filteredTasks.length === 0 ? (
-                  <div className="text-center text-gray-500 text-lg">
-                    No tasks found.
-                  </div>
-                ) : (
-                  filteredTasks.map((task, idx) => (
-                    <div
-                      key={task.id}
-                      className="bg-white rounded-xl shadow border border-gray-100 p-6 mb-6 flex flex-col cursor-pointer hover:bg-gray-50 transition-colors"
-                      onClick={() => {
-                        setSelectedTask(task);
-                        setShowTaskDetailModal(true);
-                      }}
-                    >
-                      <div className="flex justify-between items-center mb-2">
-                        <span className="font-bold text-black">{idx + 1}. {task.task}</span>
-                        <span
-                          className={
-                            "px-3 py-1 rounded-full text-xs font-semibold " +
-                            (task.priority === "High"
-                              ? "bg-red-100 text-red-700"
-                              : task.priority === "Medium"
-                              ? "bg-orange-100 text-orange-500"
-                              : "bg-green-100 text-green-600")
-                          }
-                        >
-                          {task.priority}
-                        </span>
+                    </thead>
+                    <tbody className={tbodyCls}>
+                      {filteredTasks.length === 0 ? (
+                        <EmptyRow colSpan={7}>No tasks found.</EmptyRow>
+                      ) : filteredTasks.map((task, idx) => {
+                        const overdue = task.dueDate && task.status !== 'Completed' && task.dueDate < new Date().toISOString().slice(0, 10);
+                        return (
+                          <tr key={task.id} className={`${rowCls} cursor-pointer`} onClick={() => { setSelectedTask(task); setShowTaskDetailModal(true); }}>
+                            <td className={`${tdCls} text-gray-400 tabular-nums`}>{idx + 1}</td>
+                            <td className={`${tdCls} max-w-[220px] truncate font-medium text-gray-900`}>{task.task}</td>
+                            <td className={`${tdCls} max-w-[360px] truncate text-gray-500`} title={task.description || ''}>{task.description || '—'}</td>
+                            <td className={tdCls}><Chip tone={PRIORITY_TONE[task.priority] || 'neutral'}>{task.priority || '—'}</Chip></td>
+                            <td className={tdCls}><Chip tone={TASK_STATUS_TONE[task.status || 'Pending'] || 'neutral'}>{task.status || 'Pending'}</Chip></td>
+                            <td className={`${tdCls} tabular-nums ${overdue ? 'font-medium text-red-600' : 'text-gray-500'}`}>{task.dueDate || '—'}</td>
+                            <td className={`${tdCls} text-right`} onClick={(e) => e.stopPropagation()}>
+                              <IconBtn title="Update task" onClick={() => { setSelectedTask(task); setShowTaskDetailModal(true); }}><Pen /></IconBtn>
+                              <IconBtn danger title="Delete task" onClick={() => { setDeleteTaskId(task.id); setShowDeleteConfirm(true); }}><Trash2 /></IconBtn>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                {/* Mobile list */}
+                <div className="divide-y divide-gray-100 sm:hidden">
+                  {filteredTasks.length === 0 ? (
+                    <div className="py-10 text-center text-sm text-gray-400">No tasks found.</div>
+                  ) : filteredTasks.map((task) => (
+                    <div key={task.id} className="flex cursor-pointer items-center gap-3 px-4 py-3 hover:bg-gray-50" onClick={() => { setSelectedTask(task); setShowTaskDetailModal(true); }}>
+                      <div className="min-w-0 flex-1">
+                        <div className="truncate text-sm font-medium text-gray-900">{task.task}</div>
+                        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-gray-500">
+                          <Chip tone={PRIORITY_TONE[task.priority] || 'neutral'}>{task.priority || '—'}</Chip>
+                          <Chip tone={TASK_STATUS_TONE[task.status || 'Pending'] || 'neutral'}>{task.status || 'Pending'}</Chip>
+                          {task.dueDate && <span>Due {task.dueDate}</span>}
+                        </div>
                       </div>
-                      <div className="flex gap-2 mb-2">
-                        <span
-                          className={
-                            "px-3 py-1 rounded-full text-xs font-semibold " +
-                            (task.status === "Completed"
-                              ? "bg-green-100 text-green-700"
-                              : task.status === "Ongoing"
-                              ? "bg-green-100 text-green-700"
-                              : task.status === "Postponed"
-                              ? "bg-yellow-100 text-yellow-700"
-                              : "bg-gray-100 text-gray-900")
-                          }
-                        >
-                          {task.status || "Pending"}
-                        </span>
-                      </div>
-                      <div className="text-gray-500 text-sm mb-2">
-                        Due: {task.dueDate}
-                      </div>
-                      <div className="flex gap-3 self-end">
-                        <button
-                          className="text-green-500 hover:text-green-700"
-                          title="Update Task"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedTask(task);
-                            setShowTaskDetailModal(true);
-                            // Do not set editMode true automatically
-                          }}
-                        >
-                          <svg
-                            className="w-7 h-7"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M15.232 5.232l3.536 3.536M9 13l6-6 3 3-6 6H9v-3z"
-                            />
-                          </svg>
-                        </button>
-                        <button
-                          className="text-red-500 hover:text-red-700"
-                          title="Delete Task"
-                          onClick={() => {
-                            setDeleteTaskId(task.id);
-                            setShowDeleteConfirm(true);
-                          }}
-                        >
-                          <Trash2 className="w-5 h-5" />
-                        </button>
+                      <div onClick={(e) => e.stopPropagation()}>
+                        <IconBtn danger title="Delete task" onClick={() => { setDeleteTaskId(task.id); setShowDeleteConfirm(true); }}><Trash2 /></IconBtn>
                       </div>
                     </div>
-                  ))
-                )}
+                  ))}
+                </div>
               </div>
             </div>
           </main>

@@ -110,10 +110,10 @@ const EmployeeCard = ({ user }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl border border-green-100 transform hover:-translate-y-1">
+    <div className="overflow-hidden rounded-xl border border-gray-200/80 bg-white">
       {/* Notification Popup */}
       {notification.show && (
-        <div className={`fixed top-8 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 ${notification.type === 'success' ? 'bg-[var(--brand-active)]' : 'bg-gradient-to-r from-red-500 to-pink-500'} text-white px-7 py-3 rounded-xl shadow-xl font-semibold flex items-center gap-2 text-lg animate-slideDown`}>
+        <div className={`fixed top-8 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300 ${notification.type === 'success' ? 'bg-[var(--brand-active)]' : 'bg-red-600'} text-white px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium flex items-center gap-2 animate-slideDown`}>
           {notification.type === 'success' ? (
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6 text-white">
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -126,112 +126,60 @@ const EmployeeCard = ({ user }) => {
           {notification.message}
         </div>
       )}
-      <div className="bg-gradient-to-r from-[var(--brand-active)] to-[var(--brand-active)] p-4 flex justify-between items-center">
-        <h3 className="text-white font-bold text-xl">Employee Profile</h3>
-        <div className="bg-white/20 text-white text-xs px-3 py-1 rounded-full">
-          {user.department || 'Department'}
+      <div className="flex items-center gap-4 px-4 py-4">
+        <div className="relative group shrink-0">
+          {previewImage ? (
+            <img src={previewImage} alt="Profile" className="h-14 w-14 rounded-full border border-gray-200 object-cover" />
+          ) : (
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--brand-soft)] text-lg font-semibold text-[var(--brand-ink)]">
+              {`${(user.firstName || "?")[0]}${(user.lastName || "")[0] || ""}`.toUpperCase()}
+            </div>
+          )}
+          <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+              <path strokeLinecap="round" strokeLinejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <input
+            type="file"
+            accept="image/*"
+            title={isUploading ? "Uploading…" : "Change photo"}
+            className="absolute inset-0 cursor-pointer opacity-0"
+            onChange={(e) => {
+              const file = e.target.files[0];
+              if (file) handleImageUpload(file);
+            }}
+          />
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-base font-semibold text-gray-900">{`${user.firstName || ''} ${user.lastName || ''}`}</div>
+          <div className="truncate text-sm text-gray-500">{[user.role || 'Employee', user.department].filter(Boolean).join(' · ')}</div>
         </div>
       </div>
-      
-      <div className="p-6">
-        <div className="flex items-center mb-6">
-          <div className="relative group">
-            {previewImage ? (
-              <img
-                src={previewImage}
-                alt="Profile Picture"
-                className="w-16 h-16 rounded-full object-cover"
-              />
-            ) : (
-              <svg
-                className="w-16 h-16 text-gray-400"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M5.121 17.804A13.937 13.937 0 0112 15c2.5 0 4.847.655 6.879 1.804M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-              </svg>
-            )}
-            <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-full bg-black bg-opacity-40">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6 text-white"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                />
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-              </svg>
-            </div>
-            <input
-              type="file"
-              accept="image/*"
-              className="absolute inset-0 opacity-0 cursor-pointer"
-              onChange={(e) => {
-                const file = e.target.files[0];
-                if (file) {
-                  handleImageUpload(file);
-                }
-              }}
-            />
-          </div>
-         
-          {/* Camera icon is now integrated with the profile SVG above */}
-          
-          <div className="ml-6">
-            <h2 className="text-2xl font-bold text-gray-800">{`${user.firstName || ''} ${user.lastName || ''}`}</h2>
-            <p className="font-medium" style={{color: 'var(--brand-active)'}}>{user.role || 'Employee'}</p>
-          </div>
+      <dl className="grid grid-cols-2 border-t border-gray-100 sm:grid-cols-4">
+        <div className="min-w-0 px-4 py-3">
+          <dt className="text-xs text-gray-500">Employee ID</dt>
+          <dd className="mt-0.5 flex items-center gap-1.5 text-sm font-medium text-gray-900">
+            <span className="truncate font-mono">{user.id}</span>
+            <button type="button" className="shrink-0 rounded p-0.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700" onClick={handleCopy} title="Copy Employee ID">
+              <FiCopy size={14} />
+            </button>
+          </dd>
         </div>
-        
-        <div className="grid grid-cols-2 gap-4 mb-6">
-          <div className="bg-gray-50 p-3 rounded-lg flex flex-col items-start">
-            <span className="text-xs text-gray-500 font-semibold uppercase mb-1">Employee ID</span>
-            <div className="flex items-center">
-              <span className="text-lg font-bold text-gray-800">{user.id}</span>
-              <button
-                className="copy-btn flex mx-3 items-center justify-center bg-transparent border-none shadow-none p-0 text-[var(--brand-active)] focus:outline-none"
-                onClick={handleCopy}
-                title="Copy Employee ID"
-                style={{ background: 'none', border: 'none', boxShadow: 'none' }}
-              >
-                <FiCopy size={20} color="var(--brand-active)" />
-              </button>
-            </div>
-          </div>
-          
-          <div className="bg-gray-50 p-3 rounded-lg">
-            <p className="text-xs text-gray-500 font-semibold uppercase">Email</p>
-            <p className="text-gray-800 font-medium truncate">{user.email || 'N/A'}</p>
-          </div>
-          <div className="bg-gray-50 p-3 rounded-lg">
-            <p className="text-xs text-gray-500 font-semibold uppercase">Company</p>
-            <p className="text-gray-800 font-bold">{user.companyName || 'CyberClipper'}</p>
-          </div>
-          <div className="bg-gray-50 p-3 rounded-lg">
-            <p className="text-xs text-gray-500 font-semibold uppercase">Date Joined</p>
-            <p className="text-gray-800 font-bold">{formatDate(user.dateJoined)}</p>
-          </div>
+        <div className="min-w-0 border-l border-gray-100 px-4 py-3">
+          <dt className="text-xs text-gray-500">Email</dt>
+          <dd className="mt-0.5 truncate text-sm font-medium text-gray-900">{user.email || 'N/A'}</dd>
         </div>
-        
-      </div>
+        <div className="min-w-0 border-t border-gray-100 px-4 py-3 sm:border-l sm:border-t-0">
+          <dt className="text-xs text-gray-500">Company</dt>
+          <dd className="mt-0.5 truncate text-sm font-medium text-gray-900">{user.companyName || 'CyberClipper'}</dd>
+        </div>
+        <div className="min-w-0 border-l border-t border-gray-100 px-4 py-3 sm:border-t-0">
+          <dt className="text-xs text-gray-500">Date joined</dt>
+          <dd className="mt-0.5 truncate text-sm font-medium text-gray-900">{formatDate(user.dateJoined)}</dd>
+        </div>
+      </dl>
     </div>
   );
 };

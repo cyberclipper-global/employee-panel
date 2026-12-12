@@ -356,6 +356,8 @@ function Workspace() {
   const taskId = typeof router.query.task === 'string' ? router.query.task : '';
   const [tab, setTab] = useState('leads');
   useEffect(() => { if (taskId) setTab('tasks'); }, [taskId]);
+  const tabParam = typeof router.query.tab === 'string' ? router.query.tab : '';
+  useEffect(() => { if (['leads', 'followups', 'calls', 'tasks'].includes(tabParam)) setTab(tabParam); }, [tabParam]);
   const openTask = (id) => router.push({ pathname: router.pathname, query: { ...router.query, task: id } }, undefined, { shallow: true });
   const closeTask = () => { const { task, ...rest } = router.query; router.push({ pathname: router.pathname, query: rest }, undefined, { shallow: true }); };
   const [openId, setOpenId] = useState(null);
@@ -416,11 +418,11 @@ export default function MyLeadsPage() {
     window.addEventListener('resize', update);
     return () => window.removeEventListener('resize', update);
   }, []);
-  const marginLeft = !isHydrated ? 270 : isMobile ? 0 : isOpen ? 270 : 64;
+  const marginLeft = !isHydrated ? 270 : isMobile ? 0 : isOpen ? 232 : 64;
 
   return (
     <div className="bg-[#f7f8fa] min-h-screen flex relative">
-      <div className="hidden sm:block fixed top-0 left-0 h-full z-40" style={{ width: 270 }}><SideMenu /></div>
+      <div className="hidden sm:block fixed top-0 left-0 h-full z-40" style={{ width: 232 }}><SideMenu /></div>
       {mobileSidebarOpen && (
         <div className="sm:hidden fixed inset-0 z-50 bg-white">
           <button className="absolute top-4 right-4 z-60 text-3xl text-gray-500" aria-label="Close sidebar" onClick={() => setMobileSidebarOpen(false)}>&times;</button>

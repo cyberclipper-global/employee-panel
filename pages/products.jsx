@@ -155,12 +155,12 @@ function ProductsContent() {
   // Responsive marginLeft for content (matches header)
   const getContentMarginLeft = () => {
     if (!isHydrated) {
-      return 270; // Default to expanded sidebar during SSR
+      return 232; // Default to expanded sidebar during SSR
     }
     if (isMobile) {
       return 0;
     }
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   // Dynamically set main content top padding to header height
@@ -222,7 +222,7 @@ function ProductsContent() {
       {/* Add Product Modal */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/60 backdrop-blur-sm">
-          <div className="bg-white rounded-xl shadow-lg p-8 w-full max-w-xs flex flex-col items-center relative border-2 border-[var(--brand-bright)]">
+          <div className="bg-white rounded-xl p-8 w-full max-w-xs flex flex-col items-center relative border-[var(--brand-bright)] border border-gray-200/80">
             <h2 className="text-xl font-bold mb-6 text-gray-800">
               Add Product
             </h2>
@@ -265,7 +265,7 @@ function ProductsContent() {
             &times;
           </button>
           <div className="w-full h-full flex items-center justify-center">
-            <div className="w-full h-full max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8 overflow-auto flex flex-col">
+            <div className="w-full h-full max-w-4xl mx-auto bg-white rounded-xl shadow-xl p-8 overflow-auto flex flex-col">
               <AutoIntegration />
             </div>
           </div>
@@ -282,7 +282,7 @@ function ProductsContent() {
             &times;
           </button>
           <div className="w-full h-full flex items-center justify-center">
-            <div className="w-full h-full max-w-4xl mx-auto bg-white rounded-2xl shadow-xl p-8 overflow-auto flex flex-col">
+            <div className="w-full h-full max-w-4xl mx-auto bg-white rounded-xl shadow-xl p-8 overflow-auto flex flex-col">
               <ManualProductIntegration />
             </div>
           </div>
@@ -304,11 +304,11 @@ function ProductsContent() {
           </div>
         </div>
       )}
-      <div className="bg-[#fbf9f4] min-h-screen flex relative">
+      <div className="bg-[#f7f8fa] min-h-screen flex relative">
         {/* Sidebar for desktop */}
         <div
           className="hidden sm:block fixed top-0 left-0 h-full z-40"
-          style={{ width: 270 }}
+          style={{ width: 232 }}
         >
           <SideMenu />
         </div>
@@ -345,18 +345,18 @@ function ProductsContent() {
               paddingTop: Math.max(headerHeight, 72) + 16,
             }}
           >
-            <div className="pl-4">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-5">
                 <div>
-                  <h1 className="text-3xl text-[var(--brand-strong)] font-bold">
+                  <h1 className="text-xl font-semibold text-gray-900">
                     Product Management
                   </h1>
-                  <p className="text-gray-500 mb-6">
+                  <p className="mt-0.5 text-sm text-gray-500">
                     Manage your eyewear inventory and product catalog
                   </p>
                 </div>
                 <button
-                  className="w-full sm:w-auto bg-[var(--brand-strong)] hover:bg-[var(--brand-bright)] text-white font-semibold px-5 py-2 rounded-lg shadow flex items-center justify-center gap-2"
+                  className="inline-flex h-9 w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)]"
                   aria-label="Add Product"
                   onClick={() => router.push(`/product-dashboard`)}
                 >
@@ -378,7 +378,7 @@ function ProductsContent() {
               </div>
               
               {/* Mobile Search and Filter Card */}
-              <div className="sm:hidden mt-8 mb-8 bg-white rounded-xl shadow border border-gray-100 p-6 flex flex-col gap-4">
+              <div className="sm:hidden mt-8 mb-8 bg-white rounded-xl p-6 flex flex-col gap-4 border border-gray-200/80">
                 {/* Search Bar - First Row */}
                 <div className="relative">
                   <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
@@ -608,7 +608,7 @@ function ProductsContent() {
               </div>
 
               {/* Product Table (Desktop/Tablet) */}
-              <div className="hidden sm:block bg-white rounded-xl shadow border border-gray-100 overflow-x-auto">
+              <div className="hidden sm:block bg-white rounded-xl overflow-x-auto border border-gray-200/80">
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
                     <tr>
@@ -702,14 +702,14 @@ function ProductsContent() {
               {/* Card-based Product List (Mobile) */}
               <div className="sm:hidden mt-8">
                 {filteredProducts.length === 0 ? (
-                  <div className="text-center text-gray-500 text-lg">
+                  <div className="text-center text-gray-500 text-sm">
                     No products found.
                   </div>
                 ) : (
                   filteredProducts.map((product, idx) => (
                     <div
                       key={product.id || product.productId}
-                      className="bg-white rounded-xl shadow border border-gray-100 p-6 mb-6 flex flex-col cursor-pointer hover:bg-gray-50 transition-colors"
+                      className="bg-white rounded-xl p-6 mb-6 flex flex-col cursor-pointer hover:bg-gray-50 transition-colors border border-gray-200/80"
                       onClick={() => {
                         setSelectedProduct(product);
                         setShowProductDetailModal(true);

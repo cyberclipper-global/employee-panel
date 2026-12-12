@@ -72,7 +72,7 @@ export default function InternManagementSystem() {
     if (typeof window !== "undefined" && window.innerWidth < 640) {
       return 0;
     }
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   // Update header height on resize
@@ -308,11 +308,11 @@ export default function InternManagementSystem() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h2 className="text-2xl font-bold text-red-600 mb-4">Error Loading Interns</h2>
+          <h2 className="text-base font-semibold text-gray-900 text-red-600 mb-4">Error Loading Interns</h2>
           <p className="text-gray-600 mb-4">{internsError}</p>
           <button 
             onClick={() => window.location.reload()} 
-            className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
           >
             Retry
           </button>
@@ -333,7 +333,7 @@ export default function InternManagementSystem() {
       {/* Sidebar for desktop */}
       <div
         className="hidden sm:block fixed top-0 left-0 h-full z-40"
-        style={{ width: 270 }}
+        style={{ width: 232 }}
       >
         <SideMenu />
       </div>
@@ -364,13 +364,13 @@ export default function InternManagementSystem() {
           companyName={user?.department || "Department"}
         />
         <main
-          className="transition-all duration-300 px-2 sm:px-8 py-12 md:py-6"
-          style={{ marginLeft: 0, paddingTop: headerHeight + 16 }}
+          className="transition-all duration-300 px-4 sm:px-8 pb-10"
+          style={{ marginLeft: 0, paddingTop: headerHeight + 20 }}
         >
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
               <div>
-                <h1 className="text-3xl text-[var(--brand-bright)] font-bold">
+                <h1 className="text-xl font-semibold text-gray-900">
                   Intern Management
                 </h1>
                 <p className="text-gray-500 mb-6">
@@ -389,7 +389,7 @@ export default function InternManagementSystem() {
             </div>
 
             {/* Filters and Search */}
-            <div className="bg-white rounded-xl shadow-md p-4 mb-6">
+            <div className="bg-white rounded-xl p-4 mb-6 border border-gray-200/80">
               <div className="flex flex-col md:flex-row md:items-center gap-4">
                 <div className="flex-1">
                   <label className="block text-sm font-medium text-gray-700 mb-1">Search</label>
@@ -417,7 +417,7 @@ export default function InternManagementSystem() {
             </div>
 
             {/* Interns Table */}
-            <div className="bg-white rounded-xl shadow-md overflow-hidden">
+            <div className="bg-white rounded-xl overflow-hidden border border-gray-200/80">
               <div className="overflow-x-auto">
                 <table className="min-w-full divide-y divide-gray-200">
                   <thead className="bg-gray-50">
@@ -481,7 +481,7 @@ export default function InternManagementSystem() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
           <div className="bg-white rounded-xl shadow-xl p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-2xl font-bold text-gray-800">Add New Intern</h2>
+              <h2 className="text-base font-semibold text-gray-900">Add New Intern</h2>
               <button
                 onClick={() => setShowAddInternModal(false)}
                 className="text-gray-500 hover:text-gray-700"
@@ -804,7 +804,7 @@ export default function InternManagementSystem() {
          <div className="fixed inset-0 z-50 flex items-center justify-center bg-transparent">
           <div className="bg-white rounded-xl shadow-xl p-6 w-full max-w-3xl max-h-[90vh] overflow-y-auto">
                          <div className="mb-4">
-               <h2 className="text-2xl font-bold text-gray-800">Intern Details</h2>
+               <h2 className="text-base font-semibold text-gray-900">Intern Details</h2>
              </div>
             
                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">

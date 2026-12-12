@@ -53,15 +53,15 @@ function PlaygroundContent() {
   // Show sidebar inline on desktop
 
   // Responsive marginLeft for content (matches header)
-  // On mobile (<=640px), marginLeft: 0; on desktop, marginLeft: isOpen ? 270 : 64
+  // On mobile (<=640px), marginLeft: 0; on desktop, marginLeft: isOpen ? 232 : 64
   const getContentMarginLeft = () => {
     if (!isHydrated) {
-      return 270; // Default to expanded sidebar during SSR
+      return 232; // Default to expanded sidebar during SSR
     }
     if (isMobile) {
       return 0;
     }
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
   // Dynamically set main content top padding to header height
@@ -115,18 +115,18 @@ function PlaygroundContent() {
       {/* Notification Popup */}
       {notification.show && (
         <div className="fixed top-8 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300">
-          <div className="bg-gradient-to-r from-red-500 to-pink-500 text-white px-7 py-3 rounded-xl shadow-xl font-semibold flex items-center gap-2 text-lg animate-slideDown">
+          <div className="bg-red-600 px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium text-white flex items-center gap-2 animate-slideDown">
             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-6 h-6 text-white"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
             {notification.message}
           </div>
         </div>
       )}
       {/* Main Content */}
-      <div className="bg-[#fbf9f4] min-h-screen flex relative">
+      <div className="bg-[#f7f8fa] min-h-screen flex relative">
         {/* Sidebar for desktop */}
         <div
           className="hidden sm:block fixed top-0 left-0 h-full z-40"
-          style={{ width: 270 }}
+          style={{ width: 232 }}
         >
           <SideMenu username={`${user?.firstName || ''} ${user?.lastName || ''}` || "Employee"} />
         </div>
@@ -157,12 +157,12 @@ function PlaygroundContent() {
             companyName={user?.company || "company name"}
           />
           <main
-            className="transition-all duration-300 px-2 sm:px-8 py-12 md:py-6"
-            style={{ marginLeft: 0, paddingTop: headerHeight + 16 }}
+            className="transition-all duration-300 px-4 sm:px-8 pb-10"
+            style={{ marginLeft: 0, paddingTop: headerHeight + 20 }}
           >
             <div className="max-w-6xl mt-16 md:mt-6 mx-auto">
               <div className="flex items-center justify-between mb-8">
-                <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-[var(--brand-strong)] tracking-tight animate-fade-in-up">
+                <h2 className="text-xl font-semibold text-gray-900 tracking-tight">
                   Instructions
                 </h2>
                 <button
@@ -176,7 +176,7 @@ function PlaygroundContent() {
                   Go to Dashboard
                 </button>
               </div>
-              <div className="rounded-2xl bg-[#232136] p-8 mb-16 shadow-xl border border-[var(--brand)]/20">
+              <div className="rounded-xl bg-[#232136] p-8 mb-16 shadow-xl border border-[var(--brand)]/20">
                 <ol className="list-decimal list-inside space-y-6 text-lg md:text-xl text-gray-300 animate-fade-in-up">
                   <li>
                     <span className="font-bold text-[var(--brand)]">
@@ -463,10 +463,10 @@ function PlaygroundContent() {
                   </li>
                 </ol>
               </div>
-              <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-[var(--brand-strong)] mb-8 tracking-tight animate-fade-in-up">
+              <h2 className="text-xl font-semibold text-gray-900 tracking-tight mb-1">
                 How to Use
               </h2>
-              <div className="rounded-2xl bg-[#232136] p-8 shadow-xl border border-[var(--brand)]/20">
+              <div className="rounded-xl bg-[#232136] p-8 shadow-xl border border-[var(--brand)]/20">
                 <ol className="list-decimal list-inside space-y-6 text-lg md:text-xl text-gray-300 animate-fade-in-up">
                   <li>
                     <span className="font-bold text-[var(--brand)]">

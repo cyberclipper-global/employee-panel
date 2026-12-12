@@ -44,11 +44,11 @@ const Header = forwardRef(function Header(
   // Compute left and width for header
   const getHeaderLeft = () => {
     if (windowWidth < 640) return 0;
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
   const getHeaderWidth = () => {
     if (windowWidth < 640) return "100%";
-    return `calc(100% - ${isOpen ? 270 : 64}px)`;
+    return `calc(100% - ${isOpen ? 232 : 64}px)`;
   };
 
   // Close dropdown when clicking outside

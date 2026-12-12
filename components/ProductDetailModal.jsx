@@ -199,22 +199,22 @@ export default function ProductDetailModal({ open, onClose, product, onSave }) {
             </div>
             {!editMode ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6">
-                <div><span className="text-xs text-green-400 font-bold uppercase">Product Name</span><br/><span className="text-xl text-gray-800 font-bold">{product.name}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Brand</span><br/><span className="text-xl text-gray-800">{product.brand}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Price</span><br/><span className="text-xl text-gray-800">{product.price ? `$${Number(product.price).toFixed(2)}` : '-'}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Stock</span><br/><span className="text-xl text-gray-800">{product.stock ? `${product.stock} units` : '-'}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Category</span><br/><span className="text-xl text-gray-800">{product.categories ? product.categories.join(", ") : product.category}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Status</span><br/><span className="text-xl text-green-700 font-semibold">{product.status || 'Active'}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Company</span><br/><span className="text-xl text-gray-800">{product.companyName}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Version</span><br/><span className="text-xl text-gray-800">{product.version}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Website</span><br/><span className="text-xl text-green-700 underline">{product.website}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Support Hours</span><br/><span className="text-xl text-gray-800">{product.supportHours}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Address</span><br/><span className="text-xl text-gray-800">{product.address}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Contact Email</span><br/><span className="text-xl text-gray-800">{product.email}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Contact Number</span><br/><span className="text-xl text-gray-800">{product.contactNumber}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Launch Date</span><br/><span className="text-xl text-gray-800">{product.launchDate}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Tags</span><br/><span className="text-xl text-gray-800">{product.tags}</span></div>
-                <div><span className="text-xs text-green-400 font-bold uppercase">Description</span><br/><span className="text-base text-gray-700">{product.description}</span></div>
+                <div><span className="text-xs text-gray-500">Product Name</span><br/><span className="text-xl text-gray-800 font-bold">{product.name}</span></div>
+                <div><span className="text-xs text-gray-500">Brand</span><br/><span className="text-xl text-gray-800">{product.brand}</span></div>
+                <div><span className="text-xs text-gray-500">Price</span><br/><span className="text-xl text-gray-800">{product.price ? `$${Number(product.price).toFixed(2)}` : '-'}</span></div>
+                <div><span className="text-xs text-gray-500">Stock</span><br/><span className="text-xl text-gray-800">{product.stock ? `${product.stock} units` : '-'}</span></div>
+                <div><span className="text-xs text-gray-500">Category</span><br/><span className="text-xl text-gray-800">{product.categories ? product.categories.join(", ") : product.category}</span></div>
+                <div><span className="text-xs text-gray-500">Status</span><br/><span className="text-xl text-green-700 font-semibold">{product.status || 'Active'}</span></div>
+                <div><span className="text-xs text-gray-500">Company</span><br/><span className="text-xl text-gray-800">{product.companyName}</span></div>
+                <div><span className="text-xs text-gray-500">Version</span><br/><span className="text-xl text-gray-800">{product.version}</span></div>
+                <div><span className="text-xs text-gray-500">Website</span><br/><span className="text-xl text-green-700 underline">{product.website}</span></div>
+                <div><span className="text-xs text-gray-500">Support Hours</span><br/><span className="text-xl text-gray-800">{product.supportHours}</span></div>
+                <div><span className="text-xs text-gray-500">Address</span><br/><span className="text-xl text-gray-800">{product.address}</span></div>
+                <div><span className="text-xs text-gray-500">Contact Email</span><br/><span className="text-xl text-gray-800">{product.email}</span></div>
+                <div><span className="text-xs text-gray-500">Contact Number</span><br/><span className="text-xl text-gray-800">{product.contactNumber}</span></div>
+                <div><span className="text-xs text-gray-500">Launch Date</span><br/><span className="text-xl text-gray-800">{product.launchDate}</span></div>
+                <div><span className="text-xs text-gray-500">Tags</span><br/><span className="text-xl text-gray-800">{product.tags}</span></div>
+                <div><span className="text-xs text-gray-500">Description</span><br/><span className="text-base text-gray-700">{product.description}</span></div>
               </div>
             ) : (
               <form className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6" onSubmit={handleSave}>

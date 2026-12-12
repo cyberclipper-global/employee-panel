@@ -103,7 +103,7 @@ export default function DwrModal({ open, onClose, companyId, employeeId, onSaved
     return (
     <div className="fixed inset-0 z-60 flex items-center justify-center p-4">
       <div className="bg-black/50 absolute inset-0 backdrop-blur-sm"></div>
-      <div className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-0 z-70 overflow-hidden">
+      <div className="bg-white rounded-xl shadow-2xl max-w-2xl w-full p-0 z-70 overflow-hidden">
         <div className="flex items-center justify-between px-6 py-4 bg-white border-b">
           <div>
             <h3 className="text-lg font-semibold text-gray-900">Daily Work Report</h3>
@@ -153,7 +153,7 @@ export default function DwrModal({ open, onClose, companyId, employeeId, onSaved
 
           {!readonly && (
             <div className="flex gap-2">
-              <button type="button" onClick={addPoint} className="px-4 py-2 bg-white border border-green-200 text-green-700 rounded-md shadow-sm hover:bg-green-50">+ Add Point</button>
+              <button type="button" onClick={addPoint} className="px-4 py-2 bg-white text-green-700 rounded-md hover:bg-green-50 border border-gray-200/80">+ Add Point</button>
             </div>
           )}
         </div>

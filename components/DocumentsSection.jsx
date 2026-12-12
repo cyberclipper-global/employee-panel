@@ -728,7 +728,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
         <p className="text-red-600 mb-4">{error}</p>
         <button
           onClick={() => window.location.reload()}
-          className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700"
+          className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
         >
           Try Again
         </button>
@@ -739,8 +739,8 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
   return (
     <div>
       <div className="mb-6 text-left">
-        <h2 className="text-2xl font-bold text-[var(--brand)]">Documents</h2>
-        <p className="text-gray-500 text-base mt-1">
+        <h2 className="text-base font-semibold text-gray-900">Documents</h2>
+        <p className="text-sm text-gray-500 mt-0.5">
           Manage your documents and files.
         </p>
       </div>
@@ -754,7 +754,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
               placeholder="Search documents, submitter, category, or tags..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full px-4 py-2 rounded-lg shadow border border-green-400 focus:border-green-600 focus:outline-none bg-gradient-to-r from-white via-[var(--brand-soft-2)] to-white focus:ring-2 focus:ring-[var(--brand)] placeholder-gray-600 text-gray-900 transition"
+              className="h-9 w-full rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-900 placeholder:text-gray-400 focus:border-[var(--brand)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)]/20"
             />
           </div>
           <select
@@ -773,7 +773,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="min-w-full bg-white rounded-lg shadow-md">
+        <table className="min-w-full bg-white rounded-lg border border-gray-200/80">
           <thead>
             <tr className="bg-[#f3f4f6] text-[var(--brand)]">
               <th className="py-3 px-4 text-left">S.No</th>
@@ -941,9 +941,9 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
       {/* Edit Modal */}
       {editModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl shadow-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-bold text-green-700">
+              <h3 className="text-base font-semibold text-gray-900">
                 Edit Document
               </h3>
               <button
@@ -1043,7 +1043,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
               <button
                 onClick={() => setShowConfirmSave(true)}
                 disabled={saving}
-                className="flex-1 px-6 py-3 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition disabled:opacity-50"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50 flex-1 disabled:opacity-50"
               >
                 {saving ? "Saving..." : "Save Changes"}
               </button>
@@ -1055,8 +1055,8 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
       {/* Save Confirmation Modal */}
       {showConfirmSave && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full border-2 border-green-200 flex flex-col items-center">
-            <h3 className="text-xl font-bold text-green-600 mb-4">
+          <div className="bg-white rounded-xl shadow-2xl p-8 max-w-sm w-full border-2 border-green-200 flex flex-col items-center">
+            <h3 className="text-base font-semibold text-gray-900 mb-4">
               Save Changes?
             </h3>
             <p className="text-gray-700 mb-6 text-center">
@@ -1070,7 +1070,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
                 Cancel
               </button>
               <button
-                className="px-6 py-2 rounded-lg bg-green-500 text-white font-semibold hover:bg-green-600 transition"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
                 onClick={handleSaveEdit}
               >
                 Save
@@ -1083,9 +1083,9 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
       {/* View Modal */}
       {viewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl shadow-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
             <div className="mb-6">
-              <h3 className="text-xl font-bold text-green-700">View Files</h3>
+              <h3 className="text-base font-semibold text-gray-900">View Files</h3>
             </div>
 
             <div className="mb-4">
@@ -1118,7 +1118,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
                     </div>
                     <button
                       onClick={() => handleViewFile(file)}
-                      className="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition flex items-center gap-2"
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
                       title="View file"
                     >
                       <FaEye className="w-4 h-4" />
@@ -1154,9 +1154,9 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
       {/* Download Modal */}
       {downloadModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl shadow-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
             <div className="mb-6">
-              <h3 className="text-xl font-bold text-green-700">
+              <h3 className="text-base font-semibold text-gray-900">
                 Download Files
               </h3>
             </div>
@@ -1191,7 +1191,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
                     </div>
                     <button
                       onClick={() => handleDownloadFile(file)}
-                      className="px-3 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition flex items-center gap-2"
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50"
                       title="Download file"
                     >
                       <FaDownload className="w-4 h-4" />
@@ -1221,7 +1221,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
               </button>
               <button
                 onClick={handleDownloadAll}
-                className="flex-1 px-6 py-3 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50 flex-1"
               >
                 Download All
               </button>
@@ -1233,9 +1233,9 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
       {/* Edit Files Modal */}
       {editFilesModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/30">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl shadow-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
             <div className="mb-6">
-              <h3 className="text-xl font-bold text-green-700">Edit Files</h3>
+              <h3 className="text-base font-semibold text-gray-900">Edit Files</h3>
             </div>
 
             <div className="mb-4">
@@ -1340,9 +1340,9 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
       {/* Edit File Modal */}
       {editFileModal && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white rounded-xl shadow-2xl p-8 max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
             <div className="mb-6">
-              <h3 className="text-xl font-bold text-green-700">Edit File</h3>
+              <h3 className="text-base font-semibold text-gray-900">Edit File</h3>
             </div>
 
             <div className="space-y-4">
@@ -1485,7 +1485,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
                   
                   }
                 }}
-                className="flex-1 px-6 py-3 bg-green-600 text-white rounded-xl font-semibold hover:bg-green-700 transition"
+                className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-[var(--brand)] px-3.5 text-sm font-medium text-white hover:bg-[var(--brand-hover)] disabled:opacity-50 flex-1"
               >
                 Save Changes
               </button>
@@ -1497,7 +1497,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
       {/* Delete Confirmation Modal */}
       {deleteConfirmModal && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full border-2 border-green-200 flex flex-col items-center">
+          <div className="bg-white rounded-xl shadow-2xl p-8 max-w-sm w-full border-2 border-green-200 flex flex-col items-center">
             <h3 className="text-xl font-bold text-red-600 mb-4">Confirm Deletion</h3>
             <p className="text-gray-700 mb-6 text-center">
               Are you sure you want to delete the document "{deleteConfirmModal.title}"? This action cannot be undone.
@@ -1552,7 +1552,7 @@ export default function DocumentsSection({ onEdit, onAdd, onDelete }) {
       {/* Delete File Confirmation Modal */}
       {deleteFileConfirmModal && (
         <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-sm w-full border-2 border-green-200 flex flex-col items-center">
+          <div className="bg-white rounded-xl shadow-2xl p-8 max-w-sm w-full border-2 border-green-200 flex flex-col items-center">
             <h3 className="text-xl font-bold text-red-600 mb-4">Confirm Deletion</h3>
             <p className="text-gray-700 mb-6 text-center">
               Are you sure you want to delete the file "{deleteFileConfirmModal.file.fileName}" from the document "{deleteFileConfirmModal.document.title}"? This action cannot be undone.

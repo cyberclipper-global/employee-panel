@@ -97,13 +97,13 @@ function ProductDashboardContent() {
   return (
     <div className="bg-gradient-to-br from-[#faf6ff] to-[#e9e4fa] min-h-screen flex flex-col sm:flex-row relative">
       {/* Sidebar for desktop */}
-      <div className="hidden sm:block fixed top-0 left-0 h-full z-40" style={{ width: 270 }}>
+      <div className="hidden sm:block fixed top-0 left-0 h-full z-40" style={{ width: 232 }}>
         <SideMenu />
       </div>
       {/* Main content area */}
       <div
         className="flex-1 flex flex-col min-h-screen transition-all duration-300 w-full"
-        style={{ marginLeft: isMobile ? 0 : isOpen ? 270 : 64 }}
+        style={{ marginLeft: isMobile ? 0 : isOpen ? 232 : 64 }}
       >
         <Header
           username={user?.name || "admin"}
@@ -111,7 +111,7 @@ function ProductDashboardContent() {
         />
         <main className="w-full px-3 sm:px-8 py-8 sm:py-12 mt-20 sm:mt-16 md:py-10">
           <div className="w-full">
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--brand-strong)] mb-2 pl-1 sm:pl-2">Product Dashboard</h1>
+            <h1 className="text-xl font-semibold text-gray-900 pl-1 sm:pl-2 mb-1">Product Dashboard</h1>
             <p className="text-lg sm:text-2xl text-gray-500 mb-6 sm:mb-10 pl-1 sm:pl-2">Manage your product settings and configurations</p>
             {/* Premium horizontal options */}
             <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 mb-8 sm:mb-12 w-full pl-0 sm:pl-2">

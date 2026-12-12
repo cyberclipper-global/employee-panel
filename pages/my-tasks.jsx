@@ -110,7 +110,7 @@ export default function MyTasksPage() {
 
   const getContentMarginLeft = () => {
     if (typeof window !== "undefined" && window.innerWidth < 640) return 0;
-    return isOpen ? 270 : 64;
+    return isOpen ? 232 : 64;
   };
 
      // Lead-calling tasks (Data Center → Assign task) are worked in My Leads.
@@ -334,19 +334,20 @@ export default function MyTasksPage() {
           </div>
         </div>
       )}
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-[#f7f8fa]">
         <Header onHeight={(h) => setHeaderHeight(h)} ref={headerRef} />
         <SideMenu />
 
              <main
-         className="p-6 transition-all duration-300"
+         className="px-4 sm:px-8 pt-5 pb-10 transition-all duration-300"
          style={{ marginLeft: getContentMarginLeft(), marginTop: headerHeight }}
        >
+        <div className="max-w-6xl mx-auto">
                    <div className="flex items-center gap-3 mb-1">
-                     <h1 className="text-3xl font-extrabold text-[var(--brand)] font-manrope">My Tasks</h1>
+                     <h1 className="text-xl font-semibold text-gray-900">My tasks</h1>
                      
                    </div>
-                   <p className="text-gray-500 text-lg font-manrope">Track all your tasks, update statuses, and submit your work here. New tasks appear within 30 seconds.</p>
+                   <p className="text-gray-500 font-manrope text-sm">Track all your tasks, update statuses, and submit your work here. New tasks appear within 30 seconds.</p>
                  {loadError && (
                    <div role="alert" className="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
                      Could not load your tasks: {loadError}
@@ -355,36 +356,36 @@ export default function MyTasksPage() {
                  )}
                  {tasks.length === 0 ? (
                        <div className="text-center py-8">
-              <p className="text-gray-500 text-lg font-manrope">No tasks found.</p>
+              <p className="text-gray-500 font-manrope text-sm">No tasks found.</p>
             </div>
          ) : (
-           <div className="bg-white shadow rounded-lg overflow-hidden">
+           <div className="bg-white rounded-lg overflow-hidden border border-gray-200/80">
              <div className="overflow-x-auto">
                <table className="w-full">
                                    <thead className="bg-gray-50">
                     <tr>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider font-manrope">S.No</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider font-manrope">Task</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider font-manrope">Status</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider font-manrope">Assigned By</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider font-manrope">Links</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider font-manrope">Due Date</th>
-                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider font-manrope">Actions</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">S.No</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Task</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Assigned By</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Links</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Due Date</th>
+                      <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
                     </tr>
                   </thead>
                  <tbody className="bg-white divide-y divide-gray-200">
                    {tasks.map((task, index) => (
                      <tr key={task.id} className="hover:bg-gray-50">
-                                               <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-manrope">{index + 1}</td>
+                                               <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{index + 1}</td>
                         <td className="px-6 py-4">
                           <div>
                                                          {isLeadTask(task) ? (
-                              <button type="button" onClick={() => openLeadTask(task)} className="text-left text-sm font-medium text-green-700 hover:underline font-manrope">{task.title || task.taskName || "Untitled Task"}</button>
+                              <button type="button" onClick={() => openLeadTask(task)} className="text-left text-sm font-medium text-green-700 hover:underline">{task.title || task.taskName || "Untitled Task"}</button>
                             ) : (
-                              <div className="text-sm font-medium text-gray-900 font-manrope">{task.title || task.taskName || "Untitled Task"}</div>
+                              <div className="text-sm font-medium text-gray-900">{task.title || task.taskName || "Untitled Task"}</div>
                             )}
                             {isLeadTask(task) && (
-                              <div className="text-xs text-green-700 font-manrope">{task.dataCenter.ids.length} businesses to call{task.dataCenter.category ? ` · ${task.dataCenter.category}` : ''}</div>
+                              <div className="text-xs text-green-700">{task.dataCenter.ids.length} businesses to call{task.dataCenter.category ? ` · ${task.dataCenter.category}` : ''}</div>
                             )}
                           </div>
                         </td>
@@ -393,7 +394,7 @@ export default function MyTasksPage() {
                              {statusText(task.status)}
                            </span>
                          </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-manrope">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                           {task.assignedBy || task.employeeName || 'Unknown'}
                         </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
@@ -405,23 +406,23 @@ export default function MyTasksPage() {
                                    href={link} 
                                    target="_blank" 
                                    rel="noopener noreferrer" 
-                                   className="text-green-600 hover:text-green-900 text-xs font-manrope"
+                                   className="text-green-600 hover:text-green-900 text-xs"
                                  >
                                    Link {linkIndex + 1}
                                  </a>
                                ))}
                              </div>
                            ) : (
-                             <span className="text-gray-400 text-xs font-manrope">No links</span>
+                             <span className="text-gray-400 text-xs">No links</span>
                            )}
                          </td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900 font-manrope">
+                        <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
                           {task.dueDate ? new Date(task.dueDate).toLocaleDateString() : 'No due date'}
                         </td>
                                                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                            <button 
                              onClick={() => (isLeadTask(task) ? openLeadTask(task) : handleViewDetails(task))}
-                             className="text-green-600 hover:text-green-900 font-manrope"
+                             className="text-green-600 hover:text-green-900"
                              data-testid={isLeadTask(task) ? 'open-lead-task' : undefined}
                            >
                              {isLeadTask(task) ? 'Open sheet' : 'View Details'}
@@ -438,11 +439,11 @@ export default function MyTasksPage() {
                            {/* Assignment Details Modal */}
       {showTaskModal && selectedTask && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-3xl shadow-2xl w-full max-w-3xl p-0 relative overflow-hidden border border-gray-200 flex flex-col">
+          <div className="bg-white rounded-xl shadow-2xl w-full max-w-3xl p-0 relative overflow-hidden border border-gray-200 flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between px-8 py-6 border-b border-gray-100 bg-gradient-to-r from-[#e9f3ff] to-[#f7fafc]">
               <div>
-                <h2 className="text-2xl font-bold text-[var(--brand)] mb-1 font-manrope">
+                <h2 className="text-base font-semibold text-gray-900 mb-1 font-manrope">
                   {selectedTask.title || selectedTask.taskName || "Untitled Task"}
                 </h2>
                 <div className="flex items-center gap-3">
@@ -451,7 +452,7 @@ export default function MyTasksPage() {
                   >
                     {statusText(taskStatus)}
                   </span>
-                  <span className="text-gray-500 text-sm font-manrope">
+                  <span className="text-gray-500 text-sm">
                     Assigned:{" "}
                     <span className="font-semibold">{formatDate(selectedTask.assignedAt)}</span>
                   </span>
@@ -464,7 +465,7 @@ export default function MyTasksPage() {
               {/* Left: Details */}
               <div>
                 <div className="mb-6">
-                  <div className="font-semibold text-gray-700 mb-2 text-lg flex items-center gap-2 font-manrope">
+                  <div className="font-semibold text-gray-700 mb-2 text-lg flex items-center gap-2">
                     <svg
                       className="w-5 h-5 text-[var(--brand)]"
                       fill="none"
@@ -477,12 +478,12 @@ export default function MyTasksPage() {
                     </svg>
                     Description
                   </div>
-                  <div className="text-gray-700 bg-[#F6F8FA] rounded-lg p-4 font-manrope">
+                  <div className="text-gray-700 bg-[#F6F8FA] rounded-lg p-4">
                     {selectedTask.description || 'No description available'}
                   </div>
                 </div>
                 <div className="mb-6">
-                  <div className="font-semibold text-gray-700 mb-2 text-lg flex items-center gap-2 font-manrope">
+                  <div className="font-semibold text-gray-700 mb-2 text-lg flex items-center gap-2">
                     <svg
                       className="w-5 h-5 text-[var(--brand)]"
                       fill="none"
@@ -494,7 +495,7 @@ export default function MyTasksPage() {
                     </svg>
                     Task Details
                   </div>
-                  <div className="text-gray-600 bg-[#F6F8FA] rounded-lg p-4 font-manrope">
+                  <div className="text-gray-600 bg-[#F6F8FA] rounded-lg p-4">
                     <div className="space-y-2">
                       <div><strong>Assigned By:</strong> {selectedTask.assignedBy || 'Not specified'}</div>
                       <div><strong>Assigned At:</strong> {formatDate(selectedTask.assignedAt)}</div>
@@ -506,7 +507,7 @@ export default function MyTasksPage() {
                 </div>
                 {selectedTask.links && selectedTask.links.length > 0 && (
                   <div className="mb-6">
-                    <div className="font-semibold text-gray-700 mb-2 text-lg flex items-center gap-2 font-manrope">
+                    <div className="font-semibold text-gray-700 mb-2 text-lg flex items-center gap-2">
                       <svg
                         className="w-5 h-5 text-[var(--brand)]"
                         fill="none"
@@ -527,7 +528,7 @@ export default function MyTasksPage() {
                               href={link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="text-green-600 hover:text-green-800 underline break-all font-manrope"
+                              className="text-green-600 hover:text-green-800 underline break-all"
                             >
                               Link {index + 1}
                             </a>
@@ -539,13 +540,13 @@ export default function MyTasksPage() {
                 )}
                                  {/* Status Dropdown */}
                  <div className="mb-6">
-                   <label className="block text-gray-700 font-medium mb-1 font-manrope">
+                   <label className="block text-gray-700 font-medium mb-1">
                      Change Status:
                    </label>
                    <div className="relative">
                      <button
                        type="button"
-                       className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 bg-gray-50 hover:bg-gray-100 transition text-base font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand)] w-full font-manrope text-gray-900"
+                       className="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 bg-gray-50 hover:bg-gray-100 transition text-base font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--brand)] w-full text-gray-900"
                        tabIndex={0}
                        onClick={() => setShowStatusDropdown(!showStatusDropdown)}
                      >
@@ -596,7 +597,7 @@ export default function MyTasksPage() {
               </div>
               {/* Right: Assignment Submission */}
               <div>
-                <div className="font-semibold mb-2 text-gray-700 text-lg font-manrope">
+                <div className="font-semibold mb-2 text-gray-700 text-lg">
                   Submit Assignment Links:
                 </div>
                 {submissionLinks.map((link, idx) => (
@@ -606,7 +607,7 @@ export default function MyTasksPage() {
                        placeholder={`Submission Link ${idx + 1}`}
                        value={link}
                        onChange={(e) => updateSubmissionLink(idx, e.target.value)}
-                       className="flex-1 px-3 py-2 border border-gray-300 rounded font-manrope text-gray-900"
+                       className="flex-1 px-3 py-2 border border-gray-300 rounded text-gray-900"
                        required
                      />
                     {submissionLinks.length > 1 && (
@@ -623,7 +624,7 @@ export default function MyTasksPage() {
                 ))}
                 <button
                   type="button"
-                  className="font-semibold mb-2 text-[var(--brand)] font-manrope"
+                  className="font-semibold mb-2 text-[var(--brand)]"
                   onClick={addSubmissionLink}
                 >
                   + Add another link
@@ -642,7 +643,7 @@ export default function MyTasksPage() {
                      {isSubmitting ? 'Submitting...' : selectedTask?.status === 'completed' ? 'Already Submitted' : 'Submit Assignment'}
                    </button>
                   <button
-                    className="flex-1 bg-gray-100 text-gray-700 px-3 py-1.5 rounded text-sm font-medium hover:bg-gray-200 transition font-manrope"
+                    className="flex-1 bg-gray-100 text-gray-700 px-3 py-1.5 rounded text-sm font-medium hover:bg-gray-200 transition"
                     onClick={closeTaskModal}
                   >
                     Close
@@ -657,8 +658,8 @@ export default function MyTasksPage() {
       {/* Confirmation Modal */}
       {showConfirmation && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
-          <div className="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-8 relative flex flex-col items-center">
-            <h3 className="text-xl font-bold mb-3 text-[var(--brand)]">
+          <div className="bg-white rounded-xl shadow-2xl max-w-sm w-full p-8 relative flex flex-col items-center">
+            <h3 className="text-base font-semibold text-gray-900 mb-3">
               Submit Assignment?
             </h3>
             <p className="mb-6 text-gray-700 text-center">
@@ -702,7 +703,8 @@ export default function MyTasksPage() {
           </div>
         </div>
       )}
-                 </main>
+                 </div>
+       </main>
        </div>
      </>
    );
