@@ -103,6 +103,9 @@ export default function EmployeeHome({ user, tasks, announcements, readStatus = 
         </div>
       </div>
 
+      {/* Profile */}
+      <EmployeeCard user={user} />
+
       {/* Today's work */}
       <section className="overflow-hidden rounded-xl border border-gray-200/80 bg-white">
         <div className="px-4 pt-3.5">
@@ -118,9 +121,6 @@ export default function EmployeeHome({ user, tasks, announcements, readStatus = 
           ))}
         </div>
       </section>
-
-      {/* Profile */}
-      <EmployeeCard user={user} />
 
       {/* Recent */}
       <div className="grid gap-5 lg:grid-cols-2">

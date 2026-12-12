@@ -126,39 +126,8 @@ const EmployeeCard = ({ user }) => {
           {notification.message}
         </div>
       )}
-      <div className="flex items-center gap-4 px-4 py-4">
-        <div className="relative group shrink-0">
-          {previewImage ? (
-            <img src={previewImage} alt="Profile" className="h-14 w-14 rounded-full border border-gray-200 object-cover" />
-          ) : (
-            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--brand-soft)] text-lg font-semibold text-[var(--brand-ink)]">
-              {`${(user.firstName || "?")[0]}${(user.lastName || "")[0] || ""}`.toUpperCase()}
-            </div>
-          )}
-          <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </div>
-          <input
-            type="file"
-            accept="image/*"
-            title={isUploading ? "Uploading…" : "Change photo"}
-            className="absolute inset-0 cursor-pointer opacity-0"
-            onChange={(e) => {
-              const file = e.target.files[0];
-              if (file) handleImageUpload(file);
-            }}
-          />
-        </div>
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-base font-semibold text-gray-900">{`${user.firstName || ''} ${user.lastName || ''}`}</div>
-          <div className="truncate text-sm text-gray-500">{[user.role || 'Employee', user.department].filter(Boolean).join(' · ')}</div>
-        </div>
-      </div>
-      <dl className="grid grid-cols-2 border-t border-gray-100 sm:grid-cols-4">
-        <div className="min-w-0 px-4 py-3">
+      <dl className="grid grid-cols-2 gap-px bg-gray-100 sm:grid-cols-5">
+        <div className="min-w-0 bg-white px-4 py-3">
           <dt className="text-xs text-gray-500">Employee ID</dt>
           <dd className="mt-0.5 flex items-center gap-1.5 text-sm font-medium text-gray-900">
             <span className="truncate font-mono">{user.id}</span>
@@ -167,15 +136,19 @@ const EmployeeCard = ({ user }) => {
             </button>
           </dd>
         </div>
-        <div className="min-w-0 border-l border-gray-100 px-4 py-3">
-          <dt className="text-xs text-gray-500">Email</dt>
-          <dd className="mt-0.5 truncate text-sm font-medium text-gray-900">{user.email || 'N/A'}</dd>
+        <div className="min-w-0 bg-white px-4 py-3">
+          <dt className="text-xs text-gray-500">Role</dt>
+          <dd className="mt-0.5 truncate text-sm font-medium text-gray-900" title={[user.role, user.department].filter(Boolean).join(' · ')}>{[user.role || 'Employee', user.department].filter(Boolean).join(' · ')}</dd>
         </div>
-        <div className="min-w-0 border-t border-gray-100 px-4 py-3 sm:border-l sm:border-t-0">
+        <div className="min-w-0 bg-white px-4 py-3">
+          <dt className="text-xs text-gray-500">Email</dt>
+          <dd className="mt-0.5 truncate text-sm font-medium text-gray-900" title={user.email}>{user.email || 'N/A'}</dd>
+        </div>
+        <div className="min-w-0 bg-white px-4 py-3">
           <dt className="text-xs text-gray-500">Company</dt>
           <dd className="mt-0.5 truncate text-sm font-medium text-gray-900">{user.companyName || 'CyberClipper'}</dd>
         </div>
-        <div className="min-w-0 border-l border-t border-gray-100 px-4 py-3 sm:border-t-0">
+        <div className="col-span-2 min-w-0 bg-white px-4 py-3 sm:col-span-1">
           <dt className="text-xs text-gray-500">Date joined</dt>
           <dd className="mt-0.5 truncate text-sm font-medium text-gray-900">{formatDate(user.dateJoined)}</dd>
         </div>
