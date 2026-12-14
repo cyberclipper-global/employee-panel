@@ -212,6 +212,26 @@ const menuItems = (user) => {
     ),
   },
   {
+    label: "Find Businesses",
+    route: "/find-businesses",
+    icon: (isActive) => (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <circle cx="11" cy="11" r="6.5" stroke={isActive ? "#fff" : "var(--icon-ink, #222)"} strokeWidth="1.8"/>
+        <path d="M16 16l4.5 4.5" stroke={isActive ? "#fff" : "var(--icon-ink, #222)"} strokeWidth="1.8" strokeLinecap="round"/>
+      </svg>
+    ),
+  },
+  {
+    label: "Data Center",
+    route: "/my-data-center",
+    icon: (isActive) => (
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+        <ellipse cx="12" cy="6" rx="7" ry="2.8" stroke={isActive ? "#fff" : "var(--icon-ink, #222)"} strokeWidth="1.6"/>
+        <path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6" stroke={isActive ? "#fff" : "var(--icon-ink, #222)"} strokeWidth="1.6"/>
+      </svg>
+    ),
+  },
+  {
     label: "DWR",
     route: "/dwr",
     icon: (isActive) => (
