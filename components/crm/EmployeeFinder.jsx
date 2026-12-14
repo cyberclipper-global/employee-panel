@@ -60,6 +60,7 @@ export default function EmployeeFinder() {
         demo = demo || r.demo;
         directory.added += r.directory?.added || 0;
         directory.skipped += r.directory?.skipped || 0;
+        if (r.directory?.error) directory.error = true;
         nextPage = areas.length === 1 && r.nextPageToken ? { token: r.nextPageToken, area: areas[k] } : null;
         r.businesses.forEach((b) => { if (!merged.has(b.id)) merged.set(b.id, { ...b, area: areas[k] }); });
       } catch (err) {
@@ -141,6 +142,7 @@ export default function EmployeeFinder() {
             <div className="text-sm text-gray-700">
               <strong>{rows.length}</strong> businesses{result.demo && <span className="ml-1 text-xs text-gray-500">(demo data, not real businesses)</span>}
               <div className="mt-0.5 text-xs text-[var(--brand-ink)]" data-testid="employee-directory-result">{result.directory.added} new added to Data Center{result.directory.skipped ? `, ${result.directory.skipped} already there` : ''} · <a className="underline" href="/my-data-center">Open my Data Center</a></div>
+              {result.directory.error && <div className="mt-0.5 text-xs text-red-600" data-testid="directory-save-error">These results could not be saved to the Data Center, so your admin will not see them. Please tell your admin.</div>}
             </div>
             <Button disabled={!selected.size} loading={claiming} onClick={claim}>Add {selected.size || ''} to My Leads</Button>
           </div>
