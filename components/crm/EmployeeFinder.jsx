@@ -1,15 +1,16 @@
 // Find businesses (employees): the same Google Places search as the admin
 // panel, using the key the admin set up once. Phone numbers are masked; new
 // businesses go to the shared Data Center marked as found by this employee,
-// and "Add to my leads" makes them leads assigned to them.
+// and "Assign to me" turns them into a calling task (My Tasks → sheet).
 import React, { useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/router';
 import { Button, ErrorBanner, EmptyState, Field, LoadingBlock, Badge, inputClass, useToast, cx } from './ui';
 import { crmFetch } from '../../utils/crmClient';
 import { tableWrap, tableCls, theadCls, thCls, tbodyCls, tdCls, rowCls } from '../ui/saas';
 
 const MAX_AREAS = 3;
 const STATE = {
-  mine: ['In my list', 'bg-success-50 text-success-700 ring-success-600/20'],
+  mine: ['In my task', 'bg-success-50 text-success-700 ring-success-600/20'],
   taken: ['Given to a colleague', 'bg-gray-100 text-gray-600 ring-gray-500/20'],
   lead: ['Already a lead', 'bg-gray-100 text-gray-600 ring-gray-500/20'],
 };
@@ -92,18 +93,18 @@ export default function EmployeeFinder() {
   };
 
   const rows = result?.businesses || [];
-  const pickable = (b) => b.dirId && b.state === 'free' && (b.hasPhone || b.email);
+  const pickable = (b) => b.dirId && b.state === 'free' && b.foundByMe;
   const allSel = rows.some(pickable) && rows.filter(pickable).every((b) => selected.has(b.dirId));
   const toggle = (id) => setSelected((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
+  const router = useRouter();
   const claim = async () => {
     if (!selected.size) return;
     setClaiming(true);
     try {
-      const r = await crmFetch('/api/crm/finder/my-data', { method: 'POST', body: { action: 'claim', ids: [...selected] } });
-      toast(`${r.claimed} added to My Leads${r.unavailable ? `, ${r.unavailable} already taken` : ''}${r.errors?.length ? ` · ${r.errors[0]}` : ''}`);
-      setResult((cur) => ({ ...cur, businesses: cur.businesses.map((b) => (selected.has(b.dirId) ? { ...b, state: 'mine' } : b)) }));
-      setSelected(new Set());
+      const r = await assignToMe([...selected]);
+      toast(`Task created with ${r.assigned} business${r.assigned === 1 ? '' : 'es'}${r.skipped ? ` (${r.skipped} skipped)` : ''}. Opening the sheet…`);
+      router.push({ pathname: '/my-leads', query: { ...(router.query.token ? { token: router.query.token } : {}), task: r.taskId } });
     } catch (err) { toast(err.message, 'error'); } finally { setClaiming(false); }
   };
 
@@ -144,7 +145,7 @@ export default function EmployeeFinder() {
               <div className="mt-0.5 text-xs text-[var(--brand-ink)]" data-testid="employee-directory-result">{result.directory.added} new added to Data Center{result.directory.skipped ? `, ${result.directory.skipped} already there` : ''} · <a className="underline" href="/my-data-center">Open my Data Center</a></div>
               {result.directory.error && <div className="mt-0.5 text-xs text-red-600" data-testid="directory-save-error">These results could not be saved to the Data Center, so your admin will not see them. Please tell your admin.</div>}
             </div>
-            <Button disabled={!selected.size} loading={claiming} onClick={claim}>Add {selected.size || ''} to My Leads</Button>
+            <Button disabled={!selected.size} loading={claiming} onClick={claim} data-testid="finder-assign">Assign {selected.size || ''} to me</Button>
           </div>
           {result.warnings.length > 0 && <div className="border-b border-amber-100 bg-amber-50 px-3 py-2 text-xs text-amber-800">{result.warnings.join(' · ')}</div>}
           {!rows.length ? (
@@ -169,6 +170,7 @@ export default function EmployeeFinder() {
                           {b.demo && <Badge className="bg-purple-50 text-purple-700 ring-purple-600/20">Demo</Badge>}
                           {typeof b.rating === 'number' && <Badge className="bg-yellow-50 text-yellow-800 ring-yellow-600/20">★ {b.rating.toFixed(1)}</Badge>}
                           {STATE[b.state] && <Badge className={STATE[b.state][1]}>{STATE[b.state][0]}</Badge>}
+                          {b.state === 'free' && !b.foundByMe && <Badge className="bg-gray-100 text-gray-600 ring-gray-500/20">Found by a colleague</Badge>}
                         </div>
                       </td>
                       <td className={cx(tdCls, 'font-mono text-xs')}>{b.phoneMasked || <span className="text-gray-300">—</span>}</td>
@@ -182,7 +184,7 @@ export default function EmployeeFinder() {
             </div>
           )}
           {result.nextPage && <div className="border-t border-gray-100 p-3 text-center"><Button variant="secondary" loading={moreBusy} onClick={loadMore}>Load 20 more</Button></div>}
-          <div className="border-t border-gray-100 px-3 py-2 text-xs text-gray-500">Phone numbers are hidden. Add a business to My Leads to call it from the panel.</div>
+          <div className="border-t border-gray-100 px-3 py-2 text-xs text-gray-500">Phone numbers are hidden. Select businesses and use Assign to me: they become a task in My Tasks, where you call them and update each one.</div>
         </div>
       )}
     </div>
@@ -191,55 +193,60 @@ export default function EmployeeFinder() {
 
 // ---- My Data Center -----------------------------------------------------------
 
+// "Assign to me": makes a calling task from businesses I found.
+const assignToMe = (ids) => crmFetch('/api/crm/finder/my-data', { method: 'POST', body: { action: 'assign', ids } });
+
 const VIEW = [
   { value: 'all', label: 'All' },
-  { value: 'not', label: 'Not contacted' },
-  { value: 'done', label: 'Contacted' },
-  { value: 'found', label: 'Found by me' },
-  { value: 'given', label: 'Given to me' },
+  { value: 'free', label: 'Not assigned' },
+  { value: 'task', label: 'In my tasks' },
+  { value: 'other', label: 'Taken / lead' },
 ];
+const viewOf = (it) => (it.assignable ? 'free' : it.state === 'mine' ? 'task' : 'other');
+const STATUS_BADGE = {
+  new: 'bg-gray-100 text-gray-700 ring-gray-500/20',
+  contacted: 'bg-blue-50 text-blue-700 ring-blue-600/20',
+  interested: 'bg-success-50 text-success-700 ring-success-600/20',
+  follow_up: 'bg-amber-50 text-amber-800 ring-amber-600/20',
+  not_interested: 'bg-red-50 text-red-700 ring-red-600/20',
+  converted: 'bg-emerald-50 text-emerald-700 ring-emerald-600/20',
+  lost: 'bg-gray-100 text-gray-600 ring-gray-500/20',
+};
 
 export function MyDataCenter() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
-  const [edits, setEdits] = useState({});
   const [view, setView] = useState('all');
   const [q, setQ] = useState('');
-  const [saving, setSaving] = useState(false);
+  const [selected, setSelected] = useState(new Set());
+  const [busy, setBusy] = useState(false);
   const toast = useToast();
-  const load = () => crmFetch('/api/crm/finder/my-data').then((r) => { setData(r); setEdits({}); }, setError);
-  useEffect(() => { load(); }, []);
+  const router = useRouter();
+  useEffect(() => { crmFetch('/api/crm/finder/my-data').then(setData, setError); }, []);
 
   const items = data?.items || [];
-  const rowOf = (it) => ({ ...it, ...(edits[it.id] || {}) });
   const rows = useMemo(() => {
     const term = q.trim().toLowerCase();
-    return items.filter((it) => {
-      if (view === 'not' && it.status !== 'new') return false;
-      if (view === 'done' && it.status === 'new') return false;
-      if (view === 'found' && !it.foundByMe) return false;
-      if (view === 'given' && !(it.state === 'mine' && !it.foundByMe)) return false;
-      return !term || `${it.name} ${it.city} ${it.category} ${it.address}`.toLowerCase().includes(term);
-    });
+    return items.filter((it) => (view === 'all' || viewOf(it) === view)
+      && (!term || `${it.name} ${it.city} ${it.category} ${it.address}`.toLowerCase().includes(term)));
   }, [items, view, q]);
-  const counts = {
-    all: items.length,
-    not: items.filter((i) => i.status === 'new').length,
-    done: items.filter((i) => i.status !== 'new').length,
-    found: items.filter((i) => i.foundByMe).length,
-    given: items.filter((i) => i.state === 'mine' && !i.foundByMe).length,
-  };
-  const dirty = Object.keys(edits).length;
-  const edit = (id, k, v) => setEdits((e) => ({ ...e, [id]: { ...(e[id] || {}), [k]: v } }));
+  const counts = items.reduce((m, it) => ({ ...m, [viewOf(it)]: (m[viewOf(it)] || 0) + 1 }), { all: items.length });
+  const shown = rows.slice(0, 500);
+  const free = shown.filter((it) => it.assignable);
+  const allSel = free.length > 0 && free.every((it) => selected.has(it.id));
+  const toggle = (id) => setSelected((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const label = (v) => (v === 'new' ? 'Not contacted' : data?.statuses.find((s) => s.value === v)?.label || v);
+  const openTask = (taskId) => router.push({ pathname: '/my-leads', query: { ...(router.query.token ? { token: router.query.token } : {}), task: taskId } });
 
-  const save = async () => {
-    setSaving(true);
+  const assign = async () => {
+    if (!selected.size) return;
+    if (selected.size > 200) { toast('Up to 200 businesses per task', 'error'); return; }
+    setBusy(true);
     try {
-      const out = Object.entries(edits).map(([id, ch]) => { const it = items.find((x) => x.id === id); return { id, status: ch.status ?? it.status, reason: ch.reason ?? it.reason, email: ch.email ?? '' }; });
-      const r = await crmFetch('/api/crm/finder/my-data', { method: 'PUT', body: { rows: out } });
-      toast(`${r.saved} saved${r.leadsCreated ? `, ${r.leadsCreated} new leads` : ''}${r.errors?.length ? ` · ${r.errors[0]}` : ''}`, r.errors?.length ? 'error' : undefined);
-      await load();
-    } catch (err) { toast(err.message, 'error'); } finally { setSaving(false); }
+      const r = await assignToMe([...selected]);
+      toast(`Task created with ${r.assigned} business${r.assigned === 1 ? '' : 'es'}${r.skipped ? ` (${r.skipped} skipped)` : ''}. Opening the sheet…`);
+      openTask(r.taskId);
+    } catch (err) { toast(err.message, 'error'); setBusy(false); }
   };
 
   if (error) return <ErrorBanner error={error} />;
@@ -247,7 +254,7 @@ export function MyDataCenter() {
   return (
     <div data-testid="my-data-center">
       <div className="mb-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-100 sm:grid-cols-4">
-        {[['My businesses', counts.all], ['Not contacted', counts.not], ['Contacted', counts.done], ['Found by me', counts.found]].map(([l, v]) => (
+        {[['Found by me', counts.all], ['Not assigned', counts.free || 0], ['In my tasks', counts.task || 0], ['Contacted', items.filter((i) => i.status !== 'new').length]].map(([l, v]) => (
           <div key={l} className="bg-white px-4 py-3"><div className="text-xs text-gray-500">{l}</div><div className="mt-1 text-2xl font-semibold tabular-nums text-gray-900">{v}</div></div>
         ))}
       </div>
@@ -256,47 +263,48 @@ export function MyDataCenter() {
           <div className="inline-flex rounded-lg border border-gray-200 bg-white p-0.5">
             {VIEW.map((o) => (
               <button key={o.value} type="button" onClick={() => setView(o.value)} className={cx('inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-md px-3 text-sm font-medium', view === o.value ? 'bg-[var(--brand-soft)] text-[var(--brand-ink)]' : 'text-gray-600 hover:bg-gray-50')}>
-                {o.label}<span className="rounded bg-gray-100 px-1.5 text-xs tabular-nums text-gray-500">{counts[o.value]}</span>
+                {o.label}<span className="rounded bg-gray-100 px-1.5 text-xs tabular-nums text-gray-500">{counts[o.value] || 0}</span>
               </button>
             ))}
           </div>
         </div>
         <input className={cx(inputClass, 'h-9 py-0 sm:ml-auto sm:w-56')} placeholder="Search name, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
-        <Button disabled={!dirty} loading={saving} onClick={save}>Save {dirty || ''}</Button>
+        <Button disabled={!selected.size} loading={busy} onClick={assign} data-testid="assign-to-me">Assign {selected.size || ''} to me</Button>
       </div>
       <div className={cx(tableWrap, 'overflow-x-auto')}>
         <table className={tableCls} data-testid="my-data-table">
           <thead className={theadCls}>
-            <tr><th className={thCls}>Business</th><th className={thCls}>Phone</th><th className={thCls}>Email</th><th className={thCls}>City</th><th className={thCls}>How</th><th className={thCls}>Status</th><th className={thCls}>Note</th><th className={thCls}>Updated</th></tr>
+            <tr>
+              <th className={thCls}><input type="checkbox" disabled={!free.length} checked={allSel} onChange={() => setSelected(allSel ? new Set() : new Set(free.map((it) => it.id)))} aria-label="Select all not assigned" /></th>
+              <th className={thCls}>Business</th><th className={thCls}>Phone</th><th className={thCls}>Email</th><th className={thCls}>City</th><th className={thCls}>Status</th><th className={thCls}>Task</th><th className={thCls}>Found on</th>
+            </tr>
           </thead>
           <tbody className={tbodyCls}>
-            {rows.length === 0 && <tr><td colSpan={8} className="px-4 py-10 text-center text-sm text-gray-400">{items.length ? 'Nothing matches.' : 'Nothing here yet. Use Find businesses, or wait for your admin to give you a list.'}</td></tr>}
-            {rows.slice(0, 500).map((raw) => {
-              const it = rowOf(raw);
-              return (
-                <tr key={it.id} className={cx(rowCls, edits[it.id] && 'bg-amber-50/40')}>
-                  <td className={cx(tdCls, 'max-w-[240px] whitespace-normal')}>
-                    <div className="font-medium text-gray-900">{it.name}</div>
-                    <div className="text-xs text-gray-500">{it.category}{it.demo ? ' · demo' : ''}</div>
-                  </td>
-                  <td className={cx(tdCls, 'font-mono text-xs')}>{it.phoneMasked || '—'}</td>
-                  <td className={tdCls}>{it.editable && !raw.email ? <input className={cx(inputClass, 'h-8 !w-48 py-0 text-xs')} placeholder="Add email" value={it.email} onChange={(e) => edit(it.id, 'email', e.target.value)} aria-label={`Email for ${it.name}`} /> : (it.email || '—')}</td>
-                  <td className={tdCls}>{it.city || '—'}</td>
-                  <td className={cx(tdCls, 'text-xs text-gray-600')}>{it.fromTask ? 'Task from admin' : it.state === 'mine' && !it.foundByMe ? 'Given to me' : it.foundByMe ? 'Found by me' : '—'}{it.state === 'taken' && <div className="text-gray-400">Given to a colleague</div>}{it.state === 'lead' && <div className="text-gray-400">Already a lead</div>}</td>
-                  <td className={tdCls}>
-                    <select className={cx(inputClass, 'h-8 !w-40 py-0 text-xs')} disabled={!it.editable} value={it.status} onChange={(e) => edit(it.id, 'status', e.target.value)} aria-label={`Status for ${it.name}`}>
-                      {data.statuses.map((s) => <option key={s.value} value={s.value}>{s.value === 'new' ? 'Not contacted' : s.label}</option>)}
-                    </select>
-                  </td>
-                  <td className={tdCls}><input className={cx(inputClass, 'h-8 w-48 py-0 text-xs')} disabled={!it.editable} placeholder="Note" value={it.reason} maxLength={500} onChange={(e) => edit(it.id, 'reason', e.target.value)} aria-label={`Note for ${it.name}`} /></td>
-                  <td className={cx(tdCls, 'text-xs text-gray-500')}>{it.updatedAt ? new Date(it.updatedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—'}</td>
-                </tr>
-              );
-            })}
+            {shown.length === 0 && <tr><td colSpan={8} className="px-4 py-10 text-center text-sm text-gray-400">{items.length ? 'Nothing matches.' : 'Nothing here yet. Businesses you find with Find businesses show up here.'}</td></tr>}
+            {shown.map((it) => (
+              <tr key={it.id} className={cx(rowCls, selected.has(it.id) && 'bg-[var(--brand-f0fbf5)]')}>
+                <td className={tdCls}><input type="checkbox" disabled={!it.assignable} checked={selected.has(it.id)} onChange={() => toggle(it.id)} aria-label={`Select ${it.name}`} /></td>
+                <td className={cx(tdCls, 'max-w-[260px] whitespace-normal')}>
+                  <div className="font-medium text-gray-900">{it.name}</div>
+                  <div className="text-xs text-gray-500">{it.category}{it.demo ? ' · demo' : ''}</div>
+                </td>
+                <td className={cx(tdCls, 'font-mono text-xs')}>{it.phoneMasked || '—'}</td>
+                <td className={tdCls}>{it.email || '—'}</td>
+                <td className={tdCls}>{it.city || '—'}</td>
+                <td className={tdCls}><Badge className={STATUS_BADGE[it.status] || STATUS_BADGE.new}>{label(it.status)}</Badge></td>
+                <td className={cx(tdCls, 'text-xs')}>
+                  {it.taskId ? <button type="button" className="font-medium text-[var(--brand-ink)] underline" onClick={() => openTask(it.taskId)}>Open sheet</button>
+                    : it.assignable ? <span className="text-gray-500">Not assigned</span>
+                      : it.state === 'mine' ? <span className="text-gray-500">In My Leads</span>
+                        : <span className="text-gray-400">{it.state === 'taken' ? 'Given to a colleague' : 'Already a lead'}</span>}
+                </td>
+                <td className={cx(tdCls, 'text-xs text-gray-500')}>{it.firstSeenAt ? new Date(it.firstSeenAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '—'}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-xs text-gray-500">Phone numbers are hidden. Any status other than &quot;Not contacted&quot; adds the business to My Leads, where you can call it. Your admin sees these updates.</p>
+      <p className="mt-2 text-xs text-gray-500">Only businesses you found are listed. Select the ones not assigned yet and click Assign to me: they become a task in My Tasks, where you call them and set a status for each. You can submit the task once every business has a status.</p>
     </div>
   );
 }

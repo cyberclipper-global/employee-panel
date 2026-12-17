@@ -213,6 +213,8 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
   const shown = filter ? rows.filter((r) => r.status === filter) : rows;
   const counts = useMemo(() => rows.reduce((m, r) => ({ ...m, [r.status]: (m[r.status] || 0) + 1 }), {}), [rows]);
   const label = (v) => data?.statuses.find((s) => s.value === v)?.label || v;
+  // Submit stays off until every business has a status other than New.
+  const left = counts.new || 0;
 
   const change = (row, k, v) => setEdits((e) => {
     const orig = data.rows.find((r) => r.id === row.id);
@@ -384,8 +386,9 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
         )}
         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-gray-200 p-3">
           <span className="mr-auto text-xs text-gray-500">Businesses with a status other than New are added to All Leads (assigned to you) with that status and your remarks.</span>
+          {!t.completed && left > 0 && <span className="text-xs font-medium text-amber-700" data-testid="submit-hint">Update all statuses to submit · {left} still New</span>}
           <Button variant="secondary" loading={busy === 'save'} disabled={!dirty || Boolean(busy)} onClick={() => save(false)}>Update sheet</Button>
-          {!t.completed && <Button loading={busy === 'submit'} disabled={Boolean(busy)} onClick={() => setConfirm(true)}>Submit task</Button>}
+          {!t.completed && <Button data-testid="submit-task" loading={busy === 'submit'} disabled={Boolean(busy) || left > 0} title={left > 0 ? `${left} business${left === 1 ? ' is' : 'es are'} still New` : undefined} onClick={() => setConfirm(true)}>Submit task</Button>}
         </div>
       </div>
 
@@ -410,7 +413,6 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
       <Modal open={confirm} onClose={() => setConfirm(false)} title="Submit this task?" size="sm" footer={<><Button variant="secondary" onClick={() => setConfirm(false)} disabled={busy === 'submit'}>Cancel</Button><Button loading={busy === 'submit'} onClick={() => save(true)}>Submit task</Button></>}>
         <p className="text-sm text-gray-700">Your sheet is saved and the task is marked as done for {t.assignedBy || 'your admin'}.</p>
         <ul className="mt-2 text-sm text-gray-600">{data.statuses.filter((s) => counts[s.value]).map((s) => <li key={s.value}>{label(s.value)}: {counts[s.value]}</li>)}</ul>
-        {counts.new > 0 && <p className="mt-2 text-sm text-amber-700">{counts.new} business{counts.new === 1 ? ' is' : 'es are'} still New.</p>}
       </Modal>
     </div>
   );

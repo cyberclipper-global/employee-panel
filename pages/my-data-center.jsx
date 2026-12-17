@@ -33,7 +33,7 @@ export default function MyDataCenterPage() {
           <div className="max-w-7xl mx-auto">
             <div className="mb-4">
               <h1 className="text-xl font-semibold text-gray-900">Data Center</h1>
-              <p className="text-sm text-gray-500">Businesses you found or were given. Update each one; your admin sees the progress.</p>
+              <p className="text-sm text-gray-500">Businesses you found with Find businesses. Assign them to yourself to work on them as a task.</p>
             </div>
             <ToastProvider><MyDataCenter /></ToastProvider>
           </div>
