@@ -86,6 +86,85 @@ function ContactButtons({ row, disabled, busy, callReason, waReason, mailReason,
 }
 
 // WhatsApp (approved template or free text) or email, sent from the company.
+// "Email all": one email to every business in the current list that has an
+// email (skips ones emailed in the last 24 hours). Sent a few at a time.
+const DAY = 24 * 60 * 60 * 1000;
+function BulkEmailModal({ rows, taskId, options, onClose, onDone }) {
+  const toast = useToast();
+  const mail = options?.email;
+  // Fixed when the window opens: the sheet refreshes after sending.
+  const [{ targets, recent, total }] = useState(() => {
+    const list = rows.filter((r) => r.email && !(r.lastEmailedAt && Date.now() - new Date(r.lastEmailedAt).getTime() < DAY));
+    return { targets: list, recent: rows.filter((r) => r.email).length - list.length, total: rows.length };
+  });
+  const [tplId, setTplId] = useState('');
+  const [subject, setSubject] = useState('');
+  const [body, setBody] = useState('');
+  const [progress, setProgress] = useState(null); // { sent, skipped, failed, done, errors, test }
+  const running = progress && !progress.done;
+  const pick = (id) => {
+    setTplId(id);
+    const t = mail?.templates.find((x) => x.id === id);
+    if (t) { setSubject(t.subject); setBody(t.body); }
+  };
+  const send = async () => {
+    const p = { sent: 0, skipped: 0, failed: 0, done: false, errors: [], test: false };
+    setProgress({ ...p });
+    try {
+      for (let i = 0; i < targets.length; i += 8) {
+        // eslint-disable-next-line no-await-in-loop
+        const r = await crmFetch(`/api/crm/task-leads/${encodeURIComponent(taskId)}`, { method: 'POST', body: { action: 'bulk-email', rowIds: targets.slice(i, i + 8).map((x) => x.id), subject, body } });
+        p.sent += r.sent; p.skipped += r.skipped; p.failed += r.failed; p.test = r.test;
+        p.errors.push(...r.results.filter((x) => x.status === 'failed').map((x) => x.reason));
+        setProgress({ ...p });
+      }
+      toast(`Email sent to ${p.sent} business${p.sent === 1 ? '' : 'es'}${p.test ? ' (test mode: sent to the test address)' : ''}`, p.failed ? 'error' : 'success');
+    } catch (err) {
+      p.errors.push(err.message);
+      toast(err.message, 'error');
+    }
+    setProgress({ ...p, done: true });
+    onDone();
+  };
+  return (
+    <Modal open onClose={running ? undefined : onClose} title="Email all" size="md"
+      footer={progress?.done ? <Button onClick={onClose}>Close</Button> : (
+        <>
+          <Button variant="secondary" onClick={onClose} disabled={running}>Cancel</Button>
+          <Button onClick={send} loading={running} disabled={!mail?.configured || !targets.length || !subject.trim() || !body.trim()} data-testid="send-bulk-email">Send to {targets.length}</Button>
+        </>
+      )}>
+      {!options ? <LoadingBlock label="Loading…" /> : progress ? (
+        <div className="space-y-2 py-4 text-center" data-testid="bulk-progress">
+          <div className="text-3xl font-bold text-[var(--brand-ink)]">{progress.sent}<span className="text-lg font-normal text-gray-400"> / {targets.length}</span></div>
+          <div className="text-sm text-gray-600">{progress.done ? 'Done. Each business is now a lead assigned to you; replies show as Hot leads. Set each status in the sheet.' : 'Sending… keep this window open.'}</div>
+          <div className="mx-auto h-2 max-w-sm overflow-hidden rounded-full bg-gray-100"><div className="h-full bg-[var(--brand)] transition-all" style={{ width: `${Math.round(((progress.sent + progress.failed + progress.skipped) / Math.max(1, targets.length)) * 100)}%` }} /></div>
+          {(progress.failed > 0 || progress.skipped > 0) && <div className="text-xs text-gray-500">{progress.failed ? `${progress.failed} failed` : ''}{progress.failed && progress.skipped ? ' · ' : ''}{progress.skipped ? `${progress.skipped} skipped` : ''}</div>}
+          {progress.errors.length > 0 && <ul className="mx-auto max-h-28 max-w-md overflow-auto text-left text-xs text-red-600">{progress.errors.slice(0, 10).map((e, i) => <li key={i}>{e}</li>)}</ul>}
+        </div>
+      ) : (
+        <div className="space-y-3 text-sm">
+          {!mail.configured && <div className="rounded-lg bg-amber-50 px-3 py-2 text-amber-800">Email is not set up yet. Ask your admin to set the SMTP settings.</div>}
+          <div className="rounded-lg bg-gray-50 px-3 py-2 text-gray-700" data-testid="bulk-count">
+            <strong>{targets.length}</strong> of the {total} business{total === 1 ? '' : 'es'} in this list {targets.length === 1 ? 'has' : 'have'} an email.
+            {recent > 0 && <> {recent} emailed in the last 24 hours {recent === 1 ? 'is' : 'are'} left out.</>}
+            <div className="mt-0.5 text-xs text-gray-500">Use the status filter to email only some (e.g. New). Sent from the company email; each business becomes a lead assigned to you.</div>
+          </div>
+          {mail.templates.length > 0 && (
+            <select className={inputClass} value={tplId} onChange={(e) => pick(e.target.value)} aria-label="Email template">
+              <option value="">Write my own</option>
+              {mail.templates.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+            </select>
+          )}
+          <input className={inputClass} value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={200} placeholder="Subject" aria-label="Subject" />
+          <textarea className={cx(inputClass, 'min-h-[10rem]')} value={body} onChange={(e) => setBody(e.target.value)} maxLength={20000} placeholder="Message" aria-label="Message" />
+          <p className="text-xs text-gray-500">Placeholders: {'{{name}}'}, {'{{first_name}}'}, {'{{company}}'}, {'{{employee}}'}. Replies come to the company inbox and the lead becomes Hot.</p>
+        </div>
+      )}
+    </Modal>
+  );
+}
+
 function MessageModal({ kind, row, taskId, options, onClose, onSent }) {
   const toast = useToast();
   const wa = options?.whatsapp;
@@ -278,6 +357,7 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
   // WhatsApp / email: templates and whether each is set up.
   const [outreach, setOutreach] = useState(null);
   const [messaging, setMessaging] = useState(null); // { kind, row }
+  const [bulk, setBulk] = useState(false);
   useEffect(() => {
     crmFetch(`/api/crm/task-leads/${encodeURIComponent(taskId)}`, { method: 'POST', body: { action: 'outreach-options' } }).then(setOutreach).catch(() => {});
   }, [taskId]);
@@ -336,6 +416,11 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
               {finding ? `Checking websites… ${finding.done}/${finding.total}` : `Find emails from websites (${data.findable})`}
             </Button>
           )}
+          {!t.completed && (
+            <Button size="sm" variant="secondary" onClick={() => (dirty ? toast('Save the sheet first (Update sheet), then email.', 'error') : setBulk(true))} disabled={Boolean(busy) || !shown.some((r) => r.email)} data-testid="bulk-email" title="One email to every business in this list that has an email">
+              ✉ Email all ({shown.filter((r) => r.email).length})
+            </Button>
+          )}
           {dirty > 0 && <span className="ml-auto text-xs font-medium text-amber-700">{dirty} unsaved change{dirty === 1 ? '' : 's'}</span>}
         </div>
         <div className="px-3 pt-3"><ErrorBanner error={error} /></div>
@@ -392,6 +477,7 @@ export function TaskSheet({ taskId, onBack, callingEnabled = false }) {
         </div>
       </div>
 
+      {bulk && <BulkEmailModal rows={shown} taskId={taskId} options={outreach} onClose={() => setBulk(false)} onDone={refreshAfterCall} />}
       {messaging && (
         <MessageModal
           kind={messaging.kind}
