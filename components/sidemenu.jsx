@@ -10,10 +10,50 @@ import { useSidebar } from "../context/SidebarContext";
 import { useUserInfo } from "../context/UserInfoContext";
 import { useAuth } from "../context/AuthContext";
 import { decryptToken, encryptToken } from "../utils/session";
+import { crmFetch } from "../utils/crmClient";
 
 
 
-const menuItems = (user) => {
+// Shown only to employees the admin gave social media access.
+const SOCIAL_ITEM = {
+  label: "Social Media",
+  route: "/social",
+  icon: (isActive) => (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+      <circle cx="6" cy="12" r="2.5" stroke={isActive ? "#fff" : "var(--icon-ink, #222)"} strokeWidth="1.6"/>
+      <circle cx="18" cy="6" r="2.5" stroke={isActive ? "#fff" : "var(--icon-ink, #222)"} strokeWidth="1.6"/>
+      <circle cx="18" cy="18" r="2.5" stroke={isActive ? "#fff" : "var(--icon-ink, #222)"} strokeWidth="1.6"/>
+      <path d="M8.2 10.9l7.6-3.8M8.2 13.1l7.6 3.8" stroke={isActive ? "#fff" : "var(--icon-ink, #222)"} strokeWidth="1.6"/>
+    </svg>
+  ),
+};
+
+// Whether this employee has social media access: asked once per page load
+// and remembered for the browser tab so the menu does not flicker.
+let socialAccessCache = null;
+function useSocialAccess() {
+  const [allowed, setAllowed] = React.useState(Boolean(socialAccessCache));
+  React.useEffect(() => {
+    if (socialAccessCache !== null) return undefined;
+    try { if (window.sessionStorage.getItem("cc_social_access") === "1") setAllowed(true); } catch { /* ignore */ }
+    let live = true;
+    crmFetch("/api/crm/social/access").then((r) => {
+      socialAccessCache = Boolean(r.allowed);
+      try { window.sessionStorage.setItem("cc_social_access", socialAccessCache ? "1" : "0"); } catch { /* ignore */ }
+      if (live) setAllowed(socialAccessCache);
+    }, () => {});
+    return () => { live = false; };
+  }, []);
+  return allowed;
+}
+
+const menuItems = (user, { social = false } = {}) => {
+  const items = baseMenuItems(user);
+  if (social) items.splice(items.findIndex((i) => i.route === "/my-data-center") + 1, 0, SOCIAL_ITEM);
+  return items;
+};
+
+const baseMenuItems = (user) => {
   return [
   {
     label: "Dashboard",
@@ -429,7 +469,8 @@ export default function SideMenu({ mobileOverlay = false }) {
   const { user: sessionUser } = useAuth();
   const firstName = String(user?.firstName || user?.name || sessionUser?.name || "").trim().split(/\s+/)[0] || "";
   // Load every menu page in the background so clicks open instantly.
-  const menuRoutesKey = menuItems(user).map((i) => i.route).filter(Boolean).join("|");
+  const social = useSocialAccess();
+  const menuRoutesKey = menuItems(user, { social }).map((i) => i.route).filter(Boolean).join("|");
   React.useEffect(() => {
     const routes = ["/dashboard", ...menuRoutesKey.split("|")];
     // Skip on data-saver / very slow connections; otherwise wait until the
@@ -595,7 +636,7 @@ export default function SideMenu({ mobileOverlay = false }) {
             maxHeight: "100vh"
           }}
         >
-          {menuItems(user).map((item, idx) => {
+          {menuItems(user, { social }).map((item, idx) => {
             const isActive = router.pathname === item.route;
             return (
               <>
