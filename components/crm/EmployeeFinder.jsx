@@ -6,7 +6,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Button, ErrorBanner, EmptyState, Field, LoadingBlock, Badge, inputClass, useToast, cx } from './ui';
 import { crmFetch } from '../../utils/crmClient';
-import { tableWrap, tableCls, theadCls, thCls, tbodyCls, tdCls, rowCls } from '../ui/saas';
+import { tableWrap, tableCls, theadCls, thCls, tbodyCls, tdCls, rowCls, selectCls } from '../ui/saas';
+import { CATEGORIES } from '../../lib/crm/finderCategories';
 
 const MAX_AREAS = 3;
 const STATE = {
@@ -213,24 +214,52 @@ const STATUS_BADGE = {
   lost: 'bg-gray-100 text-gray-600 ring-gray-500/20',
 };
 
+// Calendar day (YYYY-MM-DD) in this computer's time zone.
+const localDay = (iso) => {
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '';
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+};
+const CATEGORY_LABEL = Object.fromEntries(CATEGORIES.map((c) => [c.value, c.label]));
+const categoryLabel = (v) => CATEGORY_LABEL[v] || v || 'Other';
+const dayLabel = (v) => new Date(`${v}T12:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+
 export function MyDataCenter() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [view, setView] = useState('all');
   const [q, setQ] = useState('');
+  const [day, setDay] = useState('');
+  const [category, setCategory] = useState('');
   const [selected, setSelected] = useState(new Set());
   const [busy, setBusy] = useState(false);
   const toast = useToast();
   const router = useRouter();
   useEffect(() => { crmFetch('/api/crm/finder/my-data').then(setData, setError); }, []);
+  // Selections are cleared when the filters change, so nothing hidden stays ticked.
+  useEffect(() => { setSelected(new Set()); }, [view, q, day, category]);
 
   const items = data?.items || [];
-  const rows = useMemo(() => {
-    const term = q.trim().toLowerCase();
-    return items.filter((it) => (view === 'all' || viewOf(it) === view)
-      && (!term || `${it.name} ${it.city} ${it.category} ${it.address}`.toLowerCase().includes(term)));
-  }, [items, view, q]);
-  const counts = items.reduce((m, it) => ({ ...m, [viewOf(it)]: (m[viewOf(it)] || 0) + 1 }), { all: items.length });
+  // Each filter's list is counted with the OTHER filters applied, so picking
+  // a date shows only the categories found that day (and the other way round).
+  const term = q.trim().toLowerCase();
+  const tests = {
+    view: (it) => view === 'all' || viewOf(it) === view,
+    day: (it) => !day || localDay(it.firstSeenAt) === day,
+    category: (it) => !category || (it.category || '') === category,
+    q: (it) => !term || `${it.name} ${it.city} ${it.category} ${categoryLabel(it.category)} ${it.address}`.toLowerCase().includes(term),
+  };
+  const matches = (it, except) => Object.entries(tests).every(([k, fn]) => k === except || fn(it));
+  const rows = useMemo(() => items.filter((it) => matches(it)), [items, view, term, day, category]); // eslint-disable-line react-hooks/exhaustive-deps
+  const tally = (key, valueOf) => items.reduce((m, it) => { if (matches(it, key)) { const v = valueOf(it); m.set(v, (m.get(v) || 0) + 1); } return m; }, new Map());
+  const dayCounts = tally('day', (it) => localDay(it.firstSeenAt));
+  if (day && !dayCounts.has(day)) dayCounts.set(day, 0);
+  const days = [...dayCounts].filter(([v]) => v).sort((a, b) => b[0].localeCompare(a[0]));
+  const catCounts = tally('category', (it) => it.category || '');
+  if (category && !catCounts.has(category)) catCounts.set(category, 0);
+  const cats = [...catCounts].filter(([v]) => v).sort((a, b) => categoryLabel(a[0]).localeCompare(categoryLabel(b[0])));
+  const counts = items.filter((it) => matches(it, 'view')).reduce((m, it) => ({ ...m, all: m.all + 1, [viewOf(it)]: (m[viewOf(it)] || 0) + 1 }), { all: 0 });
   const shown = rows.slice(0, 500);
   const free = shown.filter((it) => it.assignable);
   const allSel = free.length > 0 && free.every((it) => selected.has(it.id));
@@ -254,7 +283,7 @@ export function MyDataCenter() {
   return (
     <div data-testid="my-data-center">
       <div className="mb-4 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-gray-200 bg-gray-100 sm:grid-cols-4">
-        {[['Found by me', counts.all], ['Not assigned', counts.free || 0], ['In my tasks', counts.task || 0], ['Contacted', items.filter((i) => i.status !== 'new').length]].map(([l, v]) => (
+        {[['Found by me', counts.all], ['Not assigned', counts.free || 0], ['In my tasks', counts.task || 0], ['Contacted', items.filter((i) => matches(i, 'view') && i.status !== 'new').length]].map(([l, v]) => (
           <div key={l} className="bg-white px-4 py-3"><div className="text-xs text-gray-500">{l}</div><div className="mt-1 text-2xl font-semibold tabular-nums text-gray-900">{v}</div></div>
         ))}
       </div>
@@ -268,8 +297,17 @@ export function MyDataCenter() {
             ))}
           </div>
         </div>
-        <input className={cx(inputClass, 'h-9 py-0 sm:ml-auto sm:w-56')} placeholder="Search name, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
-        <Button disabled={!selected.size} loading={busy} onClick={assign} data-testid="assign-to-me">Assign {selected.size || ''} to me</Button>
+        <select className={cx(selectCls, 'sm:ml-auto')} value={day} onChange={(e) => setDay(e.target.value)} aria-label="Found on" data-testid="filter-day">
+          <option value="">All dates</option>
+          {days.map(([v, n]) => <option key={v} value={v}>{dayLabel(v)} ({n})</option>)}
+        </select>
+        <select className={selectCls} value={category} onChange={(e) => setCategory(e.target.value)} aria-label="Category" data-testid="filter-category">
+          <option value="">All categories</option>
+          {cats.map(([v, n]) => <option key={v} value={v}>{categoryLabel(v)} ({n})</option>)}
+        </select>
+        {(day || category) && <button type="button" className="text-sm text-gray-500 underline hover:text-gray-800" onClick={() => { setDay(''); setCategory(''); }}>Clear</button>}
+        <input className={cx(inputClass, 'h-9 py-0 sm:w-52')} placeholder="Search name, city…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
+        <Button className="whitespace-nowrap" disabled={!selected.size} loading={busy} onClick={assign} data-testid="assign-to-me">Assign {selected.size || ''} to me</Button>
       </div>
       <div className={cx(tableWrap, 'overflow-x-auto')}>
         <table className={tableCls} data-testid="my-data-table">
@@ -286,7 +324,7 @@ export function MyDataCenter() {
                 <td className={tdCls}><input type="checkbox" disabled={!it.assignable} checked={selected.has(it.id)} onChange={() => toggle(it.id)} aria-label={`Select ${it.name}`} /></td>
                 <td className={cx(tdCls, 'max-w-[260px] whitespace-normal')}>
                   <div className="font-medium text-gray-900">{it.name}</div>
-                  <div className="text-xs text-gray-500">{it.category}{it.demo ? ' · demo' : ''}</div>
+                  <div className="text-xs text-gray-500">{categoryLabel(it.category)}{it.demo ? ' · demo' : ''}</div>
                 </td>
                 <td className={cx(tdCls, 'font-mono text-xs')}>{it.phoneMasked || '—'}</td>
                 <td className={tdCls}>{it.email || '—'}</td>
