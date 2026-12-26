@@ -6,6 +6,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Button, ErrorBanner, LoadingBlock, EmptyState, Modal, inputClass, useToast, cx, formatDate, formatDateTime } from './ui';
 import { crmFetch } from '../../utils/crmClient';
 import Dialer from './Dialer';
+import { AttachmentPicker, useAttachments } from './Attachments';
 
 const STATUS_STYLE = {
   new: 'border-gray-300 bg-white text-gray-900',
@@ -102,6 +103,7 @@ function BulkEmailModal({ rows, taskId, options, onClose, onDone }) {
   const [body, setBody] = useState('');
   const [progress, setProgress] = useState(null); // { sent, skipped, failed, done, errors, test }
   const running = progress && !progress.done;
+  const att = useAttachments();
   const pick = (id) => {
     setTplId(id);
     const t = mail?.templates.find((x) => x.id === id);
@@ -113,7 +115,7 @@ function BulkEmailModal({ rows, taskId, options, onClose, onDone }) {
     try {
       for (let i = 0; i < targets.length; i += 8) {
         // eslint-disable-next-line no-await-in-loop
-        const r = await crmFetch(`/api/crm/task-leads/${encodeURIComponent(taskId)}`, { method: 'POST', body: { action: 'bulk-email', rowIds: targets.slice(i, i + 8).map((x) => x.id), subject, body } });
+        const r = await crmFetch(`/api/crm/task-leads/${encodeURIComponent(taskId)}`, { method: 'POST', body: { action: 'bulk-email', rowIds: targets.slice(i, i + 8).map((x) => x.id), subject, body, attachmentIds: att.ids } });
         p.sent += r.sent; p.skipped += r.skipped; p.failed += r.failed; p.test = r.test;
         p.errors.push(...r.results.filter((x) => x.status === 'failed').map((x) => x.reason));
         setProgress({ ...p });
@@ -131,7 +133,7 @@ function BulkEmailModal({ rows, taskId, options, onClose, onDone }) {
       footer={progress?.done ? <Button onClick={onClose}>Close</Button> : (
         <>
           <Button variant="secondary" onClick={onClose} disabled={running}>Cancel</Button>
-          <Button onClick={send} loading={running} disabled={!mail?.configured || !targets.length || !subject.trim() || !body.trim()} data-testid="send-bulk-email">Send to {targets.length}</Button>
+          <Button onClick={send} loading={running} disabled={!mail?.configured || !targets.length || !subject.trim() || !body.trim() || att.uploading} data-testid="send-bulk-email">Send to {targets.length}</Button>
         </>
       )}>
       {!options ? <LoadingBlock label="Loading…" /> : progress ? (
@@ -158,6 +160,7 @@ function BulkEmailModal({ rows, taskId, options, onClose, onDone }) {
           )}
           <input className={inputClass} value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={200} placeholder="Subject" aria-label="Subject" />
           <textarea className={cx(inputClass, 'min-h-[10rem]')} value={body} onChange={(e) => setBody(e.target.value)} maxLength={20000} placeholder="Message" aria-label="Message" />
+          <AttachmentPicker att={att} disabled={Boolean(running)} onError={(m) => toast(m, 'error')} />
           <p className="text-xs text-gray-500">Placeholders: {'{{name}}'}, {'{{first_name}}'}, {'{{company}}'}, {'{{employee}}'}. Replies come to the company inbox and the lead becomes Hot.</p>
         </div>
       )}
@@ -176,6 +179,7 @@ function MessageModal({ kind, row, taskId, options, onClose, onSent }) {
   const [body, setBody] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const att = useAttachments();
   const waTpl = kind === 'whatsapp' ? wa?.templates.find((t) => t.id === tplId) : null;
 
   useEffect(() => {
@@ -193,9 +197,9 @@ function MessageModal({ kind, row, taskId, options, onClose, onSent }) {
     try {
       const payload = kind === 'whatsapp'
         ? { action: 'whatsapp', rowId: row.id, ...(waTpl ? { template: { name: waTpl.name, language: waTpl.language, params } } : { text }) }
-        : { action: 'email', rowId: row.id, to: row.email, subject, body };
+        : { action: 'email', rowId: row.id, to: row.email, subject, body, attachmentIds: att.ids };
       await crmFetch(`/api/crm/task-leads/${encodeURIComponent(taskId)}`, { method: 'POST', body: payload });
-      toast(kind === 'whatsapp' ? 'WhatsApp message sent' : `Email sent to ${row.email}`);
+      toast(kind === 'whatsapp' ? 'WhatsApp message sent' : `Email sent to ${row.email}${att.ids.length ? ` with ${att.ids.length} attachment${att.ids.length === 1 ? '' : 's'}` : ''}`);
       onSent();
     } catch (err) {
       setError(err.message);
@@ -212,7 +216,7 @@ function MessageModal({ kind, row, taskId, options, onClose, onSent }) {
       onClose={busy ? undefined : onClose}
       title={title}
       size="md"
-      footer={<><Button variant="secondary" onClick={onClose} disabled={busy}>Cancel</Button><Button onClick={send} loading={busy} data-testid="send-message">Send</Button></>}
+      footer={<><Button variant="secondary" onClick={onClose} disabled={busy}>Cancel</Button><Button onClick={send} loading={busy} disabled={att.uploading} data-testid="send-message">{att.uploading ? 'Uploading…' : 'Send'}</Button></>}
     >
       {!options ? <LoadingBlock label="Loading…" /> : kind === 'whatsapp' ? (
         <div className="space-y-3 text-sm">
@@ -258,6 +262,7 @@ function MessageModal({ kind, row, taskId, options, onClose, onSent }) {
           )}
           <input className={inputClass} value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Subject" maxLength={200} aria-label="Subject" />
           <textarea className={cx(inputClass, 'min-h-[10rem]')} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Message" maxLength={20000} aria-label="Email message" />
+          <AttachmentPicker att={att} disabled={busy} onError={setError} />
           <p className="text-xs text-gray-500">{'{{name}}'}, {'{{first_name}}'}, {'{{company}}'} and {'{{employee}}'} are filled in when sending.</p>
         </div>
       )}

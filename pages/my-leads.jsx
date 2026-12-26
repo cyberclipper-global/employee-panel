@@ -10,6 +10,7 @@ import { FollowupList, CallList } from '../components/crm/Sections';
 import MyLeadDrawer from '../components/crm/MyLeadDrawer';
 import LeadFormModal from '../components/crm/LeadFormModal';
 import { TaskSheet, LeadTasks } from '../components/crm/TaskSheet';
+import { AttachmentPicker, useAttachments } from '../components/crm/Attachments';
 import { useRouter } from 'next/router';
 import { crmFetch } from '../utils/crmClient';
 import { LEAD_STATUSES, LEAD_PRIORITIES } from '../lib/crm/constants';
@@ -101,6 +102,7 @@ function EmailMyLeads({ open, onClose, filters, onSent }) {
   const [tplId, setTplId] = useState('');
   const [onlyFiltered, setOnlyFiltered] = useState(true);
   const [progress, setProgress] = useState(null);
+  const att = useAttachments();
   const hasFilter = Boolean(filters.status || filters.priority);
   const used = onlyFiltered && hasFilter ? { status: filters.status || '', priority: filters.priority || '' } : {};
 
@@ -109,7 +111,7 @@ function EmailMyLeads({ open, onClose, filters, onSent }) {
     setInfo(null); setError(null);
     crmFetch('/api/crm/my-leads/email', { query: used }).then(setInfo, setError);
   }, [open, onlyFiltered, filters.status, filters.priority]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { if (!open) { setProgress(null); } }, [open]);
+  useEffect(() => { if (!open) { setProgress(null); att.clear(); } }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const pick = (id) => {
     setTplId(id);
@@ -120,7 +122,7 @@ function EmailMyLeads({ open, onClose, filters, onSent }) {
   const send = async () => {
     setProgress({ sent: 0, skipped: 0, failed: 0, audience: 0, done: false });
     try {
-      const start = await crmFetch('/api/crm/my-leads/email', { method: 'POST', body: { action: 'start', subject, body, filters: used } });
+      const start = await crmFetch('/api/crm/my-leads/email', { method: 'POST', body: { action: 'start', subject, body, filters: used, attachmentIds: att.ids } });
       let r = { done: false };
       while (!r.done) {
         // eslint-disable-next-line no-await-in-loop
@@ -140,7 +142,7 @@ function EmailMyLeads({ open, onClose, filters, onSent }) {
       footer={progress?.done ? <Button onClick={onClose}>Close</Button> : (
         <>
           <Button variant="secondary" onClick={onClose} disabled={running}>Cancel</Button>
-          <Button onClick={send} loading={running} disabled={!info?.configured || !count || !subject.trim() || !body.trim()} data-testid="send-my-leads-email">Send to {count} lead{count === 1 ? '' : 's'}</Button>
+          <Button onClick={send} loading={running} disabled={!info?.configured || !count || !subject.trim() || !body.trim() || att.uploading} data-testid="send-my-leads-email">Send to {count} lead{count === 1 ? '' : 's'}</Button>
         </>
       )}>
       <div className="space-y-4">
@@ -172,6 +174,7 @@ function EmailMyLeads({ open, onClose, filters, onSent }) {
             <Field label="Message" hint="Placeholders: {{first_name}}, {{name}}, {{company}}, {{product}}, {{employee}}. Replies come to the company inbox and the lead becomes Hot.">
               <textarea className={cx(inputClass, 'min-h-[10rem]')} value={body} onChange={(e) => setBody(e.target.value)} maxLength={20000} aria-label="Message" />
             </Field>
+            <AttachmentPicker att={att} disabled={Boolean(running)} onError={(m) => toast(m, 'error')} />
           </>
         )}
       </div>
